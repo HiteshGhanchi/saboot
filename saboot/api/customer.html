@@ -44,7 +44,7 @@ async function begin(){$("call").disabled=true;ac=new AudioContext({sampleRate:1
  const r=await fetch("/api/calls",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_id:pick.id})});cs=await r.json();$("talk").replaceChildren();const st=await(await fetch("/api/status")).json()
  const w=ws=new WebSocket((location.protocol=="https:"?"wss":"ws")+"://"+location.host+"/ws/"+cs.case_id+"?token="+cs.token);w.binaryType="arraybuffer"
  w.onopen=async()=>{$("call").disabled=false;$("call").textContent="End call";$("msg").disabled=$("send").disabled=false;state(st.voice?"Asking for the microphone":"Typing only: "+st.why);if(st.voice)try{await listen()}catch{state("No microphone, so please type")}}
- w.onclose=e=>{if(ws!==w)return;hang();state(e.code==4409?"This call was opened in another window":e.code==4403?"This call is no longer valid. Start again":"Call ended")}
+ w.onclose=e=>{if(ws!==w)return;hang();state(e.code==4000?"Call ended because it was quiet. Start again to continue":e.code==4409?"This call was opened in another window":e.code==4403?"This call is no longer valid. Start again":"Call ended")}
  w.onmessage=e=>got(JSON.parse(e.data))}
 async function listen(){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})
  const src=`registerProcessor("m",class extends AudioWorkletProcessor{constructor(){super();this.b=new Int16Array(512);this.n=0}process(i){const c=i[0][0];if(c)for(const x of c){this.b[this.n++]=Math.max(-1,Math.min(1,x))*32767;if(this.n==512){this.port.postMessage(this.b.slice().buffer);this.n=0}}return true}})`

@@ -99,3 +99,25 @@ def test_lost_gateway_reply_can_be_shown_from_the_console(w):
         for x in ("पैसे वापस", "हाँ भेज दो"): ws.send_json(dict(type="text", text=x)); r = until(ws)[-1]["receipt"]
     assert r["action"]["state"] == "unknown" and w.get("/api/console").json()["gateway"] == "timeout_after"
     w.post("/api/demo", json=dict(do="gateway", value="ok")); w.post("/api/demo", json=dict(do="retry")); assert w.get(f"/api/cases/{id_}", headers=h).json()["action"]["state"] == "pending" and len(A.demo.gw.requests) == 1
+
+
+def test_silence_is_noticed_and_the_call_ends(w, monkeypatch):
+    class Quiet:
+        def say(self, text): return b"sound"
+        def finished(self, pcm): return True
+    monkeypatch.setitem(A.voice, "on", True); monkeypatch.setitem(A.voice, "speaker", Quiet()); monkeypatch.setitem(A.voice, "judge", Quiet()); monkeypatch.setattr(A, "QUIET", .3)
+    i, t = begin(w)
+    with w.websocket_connect(f"/ws/{i}?token={t}") as ws:
+        until(ws); ws.send_bytes(b"\0" * 1024)
+        said = [next(m["text"] for m in until(ws) if m["type"] == "say") for _ in range(3)]
+        assert "सुन रहे हैं" in said[0] and "बंद कर रही हूँ" in said[2]
+        with pytest.raises(WebSocketDisconnect) as e: ws.receive_json()
+        assert e.value.code == 4000
+    assert A.demo.case(i).case["stage"] == "open"
+
+
+def test_console_numbers_and_hidden_otp(w):
+    i, t = begin(w)
+    with w.websocket_connect(f"/ws/{i}?token={t}") as ws:
+        until(ws); ws.send_json(dict(type="text", text="मेरा OTP 482913 है")); m = until(ws); assert next(x for x in m if x["type"] == "heard")["text"] == "मेरा OTP [hidden] है"
+    n = w.get("/api/console").json()["numbers"]; assert (n["calls"], n["alone"]) == (1, 0) and n["why"] == [["the language model is not available", 1]] and n["actions"] == n["consents"] == 0

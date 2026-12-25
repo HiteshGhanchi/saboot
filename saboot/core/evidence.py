@@ -39,7 +39,7 @@ def record(db, order, id_):
         return f"{id_}: change-of-mind returns within {VERSIONS[order['policy_version']]['return_days']} days of delivery; damaged or wrong items get a refund or a replacement"
     if id_.startswith("gateway:"):
         return id_ + f"; today is {_d(db.now())}"
-    return {"system": "the language model could not be reached", "customer request": "the customer asked for this", "actions: none": "no refund or replacement has been requested for this order"}.get(id_, id_)
+    return {"system": "the language model could not be reached", "customer request": "the customer asked for this", "orders.payment": "this order is cash on delivery", "actions: none": "no refund or replacement has been requested for this order"}.get(id_, id_)
 
 
 def records(db, order, lines):

@@ -109,6 +109,7 @@ class Shops:
         return getattr(self.here, name)
 
 
+QUIET = float(os.environ.get("SABOOT_QUIET", 15))  # seconds of silence before asking
 PUBLIC = os.environ.get("SABOOT_PUBLIC") == "1"
 demo = Shops(Demo(None if PUBLIC or os.environ.get("SABOOT_TEST") == "1" else DATA / "demo.db"))
 mind = Mind()
@@ -306,6 +307,7 @@ async def deliver(case_id, lines):
                 audio = base64.b64encode(await asyncio.to_thread(voice["speaker"].say, u["say"])).decode()
             except Exception:
                 audio = None  # the page still shows the text
+        ws.state.playing.add(u["id"])
         await ws.send_json(dict(type="say", id=u["id"], text=u["show"], act=u["act"], evidence=u["evidence"], audio=audio, last=n == len(lines) - 1))
     c = demo.case(case_id)
     await ws.send_json(dict(type="receipt", receipt=receipt(c)))
@@ -362,6 +364,7 @@ class Session:
     async def run(self, text=None, pcm=None):
         """Until the controller is called nothing has happened, so a customer who keeps talking can simply cancel this."""
         spoken, t0 = pcm is not None, time.perf_counter()
+        text = hearing.hide(text) if text else text  # before the trace, the model or the database see it
         with trace.turn(session(self.c), self.c.order["customer"], "[speech]" if spoken else text, ["voice" if spoken else "typed"], **meta(self.c)) as s:
             try:
                 lines = await self.answer(s, text, pcm, t0)
@@ -376,7 +379,7 @@ class Session:
         if pcm is not None:
             with trace.step("listen", "CHAIN", f"[{len(pcm) / 32000:.1f} s of audio]") as x:
                 text, heard_by = await voice["ears"].hear(pcm)
-                text = hearing.tidy(text or "")
+                text = hearing.hide(hearing.tidy(text or ""))
                 x.set(saboot__listener=heard_by)
                 x.out(text)
             s.set(input__value=text)
@@ -415,6 +418,7 @@ class Session:
     def check(self, pcm, text):
         with trace.step("second_listener", "GUARDRAIL", text) as x:
             r = voice["ears"].check(pcm)
+            r = hearing.hide(r) if r else r
             x.out("could not be reached" if r is None else r)
             return r
 
@@ -434,6 +438,29 @@ class Session:
         except (WebSocketDisconnect, RuntimeError):
             pass
 
+    async def watch(self):
+        """On a voice call, asks twice when nobody speaks, then ends the call. The case stays open.
+        Never while a line is playing, a reply is being made, or the customer is off taking a photo."""
+        q = self.ws.state
+        while True:
+            await asyncio.sleep(QUIET / 15)
+            if q.playing or q.talking or self.work and not self.work.done() or self.c.case["stage"] == "photo":
+                q.since = time.monotonic() if not q.playing else q.since
+                continue
+            if time.monotonic() - q.since < QUIET:
+                continue
+            q.asked += 1
+            async with self.lock:
+                await deliver(self.id, act(self.c, "[silence]", lambda: self.c.silent(q.asked)))
+            q.since = time.monotonic()
+            if q.asked > 2:
+                for _ in range(40):  # let the goodbye play
+                    if not q.playing:
+                        break
+                    await asyncio.sleep(.25)
+                await self.ws.close(4000)
+                return
+
     def interrupted(self):
         """The customer spoke again before we answered: join the two pieces into one turn."""
         if self.work and not self.work.done():
@@ -451,11 +478,12 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
         await ws.close(4403)
         return
     await ws.accept()
+    ws.state.playing, ws.state.since, ws.state.talking, ws.state.asked = set(), time.monotonic(), False, 0
     if id_ in demo.live:
         await demo.live[id_].close(4409)
     demo.live[id_] = ws
     s = Session(ws, id_)
-    seg, buf = None, b""
+    seg, buf, watch = None, b"", None
     try:
         s.c.refunds.reconcile()
         await deliver(id_, s.c.greet())
@@ -469,11 +497,15 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
                 if seg is None:
                     from ..agent.voice import Segmenter
                     seg = Segmenter(voice["judge"].finished)
+                    watch = asyncio.create_task(s.guard(s.watch()))
                 buf += m["bytes"]
                 while len(buf) >= 1024:
                     frame, buf = buf[:1024], buf[1024:]
                     r = seg.feed(frame)
+                    if r:
+                        ws.state.talking, ws.state.since, ws.state.asked = r == "speech", time.monotonic(), 0
                     if r == "speech":
+                        ws.state.playing.clear()
                         s.interrupted()
                         await ws.send_json(dict(type="stop"))
                     elif r:
@@ -488,7 +520,10 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
                 continue
             if j.get("type") == "played" and isinstance(j.get("id"), int):
                 s.c.heard(j["id"])
+                ws.state.playing.discard(j["id"])
+                ws.state.since = time.monotonic()
             elif j.get("type") == "text" and str(j.get("text", "")).strip():
+                ws.state.since, ws.state.asked = time.monotonic(), 0
                 if not (s.work and not s.work.done()):
                     s.begin(text=str(j["text"]).strip()[:500])
             elif j.get("type") == "tap":
@@ -498,8 +533,9 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
-        if s.work:
-            s.work.cancel()
+        for t in (s.work, watch):
+            if t:
+                t.cancel()
         if demo.live.get(id_) is ws:
             del demo.live[id_]
         await asyncio.to_thread(trace.flush)
@@ -521,7 +557,21 @@ def staff(request: Request, key):
 def queue(request: Request, x_console_key: str = Header("")):
     staff(request, x_console_key)
     rows = demo.db.all("SELECT c.id,c.stage,c.owner,c.opened_at,o.id order_id,o.item FROM cases c JOIN orders o ON o.id=c.order_id ORDER BY c.stage='person' DESC, c.id DESC")
-    return dict(now=demo.db.now(), gateway=demo.gw.mode, cases=rows)
+    return dict(now=demo.db.now(), gateway=demo.gw.mode, cases=rows, numbers=numbers())
+
+
+def numbers():
+    """How the shop's calls went. A call counts once the customer has said or done something."""
+    db = demo.db
+    calls = {r["id"] for r in db.all("SELECT DISTINCT c.id FROM cases c JOIN turns t ON t.case_id=c.id")}
+    passed = {r["case_id"]: r["basis"] for r in db.all("SELECT case_id,basis FROM promises WHERE about='person' ORDER BY id DESC") if not r["basis"].startswith("confirm the replacement")}
+    why = {}
+    for i in calls & set(passed):
+        why[passed[i]] = why.get(passed[i], 0) + 1
+    one = lambda q: db.one(q)["n"]
+    return dict(calls=len(calls), alone=len(calls - set(passed)), why=sorted(why.items(), key=lambda x: -x[1]),
+                refunds=one("SELECT COUNT(*) n FROM actions WHERE kind='refund' AND state NOT IN ('failed')"), consents=one("SELECT COUNT(*) n FROM consents"), actions=one("SELECT COUNT(*) n FROM actions"),
+                promises={r["state"]: r["n"] for r in db.all("SELECT state,COUNT(*) n FROM promises GROUP BY state")})
 
 
 @app.get("/api/console/{id_}")

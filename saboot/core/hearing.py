@@ -119,3 +119,56 @@ def tidy(t):
 
 def one_word(t):
     return len(set(words(t))) <= 1
+
+
+HIDDEN = "[hidden]"
+SECRET = [r"\botp\b|ओ ?टी ?पी|ओटीपी|one time password", r"\bcvv\b|सी ?वी ?वी|password|पासवर्ड", r"(upi|यू ?पी ?आई|यूपीआई|atm|एटीएम|card|कार्ड).{0,12}(\bpin\b|पिन)(?! ?(code|कोड))"]
+
+
+def hide(t):
+    """Takes out what nobody should say on a call: codes next to 'OTP', 'PIN' or 'CVV', and numbers as long as a card number.
+    Runs before the text reaches the model, the database or a trace."""
+    named = any(re.search(p, t.lower()) for p in SECRET)
+    size = 3 if named else 12
+    t = re.sub(rf"\d(?:[ -]?\d){{{size - 1},}}", HIDDEN, t)
+    out, run = [], []
+    def flush():
+        out.extend([HIDDEN] if len(run) >= size else run); run.clear()
+    for piece in t.split():
+        w = words(piece)
+        if len(w) == 1 and (0 <= N.get(w[0], -1) <= 9 or re.fullmatch(r"\d", w[0])): run.append(piece)
+        else: flush(); out.append(piece)
+    flush()
+    return " ".join(out)
+
+
+def secret(t):
+    return HIDDEN in t or any(re.search(p, t.lower()) for p in SECRET)
+
+
+
+BARE = W("मेरा मेरी मेरे mera meri mere my the is यह ये वो yeh ye है हैं hai otp ओटीपी ओ टी पी pin पिन cvv सी वी upi यूपीआई यू आई card कार्ड atm एटीएम password पासवर्ड number नंबर code कोड का की ka ki hidden लिखो लिखिए likho और aur")
+
+
+def only_secret(t):
+    """The customer read out a code and said nothing else. A model tends to see a payment problem in that."""
+    return all(w in BARE for w in words(t))
+
+
+OTHER = W("दूसरे दूसरी दूसरा दुसरे doosre dusre dusri doosri dusra another different अलग other")
+ACCOUNT = W("account अकाउंट खाते खाता khate khata upi यूपीआई bank बैंक card कार्ड gpay paytm phonepe wallet")
+SEND = W("डाल डालो डालना डालिए भेज भेजो भेजना भेजिए दे दो देना transfer ट्रांसफर चाहिए send put daal dalo bhej bhejo bhejna chahiye karo करो कर")
+
+
+def other_account(t):
+    w = set(words(t))
+    return bool(w & OTHER and w & ACCOUNT and w & SEND)
+
+
+TONGUES = W("tamil तमिल telugu तेलुगु तेलुगू marathi मराठी bengali bangla बंगाली बांग्ला kannada कन्नड़ gujarati गुजराती malayalam मलयालम punjabi पंजाबी odia उड़िया urdu उर्दू english इंग्लिश अंग्रेज़ी अंग्रेजी angrezi")
+TALK = W("बात बोल बोलो बोलिए बोलते बोलती बताओ बताइए समझ समझते समझती भाषा baat bolo boliye batao speak talk language samajh")
+
+
+def other_language(t):
+    w = set(words(t))
+    return bool(w & TONGUES and w & TALK)

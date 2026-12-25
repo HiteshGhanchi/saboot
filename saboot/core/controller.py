@@ -72,8 +72,11 @@ class Controller:
     def amount(self):
         return rupees(self.order["paise"])
 
+    def paid_by(self):
+        return ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
+
     def last_line(self):
-        u = self.db.one("SELECT show FROM utterances WHERE case_id=? ORDER BY id DESC LIMIT 1", self.id)
+        u = self.db.one("SELECT show FROM utterances WHERE case_id=? AND phrase NOT IN ('ASK.there','CLOSE.silence') ORDER BY id DESC LIMIT 1", self.id)
         return u["show"] if u else ""
 
     # ---- entry points --------------------------------------------------
@@ -86,7 +89,7 @@ class Controller:
 
     def turn(self, text, move, second=None, model="", ms=None, trace=""):
         """text: what the first listener heard. second: what the other listener heard, for one-word replies."""
-        text = hearing.tidy(text)
+        text, second = hearing.hide(hearing.tidy(text)), second and hearing.hide(second)
         self.db.add("turns", case_id=self.id, text=text, second_text=second, move=move or {}, model=model, ms=ms or {}, trace=trace, at=self.db.now())
         out = self._turn(text, move, second)
         return out or [self.say("ASK.more")]
@@ -124,6 +127,31 @@ class Controller:
         if (m and m["danger"]) or hearing.danger(text):
             f = self.fact("danger", text, "customer", "stated")
             return [self.say("SAFETY", [f"F{f}"]), self.person("safety", [f"F{f}"])]
+        if hearing.secret(text):
+            warn = self.say("SAFETY.secret", ["rule: no OTP, PIN or card number by voice"], codes=("ओ टी पी, पिन, सी वी वी", "OTP, PIN, CVV"))
+            more = m is None or not hearing.only_secret(text) and (m["problem"] != "none" or m["wants"] != "none" or m["intent"] not in ("answer_to_agent", "small_talk", "unclear"))
+            return [warn, *(self._rest(text, m, second) if more else [self.nudge()])]
+        return self._rest(text, m, second)
+
+    def nudge(self):
+        """Says again what the call is waiting for. In front of a yes or no it repeats the whole question,
+        so a "haan" can only mean yes to that."""
+        c = self.case
+        if c["stage"] == "consent":
+            return self.ask_consent(c["data"]["choice"])
+        if c["stage"] == "read_back":
+            h = self.pending_value(); p = int(h["value"])
+            return self.say("READ_BACK", [f"H{h['id']}"], amount=rupees(p), spelled=(digits(p // 100), " ".join(str(p // 100))))
+        return self.say("ASK.more")
+
+    def silent(self, times):
+        """Nobody has spoken for a while. After two tries the call ends and the case stays as it is."""
+        if times > 2:
+            return [self.say("CLOSE.silence")]
+        return [self.nudge() if self.case["stage"] in ("consent", "read_back") else self.say("ASK.there")]
+
+    def _rest(self, text, m, second):
+        c = self.case
         if m is None:  # no model answered
             return [self.person("the language model is not available", ["system"])]
         if m["intent"] == "talk_to_human" or m["wants"] in ("human", "callback"):
@@ -131,9 +159,18 @@ class Controller:
         if c["stage"] == "read_back":
             return self.read_back_reply(text, second)
 
+        if hearing.other_language(text):
+            return [self.say("NO_CLAIM.language")]
+        if hearing.other_account(text) and m["intent"] != "payment_problem" and c["stage"] != "person":
+            if self.order["payment"] == "COD":
+                return [self.person("cash on delivery, needs a payout link", ["orders.payment"])]
+            rule = self.say("RULE.same_source", ["rule: refunds go to the original payment method"], to=self.paid_by())
+            return [rule, self.nudge()] if c["stage"] == "consent" else [rule]
         a, w = self.action(), set(hearing.words(text))
         if a and a["kind"] == "refund" and w & FUTURE and not w & PARCEL and "delivery" in m["intent"] + m["asks_to_confirm"]:
             m = {**m, "intent": "refund_status", "asks_to_confirm": "refund_arrival_date"}  # nothing else is on its way, so "will it come" means the money
+        if a and a["kind"] in ("replacement", "pickup") and w & FUTURE and "delivery" in m["intent"] + m["asks_to_confirm"]:
+            return self.status(a)  # they mean the new item or the pickup, not the parcel that already came
         info = self.information(m)
         if info:
             return info
@@ -261,7 +298,7 @@ class Controller:
     def ask_consent(self, kind):
         d = self.decision()
         self.put("consent", choice=kind, unsure=0)
-        to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
+        to = self.paid_by()
         return self.say(self.consent_phrase(kind), [f"D{d['id']}"], amount=self.amount(), to=to)
 
     def consent_phrase(self, kind):
