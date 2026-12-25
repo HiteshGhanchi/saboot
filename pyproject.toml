@@ -1,0 +1,12 @@
+[project]
+name = "saboot"
+version = "0.1.0"
+description = "Hinglish customer support voice agent that only says what it can prove"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "websockets>=13", "httpx", "fi-instrumentation-otel==1.5.2", "numpy", "soundfile", "onnxruntime", "transformers"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

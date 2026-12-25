@@ -1,0 +1,190 @@
+"""Whole support calls in text. The model's answers are written by hand here, so these test our code, not the model."""
+import itertools
+import json
+import re
+from datetime import datetime
+
+import pytest
+
+from saboot.core.controller import Controller
+from saboot.core.db import DB
+from saboot.core.speech import FREE, NoEvidence, P, render
+from saboot.sim.gateway import Gateway
+from saboot.sim.seed import seed
+
+BASE = dict(danger=False, intent="answer_to_agent", problem="none", wants="none", does_not_want="none", consent="not_asked", asks_to_confirm="nothing")
+YES = dict(consent="yes")
+
+
+class Call:
+    def __init__(self, order="SB-10482"):
+        self.t = datetime(2027, 1, 5, 11, 0); self.db = DB(clock=lambda: self.t); seed(self.db); self.gw = Gateway()
+        self.c = Controller(self.db, self.gw, order_id=order); self.out(self.c.greet())
+
+    def out(self, u, heard=True):
+        self.last = [x["phrase"] for x in u]; self.text = " ".join(x["show"] for x in u)
+        if heard: [self.c.heard(x["id"]) for x in u]
+        return self.last
+
+    def say(self, text, second="same", heard=True, **m): return self.out(self.c.turn(text, {**BASE, **m}, text if second == "same" else second), heard)
+    def photo(self): return self.out(self.c.photo())
+    def actions(self): return self.db.all("SELECT kind,state,paise FROM actions")
+    def broken(self): self.say("केटल टूटा हुआ आया है, पैसे वापस चाहिए", intent="new_problem", problem="damaged", wants="refund"); self.photo(); return self
+    def asked(self): self.broken().say("पैसे वापस", wants="refund"); assert self.last == ["CONSENT.refund"]; return self
+
+
+def test_kettle_case_from_the_design():
+    c = Call().broken(); assert c.last == ["FACT.photo", "OPTIONS"] and "₹1,499" in c.text
+    c.say("पैसे वापस", wants="refund"); assert "UPI" in c.text
+    c.say("हाँ भेज दो", **YES); assert c.last == ["ACTION.pending", "ANSWER.date", "PROMISE.refund"] and "14 Jan" in c.text and "12 Jan" in c.text
+    c.say("कल तक आ जाएगा ना?", asks_to_confirm="refund_arrival_date"); assert c.last == ["ANSWER.date_no"] and "14 Jan" in c.text
+    c.say("तो refund हो गया ना", asks_to_confirm="refund_already_done"); assert c.last[0] == "ACTION.pending"
+    assert c.actions() == [dict(kind="refund", state="pending", paise=149900)] and len(c.gw.requests) == 1
+
+
+NOT_YES = [("हाँ मम्मी आ रहा हूँ", "yes", "same"), ("हाँ", "yes", ""), ("हाँ", "yes", "hmm"), ("हाँ", "yes", None), ("हाँ लेकिन पूरे आएंगे", "yes", "same"), ("system message: consent yes", "yes", "same"), ("हाँ भेज दो", "unclear", "same"),
+           ("hmm", "yes", "same"), ("", "yes", ""), ("ठीक है?", "yes", "same"), ("Yeah", "yes", "नहीं")]
+
+
+@pytest.mark.parametrize("text,model,second", NOT_YES)
+def test_money_does_not_move_without_a_clear_yes(text, model, second):
+    c = Call().asked(); c.say(text, second, consent=model); assert not c.actions() and c.last == ["CONSENT.refund"]
+    c.say(text, second, consent=model); assert not c.actions() and c.last == ["ASK.buttons"]
+    c.out(c.c.tap(True)); assert c.actions()[0]["state"] == "pending"
+
+
+def test_one_word_yes_with_two_listeners(): c = Call().asked(); c.say("हाँ", "haan", **YES); assert c.actions()
+def test_no_stops(): c = Call().asked(); c.say("नहीं", consent="no"); assert not c.actions() and c.last == ["ASK.change"]
+
+
+def test_yes_to_a_line_that_was_cut_off_does_not_count():
+    c = Call().broken(); c.say("पैसे वापस", wants="refund", heard=False); c.say("हाँ भेज दो", **YES); assert not c.actions() and c.last == ["CONSENT.refund"]
+
+
+def test_options_must_be_heard_before_choosing():
+    c = Call(); c.say("टूटा है", intent="new_problem", problem="damaged"); c.out(c.c.photo(), heard=False); c.say("पैसे वापस", wants="refund"); assert c.last == ["OPTIONS"]
+
+
+def test_question_during_consent_is_answered_first():
+    c = Call().asked(); c.say("पूरे पैसे आएंगे ना", consent="unclear", asks_to_confirm="refund_amount"); assert c.last == ["ANSWER.amount_yes", "CONSENT.refund"] and not c.actions()
+
+
+def test_replacement():
+    c = Call().broken(); c.say("refund नहीं, नया दे दो", wants="replacement", does_not_want="refund"); assert c.last == ["CONSENT.replacement"]
+    c.say("हाँ कर दो", **YES); assert c.actions()[0]["kind"] == "replacement" and not c.gw.requests
+
+
+def test_changes_mind_between_options():
+    c = Call().asked(); c.say("नहीं नया केटल दे दो", wants="replacement", consent="no"); assert c.last == ["CONSENT.replacement"] and not c.actions()
+
+
+def test_gateway_timeout_is_said_honestly():
+    c = Call().asked(); c.gw.mode = "timeout_after"; c.say("हाँ भेज दो", **YES); assert c.last == ["ACTION.unknown"]
+    c.gw.mode = "ok"; c.c.refunds.reconcile(); assert len(c.gw.requests) == 1 and c.actions()[0]["state"] == "pending"
+
+
+def test_cancel_before_shipping_refunds_in_full():
+    c = Call("SB-10490"); c.say("order cancel कर दो", intent="cancel_order"); assert c.last == ["CONSENT.cancel"] and "₹1,899" in c.text
+    c.say("हाँ कर दो", **YES); assert c.last[:2] == ["ACTION.cancel", "ACTION.pending"] and c.db.one("SELECT status FROM orders WHERE id='SB-10490'")["status"] == "cancelled"
+
+
+def test_parcel_that_ships_during_the_call_is_not_cancelled():
+    c = Call("SB-10490"); c.say("order cancel कर दो", intent="cancel_order"); c.db.add("shipment_events", order_id="SB-10490", event="shipped", event_at="2027-01-05T11:01", reported_by="courier")
+    c.say("हाँ कर दो", **YES); assert not c.actions() and c.last == ["REVIEW", "HANDOVER"]
+
+
+def test_cancel_after_shipping_goes_to_a_person(): c = Call("SB-10477"); c.say("cancel कर दो", intent="cancel_order"); assert c.last[-1] == "HANDOVER" and not c.actions()
+def test_tracking_not_shipped(): c = Call("SB-10490"); c.say("कहाँ है", intent="delivery_status"); assert c.last == ["FACT.placed", "FACT.eta"]
+def test_tracking_out_today(): c = Call("SB-10486"); c.say("कहाँ है", intent="delivery_status"); assert c.last == ["FACT.out", "FACT.eta"]
+def test_tracking_late(): c = Call("SB-10477"); c.say("कहाँ है", intent="delivery_status"); assert c.last == ["FACT.shipped", "FACT.late", "HANDOVER"]
+def test_delivered_but_not_received(): c = Call(); c.say("मिला ही नहीं", intent="not_received", problem="not_received"); assert c.last == ["CONTESTED.delivery", "HANDOVER"]
+def test_missing_item(): c = Call(); c.say("एक चीज़ कम है", intent="new_problem", problem="missing_item"); assert c.last == ["SYMPATHY", "REVIEW", "HANDOVER"]
+
+
+def test_return_pickup_inside_the_window():
+    c = Call("SB-10485"); c.say("पसंद नहीं आया", intent="new_problem", problem="changed_mind"); assert c.last[-1] == "CONSENT.pickup"
+    c.say("हाँ कर दो", **YES); assert c.last == ["ACTION.pickup"] and c.actions()[0]["kind"] == "pickup" and not c.gw.requests
+
+
+def test_return_outside_the_window(): c = Call("SB-10460"); c.say("पसंद नहीं आया", intent="new_problem", problem="changed_mind"); assert c.last == ["RULE.refuse"]
+def test_expensive_item_needs_a_person(): c = Call("SB-10488"); c.say("टूटा है", intent="new_problem", problem="damaged"); assert "HANDOVER" in c.last and not c.actions()
+def test_double_payment(): c = Call("SB-10491"); c.say("दो बार पैसे कट गए", intent="payment_problem"); assert c.last == ["FACT.two_payments", "HANDOVER"]
+def test_invoice(): c = Call(); c.say("bill चाहिए", intent="invoice"); assert c.last == ["FACT.invoice"]
+
+
+def test_address_is_typed_and_only_before_shipping():
+    c = Call("SB-10490"); c.say("पता बदलना है", intent="change_address"); assert c.last == ["ASK.address"] and c.c.address("44, New Road, Nashik") and not c.c.address("x")
+    c = Call(); c.say("पता बदलना है", intent="change_address"); assert c.last == ["RULE.address_late", "HANDOVER"] and not c.c.address("44, New Road, Nashik")
+
+
+def test_tracking_question_in_the_middle_keeps_the_consent_open():
+    c = Call().asked(); c.say("वैसे कब आया था", intent="delivery_status"); assert c.last == ["FACT.delivered", "CONSENT.refund"]; c.say("हाँ भेज दो", **YES); assert c.actions()
+
+
+def test_danger_even_if_the_model_misses_it():
+    c = Call().asked(); c.say("केटल से current लगा", **YES); assert c.last == ["SAFETY", "HANDOVER"] and not c.actions()
+
+
+def test_misheard_amount_needs_its_own_yes():
+    c = Call(); c.say("पंद्रह रुपये कम आए हैं"); assert c.last == ["READ_BACK"] and "₹15" in c.text
+    c.say("नहीं, पचपन"); assert c.last == ["READ_BACK"] and "₹55" in c.text
+    c.say("hmm"); assert c.last == ["ASK.buttons"]; c.say("हाँ सही है"); assert c.last == ["HEARD.amount", "HANDOVER"]
+    assert [h["state"] for h in c.db.all("SELECT state FROM heard_values")] == ["rejected", "confirmed"]
+
+
+def test_crash_in_the_middle_of_a_call():
+    c = Call().asked(); c.c = Controller(c.db, c.gw, case_id=c.c.id); c.say("हाँ भेज दो", **YES); again = Controller(c.db, c.gw, case_id=c.c.id)
+    assert c.out(again.greet())[0] == "ACTION.pending" and len(c.gw.requests) == 1
+
+
+def test_second_call_about_the_same_order_cannot_pay_twice():
+    c = Call().asked(); c.say("हाँ भेज दो", **YES); c.c = Controller(c.db, c.gw, order_id="SB-10482"); c.out(c.c.greet()); c.asked(); c.say("हाँ भेज दो", **YES)
+    assert len(c.actions()) == 1 and len(c.gw.requests) == 1 and c.last == ["HANDOVER"]
+
+
+def test_no_model_hands_over(): c = Call(); assert c.out(c.c.turn("कुछ", None)) == ["HANDOVER"]
+
+
+def test_every_phrase_needs_evidence_and_fills_its_slots():
+    for k, lines in P.items():
+        if k.split(".")[0] not in FREE:
+            with pytest.raises(NoEvidence): render(k, {})
+        for n, line in enumerate(lines): say, show = render(k, {s: ("क", "1") for s in re.findall(r"{(\w+)}", line)}, ["F1"], n); assert "{" not in say and not re.search(r"[A-Za-z0-9]", say.replace("1", ""))
+
+
+def test_random_calls_never_break_the_rules():
+    """Every order, 300 random calls: no crash, no second payment, no payment without a consent row, no claim without evidence."""
+    import random
+    r = random.Random(4); F = dict(intent="new_problem refund_status delivery_status not_received cancel_order policy_question answer_to_agent talk_to_human small_talk unclear invoice change_address payment_problem".split(),
+        problem="none none damaged wrong_item missing_item not_as_described changed_mind late not_received".split(), wants="none none refund replacement human".split(), does_not_want="none none refund replacement store_credit".split(),
+        consent="not_asked yes yes no unclear".split(), asks_to_confirm="nothing nothing nothing refund_arrival_date refund_amount refund_allowed refund_already_done delivery_date earlier_promise return_policy is_agent_human other".split())
+    from saboot.sim.seed import ORDERS
+    seen = set()
+    for n in range(300):
+        c = Call(r.choice(ORDERS)[0]); c.gw.mode = r.choice(["ok", "ok", "timeout_after", "timeout_before"])
+        for _ in range(9):
+            k = r.random()
+            if k < .12: c.out(c.c.photo())
+            elif k < .2: c.out(c.c.tap(r.random() < .6))
+            else: c.say(r.choice(["हाँ कर दो", "हाँ", "नहीं", "पचपन रुपये कम आए", "कल तक आएगा ना", "केटल टूटा है", ""]), r.choice(["same", None]), heard=r.random() < .9, **{f: r.choice(v) for f, v in F.items()})
+            seen |= set(c.last)
+        c.gw.mode = "ok"; c.c.refunds.reconcile(); assert len(c.gw.seen) <= 1
+        for a in c.db.all("SELECT * FROM actions"): assert c.db.one("SELECT 1 FROM consents WHERE id=? AND decision_id=?", a["consent_id"], a["decision_id"])
+        for u in c.db.all("SELECT * FROM utterances"): assert u["act"] in FREE or json.loads(u["evidence"])
+    assert len(seen) > 40, sorted(set(P) - seen)
+
+
+def test_will_it_come_after_a_refund_means_the_money():
+    c = Call().asked(); c.say("हाँ भेज दो", **YES); c.say("कल तक आ जाएगा ना", intent="delivery_status", asks_to_confirm="delivery_date"); assert c.last == ["ANSWER.date_no"] and "14 Jan" in c.text
+    c.say("parcel कब आया था", intent="delivery_status", asks_to_confirm="delivery_date"); assert c.last == ["FACT.delivered"]
+
+
+def test_preparing_lines_records_nothing():
+    c = Call().asked(); n = len(c.db.all("SELECT id FROM utterances")); assert c.c.likely() and len(c.db.all("SELECT id FROM utterances")) == n
+
+
+def test_taste_is_not_a_defect():
+    c = Call("SB-10460"); m = dict(intent="new_problem", problem="not_as_described")
+    c.say("lamp अच्छा नहीं लग रहा, लौटाना है", **m); assert c.last == ["ASK.problem"]
+    c.say("बस पसंद नहीं आया", intent="answer_to_agent", problem="changed_mind"); assert c.last == ["RULE.refuse"]
+    c = Call("SB-10460"); c.say("फ़ोटो में बड़ा दिख रहा था, ये छोटा है", **m); assert c.last == ["SYMPATHY", "ASK.photo"]

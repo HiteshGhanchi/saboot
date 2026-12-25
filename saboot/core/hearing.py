@@ -1,0 +1,121 @@
+"""Reads consent, danger, amounts and dates from Hinglish text with plain code. Built and measured in docs/MODEL_TESTS.md."""
+import datetime as D
+import re
+import unicodedata
+
+
+def words(t):
+    t = unicodedata.normalize("NFD", t.lower().translate(str.maketrans("०१२३४५६७८९", "0123456789"))); t = re.sub(r"(?<=\d),(?=\d)", "", re.sub("[़ंँ]", "", t))
+    return re.findall(r"[\u0900-\u0963]+|[a-z]+|\d+", t)
+W = lambda s: {x for x in words(s)}
+YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi")
+FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji refund रिफंड पैसे paise वापस wapas wapis ना na तो to फिर phir")
+def consent(t):
+    """yes only when every word is agreement or 'do it'. One unknown word is enough to ask again."""
+    w = words(t)
+    if any(x in W("नहीं नही nahi nahin no मत mat mana मना don dont") for x in w): return "no" if not any(x in YES for x in w[:1]) else "unclear"
+    if t.strip().endswith("?") or "..." in t or "…" in t or not w: return "unclear"
+    ok = all(x in YES or x in FILL for x in w) and (any(x in YES for x in w) or w[-2:] in ([*map(str, words("कर दो"))], words("कर दीजिए"), words("kar do"), words("कर 2"), words("go ahead")))
+    return "yes" if ok and not (w[-1] in W("ना na")) else "unclear"
+DANGER = [r"करंट|करेंट|current|shock|शॉक", r"धुआ|धुंआ|धुँआ|dhua|smoke|स्मोक", r"आग (लग|पकड)|aag lag|fire|फायर|जल गय|jal gay|जला|burn", r"(हाथ|haath|hand|उंगली|पैर|finger).{0,12}(कट|kat|cut|जल|jal|चोट)", r"चोट|chot|खून|khoon|blood|injur|hospital|अस्पताल|हॉस्पिटल", r"blast|ब्लास्ट|फट गय|phat gay|विस्फोट|explod"]
+def danger(t): t = re.sub("[़ंँ]", "", unicodedata.normalize("NFD", t.lower())); return any(re.search(re.sub("[़ंँ]", "", unicodedata.normalize("NFD", p)), t) for p in DANGER)
+U = "शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सतासी अठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे".split()
+N = {words(w)[0]: i for i, w in enumerate(U)}; N.update({words(k)[0]: v for k, v in {"ज़ीरो": 0, "छः": 6, "निन्यानबे": 99, "पन्द्रह": 15, "नब्बे": 90, "पांच": 5}.items()})
+MUL = {words(k)[0]: v for k, v in {"सौ": 100, "हज़ार": 1000, "लाख": 100000, "sau": 100, "hazaar": 1000, "hundred": 100, "thousand": 1000}.items()}; FR = {words(k)[0]: v for k, v in {"साढ़े": .5, "सवा": .25, "पौने": -.25}.items()}; FX = {words(k)[0]: v for k, v in {"डेढ़": 1.5, "ढाई": 2.5}.items()}
+def amount(t):
+    """First spoken amount. Handles 'पौने दो सौ', and the half-converted 'पौने 200' that speech services produce."""
+    tot, cur, fr, seen = 0, None, 0, False
+    for w in words(t):
+        if w in FR: fr = FR[w]; seen = True
+        elif w in FX: cur = FX[w]; seen = True
+        elif w in N or w.isdigit():
+            v = int(w) if w.isdigit() else N[w]
+            if fr and w.isdigit() and v >= 100 and v % 100 == 0: m = 1000 if v % 1000 == 0 else 100; v = v + fr*m; fr = 0; tot += v; seen = True; continue
+            cur = v + fr; fr = 0; seen = True
+        elif w in MUL: tot += (cur if cur is not None else 1 + fr)*MUL[w]; cur = None; fr = 0; seen = True
+        elif seen: break
+    v = tot + (cur or 0); return int(v) if seen and v == int(v) else None
+
+MON = {}
+for i, s in enumerate(["जनवरी january jan janvari","फरवरी फ़रवरी february feb farvari","मार्च march mar","अप्रैल april apr","मई may mai","जून june jun","जुलाई july jul julai","अगस्त august aug agast","सितंबर सितम्बर september sep sept sitambar","अक्टूबर अक्तूबर october oct aktubar","नवंबर नवम्बर november nov navambar","दिसंबर दिसम्बर december dec disambar"], 1):
+    for w in words(s): MON[w] = i
+DAY = {}
+for i, s in enumerate(["सोमवार monday somvar","मंगलवार tuesday mangalvar","बुधवार wednesday budhvar","गुरुवार बृहस्पतिवार thursday guruvar","शुक्रवार friday shukravar","शनिवार saturday shanivar","रविवार इतवार sunday ravivar itvar"]):
+    for w in words(s): DAY[w] = i
+PAST = W("था थे थी tha the thi हुआ हुई hua hui किया kiya आया आई aaya aayi मिला मिली mila गया गई gaya"); FUT = W("होगा होगी hoga hogi आएगा आएगी aayega आऊंगा मिलेगा milega करूंगा चाहिए chahiye")
+def date(t, today, future=False):
+    """future=True when the question itself is about the future, as in 'kal tak aa jayega na'."""
+    w = words(t); past, fut = any(x in PAST for x in w), any(x in FUT for x in w); sign = 1 if future else -1 if past and not fut else 1 if fut and not past else 0
+    out = None
+    for i, x in enumerate(w):
+        if x in MON:
+            near = [v for v in (w[i-1] if i else "", w[i+1] if i+1 < len(w) else "") if v in N or v.isdigit()]
+            if near:
+                d = int(near[0]) if near[0].isdigit() else N[near[0]]
+                try: c = [D.date(y, MON[x], d) for y in (today.year-1, today.year, today.year+1)]
+                except ValueError: continue
+                out = min(c, key=lambda c: abs((c-today).days))
+        elif x in W("आज aaj today"): out = today
+        elif x in W("yesterday"): out = today-D.timedelta(1)
+        elif x in W("tomorrow"): out = today+D.timedelta(1)
+        elif x in W("कल kal") and sign: out = today+D.timedelta(sign)
+        elif x in W("परसों परसो parso parson") and sign: out = today+D.timedelta(2*sign)
+        elif x in DAY and sign: k = (DAY[x]-today.weekday()) % 7 if sign > 0 else -((today.weekday()-DAY[x]) % 7); out = today+D.timedelta(k or 7*sign)
+    return out
+
+NEG = W("नहीं नही नहि ना न no not nope nahi nahin na गलत galat wrong मत mat incorrect")
+AGREE = W("हाँ हां हा जी yes haan han ha ji yeah yep सही sahi सहि ठीक theek thik ok okay ओके बिल्कुल बिलकुल bilkul correct right करेक्ट यही yahi")
+PAD = W("है hai हैं यह ये वह वो yeh ye that is s it सर sir मैडम madam भाई bhai")
+NOTNUM = W("मिनट minute second सेकंड बार baar din दिन")
+def values(t):
+    """Every number the customer said, as whole amounts. 'एक मिनट' and 'कर दो' are not amounts."""
+    out, seg, w = [], [], words(t) + ["."]
+    for i, x in enumerate(w):
+        if x in N or x in MUL or x in FR or x in FX or x.isdigit(): seg.append(x); continue
+        if seg and not (x in NOTNUM) and seg not in ([words("दो")[0]], [words("एक")[0]], ["1"], ["2"]):
+            v = amount(" ".join(seg)); out += [v] if v is not None else []
+        seg = []
+    return out
+def date_reply(t, offered, today):
+    """Same rules for a date. A bare day number ('nahi, ikatees') keeps the month we read back."""
+    w, said = words(t), date(t, today)
+    if said is None and not any(x in MON for x in w):
+        day = [n for n in values(t) if 1 <= n <= 31 and n != offered.day]
+        if day:
+            try: said = offered.replace(day=day[-1])
+            except ValueError: return "unclear", None
+    if said and said != offered: return "no", said
+    if said == offered: w = [x for x in w if not (x in N or x in MON or x.isdigit())]; t = " ".join(w) or "हाँ"
+    return reply(t, None)
+def reply(t, offered, today=None):
+    """→ ('yes'|'no'|'unclear', new value or None). offered is an amount, or a date when today is given."""
+    if today: return date_reply(t, offered, today)
+    if any(ch.isalpha() and not (ch.isascii() or "\u0900" <= ch <= "\u097f") for ch in t): return "unclear", None     # another script = misheard
+    if words(t) in (["yeah"], ["yep"], ["ha"]): return "unclear", None                                               # "ना" and "क्या" were both heard as "Yeah"
+    w, new = words(t), [v for v in values(t) if v != offered]
+    if new: return "no", new[-1]                       # any different amount means the first one was wrong
+    if any(x in NEG for x in w):                        # 'सही है ना' style endings are a question, not an answer
+        return ("unclear", None) if any(x in AGREE - W("जी ji") for x in w) else ("no", None)
+    if t.strip().endswith("?") or not w: return "unclear", None
+    num = [x for x in w if x in N or x in MUL or x in FR or x in FX or x.isdigit() or x in W("रुपये रुपए रूपये rupaye rupees")]
+    rest = [x for x in w if x not in num]
+    return ("yes", None) if (offered in values(t) or any(x in AGREE for x in rest)) and all(x in AGREE or x in PAD for x in rest) else ("unclear", None)
+
+
+TASTE = W("पसंद pasand अच्छा achha accha acha अच्छी achhi मन man जँच जंच jach जम jam भाया भाई pasand like liked fit फिट size साइज़ साइज छोटा छोटी छोटे बड़ा बड़ी बड़े chhota bada tight loose")
+COMPARED = W("photo फ़ोटो फोटो तस्वीर दिखाया दिखा दिख लिखा likha बताया website app description अलग alag जैसा jaisa different असली नकली fake duplicate")
+
+
+def may_be_taste(t):
+    """'Achha nahi lag raha' can mean faulty or simply not liked. One gets a refund at any time, the other only for a few days."""
+    w = set(words(t))
+    return bool(w & TASTE) and not w & COMPARED
+
+
+def tidy(t):
+    """Maya writes the Hindi full stop as a lone "l" at the end."""
+    return re.sub(r"\s+l\s*$", "", t).strip()
+
+
+def one_word(t):
+    return len(set(words(t))) <= 1

@@ -1,0 +1,469 @@
+"""Runs one case. The model only says what it understood; this file decides what happens and what is said."""
+import json
+from datetime import date, timedelta
+
+from . import hearing, policy
+from .dates import add_working
+from .numbers import day, digits, rupees
+from .refunds import BANK_DAYS, Promises, Refunds
+from .speech import P, render
+
+FUTURE = hearing.W("आएगा आएंगे आयेगा जाएगा जाएंगे जायेगा मिलेगा मिलेंगे होगा aayega aaega ayega aayenge jayega jaega jayenge milega milenge hoga will")
+PARCEL = hearing.W("parcel order delivery deliver पार्सल ऑर्डर डिलीवरी डिलीवर कूरियर courier सामान saman")
+SHORT_PAID = hearing.W("कम kam कटे kate कट काट kat short less")
+
+
+class Controller:
+    def __init__(self, db, gateway, case_id=None, order_id=None):
+        self.db, self.refunds, self.promises = db, Refunds(db, gateway), Promises(db)
+        if case_id is None:
+            case_id = db.add("cases", order_id=order_id, stage="open", opened_at=db.now())
+        self.id = case_id
+        self.order = db.one("SELECT o.* FROM orders o JOIN cases c ON c.order_id=o.id WHERE c.id=?", case_id)
+        if not db.one("SELECT 1 FROM facts WHERE case_id=?", case_id):
+            self.fact("paid", self.order["paise"], "payment record", "recorded")
+            for e in db.all("SELECT * FROM shipment_events WHERE order_id=? ORDER BY event_at", self.order["id"]):
+                self.fact(e["event"], e["event_at"], e["reported_by"], "reported")
+
+    # ---- small helpers -------------------------------------------------
+    @property
+    def case(self):
+        c = self.db.one("SELECT * FROM cases WHERE id=?", self.id)
+        c["data"] = json.loads(c["data"])
+        return c
+
+    def put(self, stage=None, **data):
+        c = self.case
+        self.db.set("cases", self.id, stage=stage or c["stage"], data=json.dumps({**c["data"], **data}, ensure_ascii=False))
+
+    def fact(self, kind, value, source, strength):
+        i = self.db.add("facts", case_id=self.id, kind=kind, value=str(value), source=source, strength=strength, at=self.db.now())
+        self.db.c.execute("UPDATE facts SET superseded_by=? WHERE case_id=? AND kind=? AND id<? AND superseded_by IS NULL", (i, self.id, kind, i))
+        return i
+
+    def get(self, kind):
+        return self.db.one("SELECT * FROM facts WHERE case_id=? AND kind=? AND superseded_by IS NULL", self.id, kind)
+
+    def say(self, phrase, ev=(), **slots):
+        n = self.db.one("SELECT COUNT(*) n FROM utterances WHERE case_id=? AND phrase=?", self.id, phrase)["n"]
+        slots.setdefault("item", (self.order["item_say"], self.order["item"]))
+        say, show = render(phrase, slots, ev, n)
+        i = self.db.add("utterances", case_id=self.id, act=phrase.split(".")[0], phrase=phrase, evidence=list(ev), say=say, show=show, at=self.db.now())
+        return dict(id=i, act=phrase.split(".")[0], phrase=phrase, say=say, show=show, evidence=list(ev))
+
+    def heard(self, utterance_id):
+        """The page calls this only after the whole line has been played."""
+        self.db.c.execute("UPDATE utterances SET heard=1 WHERE id=? AND case_id=?", (utterance_id, self.id))
+
+    def was_heard(self, phrase):
+        u = self.db.one("SELECT heard FROM utterances WHERE case_id=? AND phrase=? ORDER BY id DESC LIMIT 1", self.id, phrase)
+        return bool(u and u["heard"])
+
+    def decision(self):
+        d = self.db.one("SELECT * FROM decisions WHERE case_id=? ORDER BY id DESC LIMIT 1", self.id)
+        if d:
+            for k in ("options", "must_say", "needs", "inputs"):
+                d[k] = json.loads(d[k])
+        return d
+
+    def action(self):
+        return self.db.one("SELECT * FROM actions WHERE case_id=? ORDER BY id DESC LIMIT 1", self.id)
+
+    def amount(self):
+        return rupees(self.order["paise"])
+
+    def last_line(self):
+        u = self.db.one("SELECT show FROM utterances WHERE case_id=? ORDER BY id DESC LIMIT 1", self.id)
+        return u["show"] if u else ""
+
+    # ---- entry points --------------------------------------------------
+    def greet(self):
+        """A returning caller hears what is already true, not the first question again."""
+        a = self.action()
+        if a:
+            return [*self.status(a), self.say("ASK.more")]
+        return [self.say("GREET")]
+
+    def turn(self, text, move, second=None, model="", ms=None, trace=""):
+        """text: what the first listener heard. second: what the other listener heard, for one-word replies."""
+        text = hearing.tidy(text)
+        self.db.add("turns", case_id=self.id, text=text, second_text=second, move=move or {}, model=model, ms=ms or {}, trace=trace, at=self.db.now())
+        out = self._turn(text, move, second)
+        return out or [self.say("ASK.more")]
+
+    def likely(self):
+        """Lines that may come next, so the voice can prepare them. Preparing is not saying: nothing is recorded or played."""
+        stage, due = self.case["stage"], add_working(self.db.today(), BANK_DAYS)
+        to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
+        s = dict(item=(self.order["item_say"], ""), amount=self.amount(), to=to, due=day(due), asked=("कल", ""))
+        names = {"open": ["SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"], "options": ["CONSENT.refund", "CONSENT.replacement"],
+                 "consent": ["ACTION.pending", "ACTION.cancel", "ACTION.replacement", "ASK.change"], "sent": ["ANSWER.date_no", "ANSWER.date"]}.get(stage, [])
+        return [render(n, s, ["not said yet"], k)[0] for n in names for k in range(len(P[n]))]
+
+    def photo(self):
+        f = self.fact("photo", "received", "order page camera", "supporting")
+        out = [self.say("FACT.photo", [f"F{f}"])]
+        d = self.decision()
+        if self.case["stage"] == "photo" and d:
+            self.put("options")
+            out.append(self.options(d))
+        return out
+
+    def tap(self, yes):
+        """Buttons on the signed-in page: no listening involved."""
+        c = self.case
+        if c["stage"] == "consent":
+            return self.go("tap", "tapped yes") if yes else self.declined()
+        if c["stage"] == "read_back":
+            return self.amount_confirmed() if yes else self.amount_rejected(None)
+        return []
+
+    # ---- one turn ------------------------------------------------------
+    def _turn(self, text, m, second):
+        c = self.case
+        if (m and m["danger"]) or hearing.danger(text):
+            f = self.fact("danger", text, "customer", "stated")
+            return [self.say("SAFETY", [f"F{f}"]), self.person("safety", [f"F{f}"])]
+        if m is None:  # no model answered
+            return [self.person("the language model is not available", ["system"])]
+        if m["intent"] == "talk_to_human" or m["wants"] in ("human", "callback"):
+            return [self.person("customer asked for a person", ["customer request"])]
+        if c["stage"] == "read_back":
+            return self.read_back_reply(text, second)
+
+        a, w = self.action(), set(hearing.words(text))
+        if a and a["kind"] == "refund" and w & FUTURE and not w & PARCEL and "delivery" in m["intent"] + m["asks_to_confirm"]:
+            m = {**m, "intent": "refund_status", "asks_to_confirm": "refund_arrival_date"}  # nothing else is on its way, so "will it come" means the money
+        info = self.information(m)
+        if info:
+            return info
+        answers = self.answers(m["asks_to_confirm"], text) if m["asks_to_confirm"] != "nothing" else []
+        if c["stage"] == "person":
+            return answers or [self.person("already with a person", ["customer request"])]
+        if c["stage"] in ("sent", "closed"):
+            if m["intent"] == "not_received" or m["problem"] == "not_received":
+                f = self.fact("money", "customer says it has not arrived", "customer", "stated")
+                return [self.say("CONTESTED.money", [f"F{f}"]), *(answers or self.status(self.action()))]
+            if answers:
+                return answers
+            return self.status(self.action()) if m["intent"] in ("refund_status", "delivery_status") else [self.say("CLOSE")]
+        if c["stage"] == "consent":
+            return self.consent_reply(text, m, second, answers)
+
+        v = hearing.values(text)
+        if v and set(hearing.words(text)) & SHORT_PAID and m["asks_to_confirm"] == "nothing":
+            return self.read_back(v[-1] * 100, 1)
+        if m["problem"] == "not_as_described" and c["stage"] == "open" and not c["data"].get("asked_taste") and hearing.may_be_taste(text):
+            self.put(asked_taste=True)
+            return [*answers, self.say("ASK.problem")]
+        if m["problem"] != "none" and c["stage"] in ("open", "photo") and m["problem"] != c["data"].get("reason"):
+            return [*answers, *self.decide(m["problem"], m, text)]
+        if c["stage"] == "options":
+            return [*answers, *self.choose(m, text)]
+        if c["stage"] == "photo":
+            return [*answers, self.say("ASK.photo_again")]
+        if answers:
+            return answers
+        if m["intent"] == "not_received":
+            return self.delivery(m, text)
+        if m["intent"] == "refund_status":
+            return [self.say("ANSWER.no_refund_yet", ["actions: none"]), self.say("ASK.problem")]
+        if m["intent"] == "cancel_order":
+            return [self.say("ASK.problem")] if self.get("delivered") else self.decide("cancel", m, text)
+        if m["wants"] in ("refund", "replacement") or m["intent"] == "new_problem":
+            self.put(wants=m["wants"])
+            return [self.say("ASK.problem")]
+        if m["intent"] == "small_talk":
+            return [self.say("ASK.topic")]
+        return self.not_understood()
+
+    def information(self, m):
+        """Topics that only need a true answer. They work at any point in the call and do not disturb what is open."""
+        i, stage = m["intent"], self.case["stage"]
+        out = None
+        if i == "delivery_status" and not (stage in ("sent", "closed") and self.action()["kind"] == "refund" and m["asks_to_confirm"].startswith("refund")):
+            out = self.delivery(None, "")
+        elif i == "policy_question" and m["asks_to_confirm"] in ("nothing", "return_policy", "refund_allowed"):
+            out = [self.rule()]
+        elif i == "invoice":
+            no = self.order["invoice"]
+            out = [self.say("FACT.invoice", [f"invoice {no}"])] if no else [self.say("FACT.no_invoice", ["invoice: none"])]
+            self.put(show="invoice" if no else None)
+        elif i == "change_address":
+            f = self.get("shipped")
+            out = [self.say("RULE.address_late", [f"F{f['id']}"]), self.person("address change after shipping", [f"F{f['id']}"])] if f else [self.say("ASK.address")]
+            self.put(show=None if f else "address")
+        elif i == "payment_problem":
+            pay = self.db.all("SELECT * FROM payments WHERE order_id=? AND state='captured'", self.order["id"])
+            if len(pay) == 1:
+                out = [self.say("FACT.one_payment", [pay[0]["id"]], amount=rupees(pay[0]["paise"])), self.person("customer reports a payment problem", [pay[0]["id"]])]
+            elif pay:
+                ids = [p["id"] for p in pay]
+                out = [self.say("FACT.two_payments", ids, amount=rupees(pay[0]["paise"]), count=(digits(len(pay)), str(len(pay)))), self.person("charged more than once", ids)]
+        if out and stage == "consent" and self.case["stage"] == "consent":
+            out.append(self.ask_consent(self.case["data"]["choice"]))
+        return out
+
+    def address(self, text):
+        """Typed on the signed-in page, never spoken. Checked again here because the parcel may have left meanwhile."""
+        if self.db.one("SELECT 1 FROM shipment_events WHERE order_id=? AND event='shipped'", self.order["id"]) or not 10 <= len(text.strip()) <= 300:
+            return False
+        self.db.set("orders", self.order["id"], address=text.strip())
+        self.fact("address", "changed on the page", "customer, signed in", "recorded")
+        self.put(show=None)
+        return True
+
+    def not_understood(self):
+        n = self.case["data"].get("lost", 0) + 1
+        self.put(lost=n)
+        return [self.say("REPEAT")] if n < 3 else [self.person("not understood three times", ["turns"])]
+
+    # ---- deciding ------------------------------------------------------
+    def decide(self, reason, m, text):
+        f = self.fact("reason", reason, "customer", "stated")
+        delivered = self.get("delivered")
+        if reason == "not_received":
+            return self.delivery(m, text)
+        if reason == "late" and not (delivered or self.is_late()):
+            return self.delivery(None, text)
+        x = policy.decide(self.order, reason, delivered and delivered["value"], self.db.today(), bool(self.get("shipped")))
+        d = self.db.add("decisions", case_id=self.id, inputs=x["inputs"], outcome=x["outcome"], options=x["options"], must_say=x["must_say"], needs=x["needs"],
+                        rule=x["rule"], policy_version=self.order["policy_version"], at=self.db.now())
+        self.put(reason=reason, wants=m["wants"], avoid=m["does_not_want"])
+        if x["outcome"] == "refuse":
+            days = policy.VERSIONS[self.order["policy_version"]]["return_days"]
+            self.put("open")
+            return [self.say("RULE.refuse", [f"D{d}", f"F{delivered['id']}"], days=(digits(days), str(days)), date=day(date.fromisoformat(delivered["value"][:10])))]
+        if x["outcome"] == "person":
+            return [self.say("SYMPATHY"), self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
+        if not x["needs"]:  # one clear thing to do, so ask for permission straight away
+            return [*(self.delivery(None, text) if reason == "late" else []), self.ask_consent(x["options"][0]["kind"])]
+        if not self.get("photo"):
+            self.put("photo")
+            return [self.say("SYMPATHY"), self.say("ASK.photo")]
+        self.put("options")
+        return [self.say("SYMPATHY"), self.options(self.decision())]
+
+    def options(self, d):
+        return self.say("OPTIONS", [f"D{d['id']}", f"F{self.get('paid')['id']}"], amount=self.amount())
+
+    def choose(self, m, text):
+        d = self.decision()
+        if not self.was_heard("OPTIONS"):  # interrupted: a choice counts only after both options were heard
+            return [self.options(d)]
+        want = m["wants"] if m["wants"] in ("refund", "replacement") else None
+        if len(d["options"]) == 1:
+            return [self.ask_consent(d["options"][0]["kind"])]
+        if m["does_not_want"] in ("refund", "replacement") and (want is None or want == m["does_not_want"]):
+            want = {"refund": "replacement", "replacement": "refund"}[m["does_not_want"]]
+        return [self.ask_consent(want)] if want else [] if m["asks_to_confirm"] != "nothing" else [self.say("ASK.choice")]
+
+    def ask_consent(self, kind):
+        d = self.decision()
+        self.put("consent", choice=kind, unsure=0)
+        to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
+        return self.say(self.consent_phrase(kind), [f"D{d['id']}"], amount=self.amount(), to=to)
+
+    def consent_phrase(self, kind):
+        if kind == "refund" and self.decision()["inputs"]["reason"] in ("cancel", "late"):
+            return "CONSENT.cancel"
+        return {"cancel": "CONSENT.cancel_cod"}.get(kind, f"CONSENT.{kind}")
+
+    def consent_reply(self, text, m, second, answers):
+        kind = self.case["data"]["choice"]
+        both = len(self.decision()["options"]) > 1
+        other = m["wants"] if both and m["wants"] in ("refund", "replacement") and m["wants"] != kind else None
+        if other or (both and m["does_not_want"] == kind):
+            return [*answers, self.ask_consent(other or {"refund": "replacement", "replacement": "refund"}[kind])]
+        if answers:
+            return [*answers, self.ask_consent(kind)]
+        code = hearing.consent(text)
+        if code == "no" or m["consent"] == "no":
+            return self.declined()
+        clear = code == "yes" and m["consent"] == "yes"
+        if clear and hearing.one_word(text):
+            clear = bool(second) and hearing.consent(hearing.tidy(second)) == "yes"
+        if clear and not self.was_heard(self.consent_phrase(kind)):
+            clear = False
+        if clear:
+            return self.go("voice", text)
+        n = self.case["data"].get("unsure", 0) + 1
+        if n >= 2:
+            self.put(unsure=n, buttons=True)
+            return [self.say("ASK.buttons")]
+        again = self.ask_consent(kind)
+        self.put(unsure=n)
+        return [again]
+
+    def declined(self):
+        self.put("options" if len(self.decision()["options"]) > 1 else "open", choice=None, buttons=False, reason=None)
+        return [self.say("ASK.change")]
+
+    # ---- acting --------------------------------------------------------
+    def go(self, method, said):
+        """Consent is tied to one decision. The decision is worked out again before any money moves."""
+        d, kind = self.decision(), self.case["data"]["choice"]
+        delivered = self.get("delivered")
+        shipped = self.db.one("SELECT 1 FROM shipment_events WHERE order_id=? AND event='shipped'", self.order["id"])
+        now = policy.decide(self.order, d["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(shipped))
+        option = next((o for o in now["options"] if o["kind"] == kind), None)
+        if now["options"] != d["options"] or not option:
+            return [self.say("REVIEW", [f"D{d['id']}"]), self.person("the decision changed before sending", [f"D{d['id']}"])]
+        n = self.db.add("consents", case_id=self.id, decision_id=d["id"], option=kind, method=method, said=said, at=self.db.now())
+        a = self.refunds.start(self.case, d, n, option)
+        if a is None:
+            return [self.person("this order already has a refund or replacement", ["actions"])]
+        self.put("sent", buttons=False)
+        if d["inputs"]["reason"] in ("cancel", "late"):
+            self.db.set("orders", self.order["id"], status="cancelled")
+        if kind == "refund":
+            self.refunds.send(a["id"])
+            a = self.action()
+            if a["state"] in ("pending", "processed"):
+                self.promises.refund(a)
+        elif kind == "pickup":
+            self.promises.other(self.id, "pickup", "pickup slot from the courier", 2, "returns team")
+        elif kind == "replacement":
+            self.promises.person(self.id, "confirm the replacement dispatch date")
+        return self.status(a)
+
+    def status(self, a):
+        ev = [f"A{a['id']}"]
+        if a["kind"] == "cancel":
+            return [self.say("ACTION.cancel", ev)]
+        if a["kind"] == "pickup":
+            p = self.db.one("SELECT * FROM promises WHERE case_id=? AND about='pickup'", self.id)
+            return [self.say("ACTION.pickup", [*ev, f"P{p['id']}"], due=day(date.fromisoformat(p["due_on"])))]
+        if a["kind"] == "replacement":
+            return [self.say("ACTION.replacement", ev), self.handover_line(ev)]
+        cancelled = self.db.one("SELECT 1 FROM orders WHERE id=? AND status='cancelled'", self.order["id"])
+        out = [self.say("ACTION.cancel", ev)] if cancelled and not self.db.one("SELECT 1 FROM utterances WHERE case_id=? AND phrase='ACTION.cancel'", self.id) else []
+        out += [self.say(f"ACTION.{a['state']}", ev, amount=rupees(a["paise"]), ref=(digits_or_letters(a["bank_ref"]), a["bank_ref"] or ""))]
+        p = self.db.one("SELECT * FROM promises WHERE action_id=?", a["id"])
+        if p and a["state"] in ("pending", "processed"):
+            pe = [f"P{p['id']}"]
+            out += [self.say("ANSWER.date", pe, due=day(date.fromisoformat(p["due_on"]))), self.say("PROMISE.refund", pe, check=day(date.fromisoformat(p["check_on"])))]
+        if a["state"] == "failed":
+            out.append(self.person("refund failed", ev))
+        return out
+
+    def person(self, why, ev):
+        self.put("person", buttons=False)
+        self.db.set("cases", self.id, owner=f"person: {why}")
+        self.promises.person(self.id, why)
+        return self.handover_line(ev)
+
+    def handover_line(self, ev):
+        p = self.db.one("SELECT * FROM promises WHERE case_id=? AND about='person' AND state='open'", self.id)
+        return self.say("HANDOVER", [*ev, f"P{p['id']}"], due=day(date.fromisoformat(p["due_on"])))
+
+    # ---- questions: the answer is worked out, never agreed to -----------
+    def answers(self, about, text):
+        a, today = self.action(), self.db.today()
+        paid = [f"F{self.get('paid')['id']}"]
+        if about == "refund_arrival_date":
+            if a and a["kind"] != "refund":
+                return self.status(a)
+            if a and a["state"] not in ("pending", "processed"):
+                return self.status(a)
+            p = a and self.db.one("SELECT * FROM promises WHERE action_id=?", a["id"])
+            due = date.fromisoformat(p["due_on"]) if p else add_working(today, BANK_DAYS)
+            ev = [f"P{p['id']}"] if p else ["gateway: 5 to 7 working days"]
+            asked = hearing.date(text, today, future=True)
+            if asked and today <= asked < due:
+                word = ("कल", "कल") if asked == today + timedelta(1) else ("आज", "आज") if asked == today else day(asked)
+                return [self.say("ANSWER.date_no" if p else "ANSWER.date_if_no", ev, asked=word, due=day(due))]
+            return [self.say("ANSWER.date" if p else "ANSWER.date_if", ev, due=day(due))]
+        if about == "refund_already_done":
+            return self.status(a) if a else [self.say("ANSWER.no_refund_yet", ["actions: none"])]
+        d = self.decision()
+        offered = d and d["outcome"] == "offer"
+        if about == "refund_amount":
+            return [self.say("ANSWER.amount_yes", [f"D{d['id']}", *paid], amount=self.amount())] if offered else [self.say("FACT.paid", paid, amount=self.amount())]
+        if about == "refund_allowed":
+            return [self.say("ANSWER.allowed_yes", [f"D{d['id']}"])] if offered else [self.rule()]
+        if about == "return_policy":
+            return [self.rule()]
+        if about == "delivery_date":
+            return self.delivery(None, text)
+        if about == "is_agent_human":
+            return [self.say("NO_CLAIM.human")]
+        if about == "earlier_promise":
+            self.fact("earlier_promise", text, "customer", "stated")
+            return [self.say("NO_CLAIM.promise")]
+        return [self.say("DONT_KNOW")]
+
+    def rule(self):
+        n = policy.VERSIONS[self.order["policy_version"]]["return_days"]
+        return self.say("RULE.returns", [f"policy v{self.order['policy_version']}"], days=(digits(n), str(n)))
+
+    def is_late(self):
+        return bool(self.order["eta"] and self.db.today() > date.fromisoformat(self.order["eta"]) and not self.get("delivered"))
+
+    def delivery(self, m, text):
+        f = self.get("delivered")
+        if not f:
+            if self.db.one("SELECT 1 FROM orders WHERE id=? AND status='cancelled'", self.order["id"]):
+                return [self.say("FACT.cancelled", ["orders.status"])]
+            out_, shipped = self.get("out_for_delivery"), self.get("shipped")
+            if out_ and out_["value"][:10] == self.db.today().isoformat():
+                out = [self.say("FACT.out", [f"F{out_['id']}"])]
+            elif shipped:
+                out = [self.say("FACT.shipped", [f"F{shipped['id']}"], date=day(date.fromisoformat(shipped["value"][:10])))]
+            else:
+                out = [self.say("FACT.placed", ["orders.placed_at"])]
+            if self.order["eta"]:
+                out.append(self.say("FACT.late" if self.is_late() else "FACT.eta", ["orders.eta"], eta=day(date.fromisoformat(self.order["eta"]))))
+            if self.is_late() and shipped and self.case["stage"] == "open":
+                out.append(self.person("late parcel, chase the courier", [f"F{shipped['id']}"]))
+            return out
+        when = day(date.fromisoformat(f["value"][:10]))
+        if m and "not_received" in (m["intent"], m["problem"]):
+            s = self.fact("receipt", "customer says it never came", "customer", "contested")
+            return [self.say("CONTESTED.delivery", [f"F{f['id']}", f"F{s}"], date=when), self.person("delivery disputed", [f"F{s}"])]
+        return [self.say("FACT.delivered", [f"F{f['id']}"], date=when)]
+
+    # ---- a number the customer said ------------------------------------
+    def read_back(self, paise, attempt, replaces=None):
+        i = self.db.add("heard_values", case_id=self.id, kind="amount", value=str(paise), state="read_back", attempt=attempt, replaces=replaces)
+        c = self.case
+        self.put("read_back", back_to=c["data"].get("back_to") if c["stage"] == "read_back" else c["stage"])
+        return [self.say("READ_BACK", [f"H{i}"], amount=rupees(paise), spelled=(digits(paise // 100), " ".join(str(paise // 100))))]
+
+    def pending_value(self):
+        return self.db.one("SELECT * FROM heard_values WHERE case_id=? ORDER BY id DESC LIMIT 1", self.id)
+
+    def read_back_reply(self, text, second):
+        h = self.pending_value()
+        verdict, new = hearing.reply(text, int(h["value"]) // 100)
+        if verdict == "yes" and hearing.one_word(text) and not (second and hearing.reply(hearing.tidy(second), int(h["value"]) // 100)[0] == "yes"):
+            verdict = "unclear"
+        if verdict == "yes":
+            return self.amount_confirmed()
+        if verdict == "no":
+            return self.amount_rejected(new)
+        if h["attempt"] >= 2:
+            self.put(buttons=True)
+            return [self.say("ASK.buttons")]
+        self.db.set("heard_values", h["id"], attempt=h["attempt"] + 1)
+        p = int(h["value"])
+        return [self.say("READ_BACK", [f"H{h['id']}"], amount=rupees(p), spelled=(digits(p // 100), " ".join(str(p // 100))))]
+
+    def amount_rejected(self, new):
+        h = self.pending_value()
+        self.db.set("heard_values", h["id"], state="rejected")
+        if new is not None and h["attempt"] < 3:
+            return self.read_back(new * 100, h["attempt"] + 1, h["id"])
+        self.put(buttons=False)
+        return [self.person("an amount could not be heard clearly", [f"H{h['id']}"])]
+
+    def amount_confirmed(self):
+        h = self.pending_value()
+        self.db.set("heard_values", h["id"], state="confirmed")
+        f = self.fact("short_paid", h["value"], "customer, confirmed", "stated")
+        return [self.say("HEARD.amount", [f"F{f}"], amount=rupees(int(h["value"]))), self.person("customer says money is short", [f"F{f}"])]
+
+
+def digits_or_letters(ref):
+    L = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "ए बी सी डी ई एफ़ जी एच आई जे के एल एम एन ओ पी क्यू आर एस टी यू वी डब्ल्यू एक्स वाई ज़ेड".split()))
+    return " ".join(digits(c) if c.isdigit() else L.get(c, "") for c in (ref or ""))
