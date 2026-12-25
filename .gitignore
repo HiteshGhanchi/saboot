@@ -1,0 +1,20 @@
+private/
+.env
+.env.*
+!.env.example
+recordings/
+__pycache__/
+.venv/
+node_modules/
+
+# model tests: weights, audio and outputs stay local
+spikes/.venv*/
+spikes/models/
+spikes/data/
+spikes/out/
+spikes/tools/
+/data/
+
+# local runs; scores worth keeping are in evals/RESULTS.md
+evals/out/
+.venv-evals/
