@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!deploy/requirements.lock
+!deploy/get_models.py
+!saboot
+**/__pycache__

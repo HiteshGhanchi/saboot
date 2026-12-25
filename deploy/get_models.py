@@ -1,0 +1,15 @@
+"""Downloads the voice and turn-taking models (about 200 MB), pinned to the exact versions we tested.
+
+  python deploy/get_models.py spikes/models"""
+import sys
+
+from huggingface_hub import snapshot_download
+
+MODELS = [
+    ("tiny-tts", "sulabhkatiyar/indic-tiny-tts-hindi", "0ec944736087f6815201c3efc6403e58b24ae091", ["onnx/*", "indic_tiny_tts/*", "config.json", "LICENSE*", "README.md"]),
+    ("smart-turn", "pipecat-ai/smart-turn-v3", "f766f81d3cfdf7737ac64aad813d91bbfd56bf93", ["smart-turn-v3.2-cpu.onnx", "LICENSE*", "README.md"]),
+]
+to = sys.argv[1] if len(sys.argv) > 1 else "spikes/models"
+for name, repo, version, files in MODELS:
+    snapshot_download(repo, revision=version, local_dir=f"{to}/{name}", allow_patterns=files)
+    print("ready:", f"{to}/{name}")
