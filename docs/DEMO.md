@@ -4,19 +4,19 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 
 | Screen | Address | Its job |
 |---|---|---|
-| Landing | `/` | One sentence and one image: it only says what it can prove |
-| Call | `/shop` | The proof. Talk or type, and watch facts print on the glass receipt |
+| Landing | `/` | One sentence and one image: anyone can promise, Saboot proves it |
+| Call | `/shop` | The proof. Talk or type, and watch the record fill up beside the call |
 | Console | `/console` | What the team sees: the case, the evidence and the numbers |
 
-**The idea behind the picture.** Saboot means proof. Two hands pass a receipt made of glass. A line lights up only when it is recorded. On the call page this is live: blue lines come from records, amber lines are only what the customer said or what is still unknown.
+**The idea behind the picture.** A dented kettle balances on a power line above the city: one small complaint, a long way from anyone who can fix it. The tag on it is checked. Across the site, outlined words are only claimed and solid words are on record. The call page does the same: what the customer says is marked "claimed" until there is a record.
 
 ## Video, just under 3 minutes
 
 | Time | Screen | What happens |
 |---|---|---|
 | 0:00 | Landing | "Voice agents make promises nobody can keep. This one only says what it can prove." Add one real refund story of your own. Scroll slowly through the kettle call |
-| 0:20 | Call, kettle | Say the kettle came broken and you want your money back. Point at the amber line: it is only a claim so far |
-| 0:40 | Call | Add the sample photo, say "पैसे वापस", hear the amount read back, say "हाँ". The refund line appears |
+| 0:20 | Call, kettle | Say the kettle came broken and you want your money back. Point at the "claimed" mark: nothing is proven yet |
+| 0:40 | Call | Add the sample photo, say "पैसे वापस", hear the amount read back, say "हाँ". The refund appears in the record |
 | 1:05 | Call | **The key moment.** Ask "कल तक पैसा आ जाएगा ना?" It says no and gives the real date |
 | 1:20 | Call | Say a made-up OTP. It stops you, and the page shows [hidden] |
 | 1:35 | Console | Open the case. Show the evidence, and that actions and clear consents match |
@@ -27,18 +27,11 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 
 ## Rules the screens follow
 
-- Text has at least 4.5:1 contrast. Colour never carries meaning alone: the record below the receipt says the same in words.
+- Text keeps strong contrast. Colour never carries meaning alone: a claim also has the word "claimed" on it.
 - The page always says whether it is listening, thinking or speaking. You can interrupt, mute, type or end the call at any time.
-- Buttons are at least 44 pixels tall, except the small "This is wrong" ones on a desktop.
-- Movement can be paused, and it is off when the device asks for reduced motion.
-- Without 3D the landing page shows a still image and the call page works the same.
+- Buttons are at least 44 pixels tall, except the small "This is wrong" ones.
+- Nothing moves on its own. The hero picture shifts slightly with the mouse, and not at all when the device asks for reduced motion.
 
-## Changing the 3D scene
+## Changing the pictures
 
-The source is `web/src/scene.js`. The built file is committed, so nobody needs Node to run Saboot.
-
-```powershell
-cd web; npm install; npm run build
-```
-
-Made in code: the glass receipt (refraction, and depth inside it), the light in the haze, the wet floor with tile variation, reflections and caustics, soft shadows, and scratches projected on the metal. The hand skeleton is an open model, posed and smoothed by our code.
+The kettle and the city are made by `web/art/kettle.py` in Blender 4.5, with no outside models. The two photos are CC0 and are recoloured by `web/art/photos.py`. The finished files are in `saboot/api/static`, so nobody needs Blender to run Saboot. Credits are in `LICENSES.txt` there.

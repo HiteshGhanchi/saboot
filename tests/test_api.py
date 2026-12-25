@@ -85,7 +85,7 @@ def test_no_model_goes_to_a_person_who_replies(w):
 
 
 def test_pages_and_address(w):
-    assert "only says what it can prove" in w.get("/").text and "Your orders" in w.get("/shop").text and w.get("/static/scene.js").status_code == 200 and "Support console" in w.get("/console").text
+    assert "proves it." in w.get("/").text and "Your orders" in w.get("/shop").text and w.get("/static/base.css").status_code == 200 and "Support console" in w.get("/console").text
     SAID["पता"] = dict(intent="change_address"); id_, t = begin(w, "SB-10490")
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
         until(ws); ws.send_json(dict(type="text", text="पता")); assert until(ws)[-1]["receipt"]["show"] == "address"

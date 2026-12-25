@@ -1,8 +1,12 @@
-@font-face{font-family:"Anek Devanagari";src:url(anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:"Anek Devanagari";src:url(anek-latin-ext.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
-@font-face{font-family:"Anek Devanagari";src:url(anek-devanagari.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
-:root{--night:#04070c;--panel:#0a1019;--raise:#111a26;--line:#1f2b3a;--ink:#eef5fd;--soft:#9db0c5;--ice:#8cc4ff;--deep:#0b2b52;--open:#ffb45c;--open2:#2a1c0a;color-scheme:dark;accent-color:var(--ice);scrollbar-color:#2a3a4e var(--night)}
-*{box-sizing:border-box}::selection{background:var(--ice);color:var(--night)}
-body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.55 "Anek Devanagari","Nirmala UI","Segoe UI",sans-serif;caret-color:var(--ice)}
-h1,h2,h3{text-wrap:balance;margin:0}a{color:inherit}button,input,textarea,select{font:inherit}
-:focus-visible{outline:2px solid var(--ice);outline-offset:3px}[hidden]{display:none!important}
+@font-face{font-family:Barlow;src:url(barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Rupee;src:url(barlow-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Anek Devanagari";src:url(anek-devanagari.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
+/* Outlined words are only claimed. Solid words are on record. */
+:root{--night:#0f0724;--panel:#190d38;--raise:#25154e;--line:#3d2a6e;--ink:#f8f3ff;--soft:#c3b4de;--pink:#e5178f;--rose:#ff8fc8;--gold:#ffb21a;--gold2:#ffcb62;color-scheme:dark;accent-color:var(--gold);scrollbar-color:#4a3483 var(--night)}
+*{box-sizing:border-box}::selection{background:var(--gold);color:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font:400 18px/1.55 Barlow,Rupee,"Anek Devanagari","Nirmala UI",sans-serif;caret-color:var(--gold)}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,textarea,select{font:inherit}
+.logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:23px;letter-spacing:.09em;min-height:44px}.logo svg{width:34px;height:30px;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
