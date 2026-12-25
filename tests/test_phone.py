@@ -174,10 +174,10 @@ def test_a_call_from_asterisk(monkeypatch, w):
 
 
 def test_on_a_public_server_every_caller_has_a_private_shop(w, monkeypatch):
-    monkeypatch.setattr(A, "PUBLIC", True); before = len(A.demo.all)
+    monkeypatch.setattr(A, "PUBLIC", True); monkeypatch.setattr(A.demo, "all", type(A.demo.all)())
     with ring(w) as ws:
         ws.send_json(dict(event="start", streamSid="S1", start={}))
         for d in "482": ws.send_json(dict(event="dtmf", streamSid="S1", dtmf=dict(digit=d)))
         while ws.receive_json()["event"] != "clear": pass
         time.sleep(.5); shop = list(A.demo.all.values())[-1][0]
-        assert len(A.demo.all) == before + 1 and shop.db.one("SELECT order_id FROM cases")["order_id"] == "SB-10482" and not A.demo.first.db.all("SELECT * FROM cases")
+        assert len(A.demo.all) == 1 and shop.db.one("SELECT order_id FROM cases")["order_id"] == "SB-10482" and not A.demo.first.db.all("SELECT * FROM cases")
