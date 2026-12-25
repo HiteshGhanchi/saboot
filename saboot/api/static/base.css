@@ -8,5 +8,5 @@
 *{box-sizing:border-box}::selection{background:var(--gold);color:var(--night)}
 body{margin:0;background:var(--night);color:var(--ink);font:400 18px/1.55 Barlow,Rupee,"Anek Devanagari","Nirmala UI",sans-serif;caret-color:var(--gold)}
 h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,textarea,select{font:inherit}
-.logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:23px;letter-spacing:.09em;min-height:44px}.logo svg{width:34px;height:30px;flex:none}
+.logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:23px;letter-spacing:.09em;min-height:44px}.logo svg{width:32px;height:35px;flex:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
