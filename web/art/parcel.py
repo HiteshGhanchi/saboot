@@ -1,8 +1,9 @@
-"""The landing picture: a dented kettle on a power line over a city at night. Everything is made here, no outside models.
+"""The landing picture: a torn parcel on a power line over a city at night. Everything is made here, no outside models.
 
-  blender -b -P web/art/kettle.py -- <output folder> [percent] [samples]
+  python web/art/label.py <output folder>
+  blender -b -P web/art/parcel.py -- <output folder> [percent] [samples]
 
-Writes city.png (background) and kettle.png (kettle and cables, see-through), so the page can move them apart."""
+Writes city.png (background) and parcel.png (parcel and cables, see-through), so the page can move them apart."""
 import math
 import random
 import sys
@@ -15,7 +16,7 @@ OUT, PERCENT, SAMPLES = args[0], int(args[1]) if len(args) > 1 else 100, int(arg
 random.seed(11)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
-Z = 34  # height of the kettle above the street
+Z = 34  # height of the parcel above the street
 
 
 def link(o, m=None, smooth=False):
@@ -57,17 +58,26 @@ def simple(name, color, metal=0., rough=.5):
     m, n, b = material(name); b.inputs["Base Color"].default_value = (*color, 1); b.inputs["Metallic"].default_value = metal; b.inputs["Roughness"].default_value = rough; return m
 
 
-def steel():
-    """Used kitchen steel: brushed rings, water stains, fine scratches, soot at the bottom."""
-    m, n, b = material("steel"); g = n.add("TexCoord").outputs["Object"]; x = n.add("SeparateXYZ", g)
-    brushed = n.add("TexNoise", n.add("Mapping", g, None, None, (1.5, 1.5, 90))); brushed.inputs["Detail"].default_value = 4
-    stains = n.add("TexNoise", g); stains.inputs["Scale"].default_value = 2.3; stains.inputs["Detail"].default_value = 9; stains.inputs["Roughness"].default_value = .68
-    scratch = n.add("TexVoronoi", n.add("Mapping", g, None, (.5, .9, .3), (3, 26, 5)), feature="DISTANCE_TO_EDGE"); line = n.math("LESS_THAN", scratch.outputs[0], .012)
-    soot = n.math("MULTIPLY", n.math("SMOOTH_MIN", 1., n.math("MAXIMUM", 0., n.math("MULTIPLY", n.math("SUBTRACT", .55, x.outputs[2]), 1.5)), .1), n.ramp(stains.outputs[0], (.3, (.4,) * 3), (.65, (1,) * 3)))
-    col = n.add("MixRGB", soot, (.56, .55, .58, 1), (.05, .035, .04, 1)); n.put(b, "Base Color", col)
-    b.inputs["Metallic"].default_value = 1
-    r = n.math("ADD", n.math("ADD", n.math("MULTIPLY", n.ramp(stains.outputs[0], (.42, (0,) * 3), (.68, (1,) * 3)), .2), .2), n.math("ADD", n.math("MULTIPLY", line, .12), n.math("MULTIPLY", soot, .3))); n.put(b, "Roughness", r)
-    bump = n.add("Bump"); bump.inputs["Strength"].default_value = .1; bump.inputs["Distance"].default_value = .02; n.put(bump, "Height", n.math("SUBTRACT", brushed.outputs[0], n.math("MULTIPLY", line, .5))); n.put(b, "Normal", bump); return m
+def board():
+    """Used cardboard: fibres, faint ribs from the inside, water stains, rubbed edges, soot at the bottom."""
+    m, n, b = material("board"); g = n.add("TexCoord").outputs["Object"]; x = n.add("SeparateXYZ", g)
+    fibre = n.add("TexNoise", n.add("Mapping", g, None, None, (5, 5, 70))); fibre.inputs["Detail"].default_value = 9
+    stain = n.add("TexNoise", g); stain.inputs["Scale"].default_value = 1.25; stain.inputs["Detail"].default_value = 11; stain.inputs["Roughness"].default_value = .62
+    ribs = n.math("SINE", n.math("MULTIPLY", n.math("ADD", x.outputs[0], x.outputs[1]), 62.))
+    base = n.ramp(fibre.outputs[0], (.3, (.36, .25, .15)), (.7, (.60, .45, .29))); wet = n.ramp(stain.outputs[0], (.44, (1,) * 3), (.52, (.86,) * 3), (.55, (.62,) * 3), (.58, (.78,) * 3))
+    c = n.add("MixRGB", 1., base, wet); c.blend_type = "MULTIPLY"; soot = n.ramp(x.outputs[2], (0, (.38,) * 3), (.32, (1,) * 3)); c2 = n.add("MixRGB", 1., c, soot); c2.blend_type = "MULTIPLY"
+    worn = n.math("MULTIPLY", n.ramp(n.add("NewGeometry").outputs["Pointiness"], (.515, (0,) * 3), (.56, (1,) * 3)), .6); n.put(b, "Base Color", n.add("MixRGB", worn, c2, (.72, .57, .40, 1)))
+    n.put(b, "Roughness", n.ramp(stain.outputs[0], (.44, (.85,) * 3), (.54, (.42,) * 3)))
+    bump = n.add("Bump"); bump.inputs["Strength"].default_value = .35; bump.inputs["Distance"].default_value = .012; n.put(bump, "Height", n.math("ADD", n.math("MULTIPLY", ribs, .35), fibre.outputs[0])); n.put(b, "Normal", bump); return m
+
+
+def rib():
+    """The raw edge of torn cardboard."""
+    m, n, b = material("rib"); x = n.add("SeparateXYZ", n.add("TexCoord").outputs["Object"]); w = n.math("SINE", n.math("MULTIPLY", n.math("ADD", n.math("ADD", x.outputs[0], x.outputs[1]), x.outputs[2]), 95.)); n.put(b, "Base Color", n.ramp(w, (.2, (.16, .08, .035)), (.7, (.62, .42, .24)))); b.inputs["Roughness"].default_value = .95; return m
+
+
+def picture(name, file, rough):
+    m, n, b = material(name); t = n.add("TexImage"); t.image = bpy.data.images.load(file); t.extension = "CLIP"; m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"]); m.node_tree.links.new(t.outputs[1], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = rough; return m
 
 
 def lathe(profile, seg=160):
@@ -97,28 +107,83 @@ def tube(name, path, radius, m, seg=28, squash=1., cap=True):
     return mesh(name, v, f, m, True)
 
 
-# ---- the kettle, standing on z=0, about 3 metres wide -------------------------------------------------
-metal, black, brass = steel(), simple("bakelite", (.012, .010, .014), 0, .32), simple("brass", (.62, .36, .12), 1, .3)
-body = [(0, .0), (1.2, 0), (1.36, .02), (1.47, .09), (1.53, .2), (1.55, .32), (1.53, .34), (1.545, .37), (1.55, .5), (1.52, .78), (1.44, 1.08), (1.29, 1.38), (1.08, 1.62), (.9, 1.76), (.84, 1.80), (.83, 1.84), (.86, 1.87), (.80, 1.90)]
-prof = [(q.x, q.z) for q in curve([(r, 0, z) for r, z in body], 6)]
-v, f = lathe([(max(r, 0), z) for r, z in prof])
-dents = [((-.78, -1.18, .92), .62, .34), ((-.2, -1.45, .62), .34, .13), ((1.05, -.95, 1.2), .3, .1)]
-def dent(p):
-    p = Vector(p)
-    for c, r, d in dents:
-        k = (p - Vector(c)).length / r
-        if k < 1.5: p -= Vector((p.x, p.y, 0)).normalized() * d * math.exp(-k ** 4 * 1.4) * (1 + .35 * noise.noise(p * 4))
-    return p + Vector((noise.noise(p * 1.1), noise.noise(p * 1.1 + Vector((9, 0, 0))), 0)) * .018
-parts = [mesh("body", [dent(p) for p in v], f, metal, True)]
-v, f = lathe([(q.x, q.z) for q in curve([(.835, 0, 1.87), (.81, 0, 1.93), (.62, 0, 2.03), (.33, 0, 2.10), (.12, 0, 2.12), (.09, 0, 2.13)], 6)]); parts.append(mesh("lid", v, f, metal, True))
-v, f = lathe([(q.x, q.z) for q in curve([(.07, 0, 2.1), (.075, 0, 2.2), (.13, 0, 2.25), (.2, 0, 2.33), (.2, 0, 2.42), (.12, 0, 2.49), (0.001, 0, 2.5)], 6)], 64); parts.append(mesh("knob", v, f, black, True))
-parts.append(tube("spout", curve([(-1.25, 0, .72), (-1.62, 0, .92), (-1.92, 0, 1.25), (-2.12, 0, 1.6), (-2.34, 0, 1.84)], 16), lambda t: .40 - .235 * t ** .75, metal, 64, cap=False))
-parts.append(tube("lip", curve([(-2.30, 0, 1.80), (-2.36, 0, 1.87)], 4), lambda t: .178, metal, 64, cap=False))
-arch = curve([(-.98, 0, 1.66), (-1.06, 0, 2.2), (-.78, 0, 2.86), (0, 0, 3.14), (.78, 0, 2.86), (1.1, 0, 2.25), (1.22, 0, 1.9)], 18)  # the right end has come off its rivet
-parts.append(tube("arm", arch, .055, metal, 20, 2.2)); parts.append(tube("grip", arch[36:73], lambda t: .115 + .03 * math.sin(math.pi * t), black, 32, 1.25))
-for x, z in ((-.99, 1.72), (1.0, 1.62)):
-    v, f = lathe([(0.001, .09), (.09, .08), (.12, .03), (.13, 0)], 32); o = mesh("rivet", v, f, brass, True); o.location = (x, -.13 if x < 0 else -.05, z); o.rotation_euler = (math.radians(90), 0, 0); parts.append(o)
-root = bpy.data.objects.new("kettle", None); S.collection.objects.link(root)
+# ---- the parcel, standing on z=0, about 3 metres wide -------------------------------------------------
+cardboard, rim, black, brass = board(), rib(), simple("ink", (.012, .010, .014), 0, .4), simple("ring", (.62, .36, .12), 1, .3)
+BX, BY, BZ, STEP = 1.5, 1.05, 2.4, .025
+HOLE = Vector((-.78, 0, 1.72))
+def hole_radius(a): return .50 + .16 * noise.noise(Vector((math.cos(a) * 1.7, math.sin(a) * 1.7, 3))) + .07 * noise.noise(Vector((math.cos(a) * 9, math.sin(a) * 9, 8)))
+def crush(p):
+    """Rounds the edges, bows the walls, pushes one corner in and leaves the folds that come with it."""
+    q = Vector((max(-BX + .05, min(BX - .05, p.x)), max(-BY + .05, min(BY - .05, p.y)), max(.05, min(BZ - .05, p.z)))); d = p - q
+    if d.length: p = q + d.normalized() * .05
+    p = p + Vector((0, -.05 * math.cos(p.x / BX * 1.5) * math.sin(p.z / BZ * 3.1), .05 * math.cos(p.x / BX * 1.5) * math.cos(p.y / BY * 1.5) * (p.z / BZ - .6)))
+    for corner, r, push in (((BX, -BY, BZ), .95, Vector((-.36, .30, -.46))), ((-BX, -BY, .0), .5, Vector((.12, .10, .10))), ((BX * .4, -BY, .0), .45, Vector((0, .10, .05)))):
+        w = math.exp(-((p - Vector(corner)).length / r) ** 2.4 * 1.5); q = p - Vector(corner); fold = noise.noise(Vector((q.x * 2.2 + q.z * 1.5, q.y * 2.2, q.z * .8))); p = p + push * w * (1 + .55 * fold)
+    for a, c, amount in (((.55, -BY, 1.55), (1.45, -BY, .75), .045), ((-1.4, -BY, .75), (-.3, -BY, .28), .03)):  # creases across the front
+        a, c = Vector(a), Vector(c); t = max(0, min(1, (p - a).dot(c - a) / (c - a).length_squared)); p = p + Vector((0, amount * math.exp(-((p - a - (c - a) * t).length / .06) ** 2), 0))
+    return p + Vector((noise.noise(p * 1.4), noise.noise(p * 1.4 + Vector((7, 0, 0))), noise.noise(p * 1.4 + Vector((0, 9, 0))))) * .03
+index, V, F = {}, [], []
+def vertex(p):
+    k = tuple(round(c, 4) for c in p)
+    if k not in index:
+        q = Vector(p); d = q - HOLE; a = math.atan2(d.z, d.x); x = math.hypot(d.x, d.z)
+        if abs(q.y + BY) < 1e-4 and abs(x - hole_radius(a)) < STEP * 1.05: q.x, q.z = HOLE.x + math.cos(a) * hole_radius(a), HOLE.z + math.sin(a) * hole_radius(a)  # a clean tear, not grid steps
+        index[k] = len(V); V.append(crush(q))
+    return index[k]
+def wall_grid(o, u, v, skip=None):
+    nu, nv = round(u.length / STEP), round(v.length / STEP)
+    for i in range(nu):
+        for j in range(nv):
+            if skip and skip(o + u * ((i + .5) / nu) + v * ((j + .5) / nv)): continue
+            F.append(tuple(vertex(o + u * (a / nu) + v * (b / nv)) for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))))
+def torn(p): d = p - HOLE; return math.hypot(d.x, d.z) < hole_radius(math.atan2(d.z, d.x))
+X, Y, ZZ = Vector((2 * BX, 0, 0)), Vector((0, 2 * BY, 0)), Vector((0, 0, BZ))
+wall_grid(Vector((-BX, -BY, 0)), X, ZZ, torn); wall_grid(Vector((BX, -BY, 0)), Y, ZZ); wall_grid(Vector((BX, BY, 0)), -X, ZZ); wall_grid(Vector((-BX, BY, 0)), -Y, ZZ); wall_grid(Vector((-BX, -BY, BZ)), X, Y); wall_grid(Vector((-BX, BY, 0)), X, -Y)
+def thick(o, t=.045):
+    o.data.materials.append(rim); m = o.modifiers.new("thick", "SOLIDIFY"); m.thickness = t; m.offset = -1; m.material_offset_rim = 1; return o
+parts = [thick(mesh("box", V, F, cardboard, True))]
+# Torn pieces that curl out of the hole.
+for a, wide, long, turn in ((.5, .30, .46, 2.5), (1.75, .26, .34, 2.2), (2.7, .24, .42, 2.7), (3.75, .30, .50, 2.3), (4.65, .26, .36, 2.8), (5.6, .28, .44, 2.1)):
+    r = hole_radius(a) + .035; out = Vector((math.cos(a), 0, math.sin(a))); side = Vector((-math.sin(a), 0, math.cos(a))); p = HOLE + out * r + Vector((0, -BY - .012, 0)); v, f, N, K = [], [], 22, 12
+    for i in range(N + 1):
+        t = i / N; ang = turn * t ** 1.2; w = wide * (1 - t ** 1.9) + .02
+        for j in range(K + 1): e = (j / K - .5) * 2; v.append(p + side * e * w * (1 + .25 * noise.noise(Vector((t * 5, a, e)))) + out * -.05 * abs(e) + Vector((0, -.03 * e * e * t, 0)))
+        p = p + (-out * math.cos(ang) + Vector((0, -1, 0)) * math.sin(ang)) * (long / N)
+    for i in range(N):
+        for j in range(K): f.append((i * (K + 1) + j, i * (K + 1) + j + 1, (i + 1) * (K + 1) + j + 1, (i + 1) * (K + 1) + j))
+    parts.append(thick(mesh("flap", v, f, cardboard, True), .03))
+# Crumpled packing paper inside.
+wrap, n, b = material("wrap"); q = n.add("TexNoise", n.add("TexCoord").outputs["Object"]); q.inputs["Scale"].default_value = 7; q.inputs["Detail"].default_value = 6; n.put(b, "Base Color", n.ramp(q.outputs[0], (.3, (.52, .46, .55)), (.7, (.82, .76, .80)))); b.inputs["Roughness"].default_value = .7
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1); o = bpy.context.object; o.data.materials.append(wrap)
+for v in o.data.vertices:
+    c = v.co.normalized(); k = 0
+    for i in range(4): f_ = 2.1 * 1.9 ** i; k += (1 - 2 * abs(noise.noise(c * f_ + Vector((i * 5., 2, 1))))) * .30 / 1.75 ** i
+    v.co = Vector((c.x * .66, c.y * .46, c.z * .58)) * (.62 + k)
+o.location = (-.66, -.50, 1.66); parts.append(o)
+# Tape, label and printed signs follow the dented surface.
+def sticker(name, m, x0, x1, z0, z1, lift, angle=0., curl=0.):
+    v, f, uv, N, K = [], [], [], 60, 40; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    for i in range(N + 1):
+        for j in range(K + 1):
+            a, c = i / N, j / K; dx, dz = x0 + (x1 - x0) * a - cx, z0 + (z1 - z0) * c - cz; p = crush(Vector((cx + dx * math.cos(angle) - dz * math.sin(angle), -BY, cz + dx * math.sin(angle) + dz * math.cos(angle)))); k = max(0, a + c - 1.62) * curl
+            v.append(p + Vector((-k * .25, -lift - k, k * .1))); uv.append((a, c))
+    for i in range(N):
+        for j in range(K): f.append((i * (K + 1) + j, (i + 1) * (K + 1) + j, (i + 1) * (K + 1) + j + 1, i * (K + 1) + j + 1))
+    o = mesh(name, v, f, m, True); layer = o.data.uv_layers.new()
+    for l in o.data.loops: layer.data[l.index].uv = uv[l.vertex_index]
+    parts.append(o); return o
+sticker("label", picture("label", OUT + "/label.png", .45), -.72, .70, .16, 1.15, .012, math.radians(-3), .42)
+sticker("signs", picture("signs", OUT + "/signs.png", .8), .02, 1.0, 1.36, 1.82, .006)
+tape, n, b = material("tape"); q = n.add("TexNoise", n.add("TexCoord").outputs["Object"]); q.inputs["Scale"].default_value = 5; q.inputs["Detail"].default_value = 7
+n.put(b, "Base Color", n.ramp(q.outputs[0], (.35, (.50, .02, .24)), (.7, (.80, .05, .42)))); b.inputs["Roughness"].default_value = .22; bump = n.add("Bump"); bump.inputs["Strength"].default_value = .25; bump.inputs["Distance"].default_value = .03; n.put(bump, "Height", q.outputs[0]); n.put(b, "Normal", bump)
+v, f = [], []; path = [Vector((BX + .0, 0, BZ - .55 + i * .05)) for i in range(11)] + [Vector((BX - i * .05, 0, BZ)) for i in range(1, 61)] + [Vector((-BX, 0, BZ - i * .05)) for i in range(1, 12)]
+for i, p in enumerate(path):
+    for j in range(9):
+        q = crush(p + Vector((0, (j / 8 - .5) * .42, 0))); v.append(q + (Vector((0, 0, .012)) if 10 <= i <= 70 else Vector((.012 if i < 10 else -.012, 0, 0))))
+for i in range(len(path) - 1):
+    for j in range(8): f.append((i * 9 + j, i * 9 + j + 1, (i + 1) * 9 + j + 1, (i + 1) * 9 + j))
+parts.append(mesh("tape", v, f, tape, True))
+root = bpy.data.objects.new("parcel", None); S.collection.objects.link(root)
 for o in parts: o.parent = root
 
 # A paper tag on a string: the claim, waiting to be checked.
@@ -129,12 +194,12 @@ cu = bpy.data.curves.new("tag", "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "
 for pts in (outline, hole):
     s = cu.splines.new("POLY"); s.points.add(len(pts) - 1); s.use_cyclic_u = True
     for q, (a, d) in zip(s.points, pts): q.co = (a, d, 0, 1)
-tag = link(bpy.data.objects.new("tag", cu), paper); tag.parent = root; tag.location = (1.62, -.45, .72); tag.rotation_euler = (math.radians(84), math.radians(9), math.radians(16))
+tag = link(bpy.data.objects.new("tag", cu), paper); tag.parent = root; tag.location = (1.17, -1.30, .72); tag.rotation_euler = (math.radians(86), math.radians(7), math.radians(6))
 def mark(pts, r=.022):
     o = tube("ink", [Vector((*p, .016)) for p in pts], r, black, 10); o.parent = tag; o.scale = (1, 1, .4)
 mark([(-.2, .12), (.2, .12)], .012); mark([(-.2, .0), (.2, .0)], .012); mark([(-.2, -.12), (.05, -.12)], .012); mark([(-.13, -.32), (-.03, -.42), (.17, -.22)], .03)
-string = simple("string", (.7, .62, .55), 0, .9); o = tube("string", curve([(1.18, -.05, 2.0), (1.30, -.25, 1.72), (1.52, -.42, 1.42), (1.60, -.49, 1.16)], 12), .014, string, 8); o.parent = root
-root.location = (2.75, 0, Z + .06); root.rotation_euler = (math.radians(2), math.radians(-5), math.radians(-14))
+string = simple("string", (.7, .62, .55), 0, .9); o = tube("string", curve([(.62, -.2, 2.42), (.84, -.72, 2.30), (1.0, -1.08, 2.02), (1.10, -1.24, 1.6), (1.13, -1.31, 1.17)], 12), .014, string, 8); o.parent = root
+root.location = (2.75, 0, Z + .04); root.scale = (1.12,) * 3; root.rotation_euler = (math.radians(1), math.radians(-4), math.radians(17))
 
 # ---- cables ---------------------------------------------------------------------------------------------
 rubber, n, b = material("rubber"); g = n.add("TexCoord").outputs["Object"]; q = n.add("TexNoise", g); q.inputs["Scale"].default_value = 9; q.inputs["Detail"].default_value = 8
@@ -193,7 +258,7 @@ n.put(bg, "Color", sky); bg.inputs["Strength"].default_value = .75
 def area(loc, target, size, power, col):
     l = bpy.data.lights.new("l", "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = size; l.energy = power; l.color = col; o = bpy.data.objects.new("l", l); S.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 K = (2.75, 0, Z + 1.4)
-area((-5.5, -5, Z + 4.5), K, (3, 5), 1050, (1., .32, .62)); area((9, 3.5, Z + 4), K, (1.6, 7), 2300, (.42, .3, 1.)); area((3, -7, Z + 7), K, (6, 2), 420, (1., .86, .8)); area((2, -2, Z - 5), K, (6, 3), 420, (1., .36, .1))
+area((-5.5, -5, Z + 4.5), K, (3, 5), 950, (1., .36, .66)); area((9, 3.5, Z + 4), K, (1.6, 7), 2300, (.42, .3, 1.)); area((3, -7, Z + 7), K, (6, 2.5), 900, (1., .88, .84)); area((2, -2, Z - 5), K, (6, 3), 420, (1., .36, .1))
 cam = bpy.data.cameras.new("c"); cam.lens = 42; cam.sensor_width = 36; cam.clip_end = 900; co = bpy.data.objects.new("c", cam); S.collection.objects.link(co); co.location = (.55, -12.2, Z + 2.5); co.rotation_euler = (Vector((.55, 40, Z - 1.6)) - Vector(co.location)).to_track_quat("-Z", "Y").to_euler(); S.camera = co
 cam.dof.use_dof = True; cam.dof.focus_distance = 12; cam.dof.aperture_fstop = .32
 
@@ -218,4 +283,4 @@ S.render.filepath = OUT + "/city.png"; bpy.ops.render.render(write_still=True)
 S.use_nodes = False
 for o in front: o.hide_render = False
 for o in city: o.visible_camera = False
-cam.dof.aperture_fstop = 1.6; S.render.film_transparent = True; S.render.image_settings.color_mode = "RGBA"; S.render.filepath = OUT + "/kettle.png"; bpy.ops.render.render(write_still=True)
+cam.dof.aperture_fstop = 1.6; S.render.film_transparent = True; S.render.image_settings.color_mode = "RGBA"; S.render.filepath = OUT + "/parcel.png"; bpy.ops.render.render(write_still=True)

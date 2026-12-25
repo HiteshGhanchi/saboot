@@ -6,7 +6,7 @@ https://www.flickr.com/photos/135396164@N05/27048248425
 
 Both photos are cropped and recoloured by web/art/photos.py. The people in them have no connection to this project.
 
-The kettle and the city are made by web/art/kettle.py.
+The parcel and the city are made by web/art/parcel.py.
 
 ----
 

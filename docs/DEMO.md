@@ -8,7 +8,7 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 | Call | `/shop` | The proof. Talk or type, and watch the record fill up beside the call |
 | Console | `/console` | What the team sees: the case, the evidence and the numbers |
 
-**The idea behind the picture.** A dented kettle balances on a power line above the city: one small complaint, a long way from anyone who can fix it. The tag on it is checked. Across the site, outlined words are only claimed and solid words are on record. The call page does the same: what the customer says is marked "claimed" until there is a record.
+**The idea behind the picture.** A torn parcel sits on a power line above the city: an order that arrived damaged, a long way from anyone who can fix it. Its label is the order from the demo call. The tag on it is checked. Across the site, outlined words are only claimed and solid words are on record. The call page does the same: what the customer says is marked "claimed" until there is a record.
 
 ## Video, just under 3 minutes
 
@@ -34,4 +34,4 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 
 ## Changing the pictures
 
-The kettle and the city are made by `web/art/kettle.py` in Blender 4.5, with no outside models. The two photos are CC0 and are recoloured by `web/art/photos.py`. The finished files are in `saboot/api/static`, so nobody needs Blender to run Saboot. Credits are in `LICENSES.txt` there.
+The parcel and the city are made by `web/art/parcel.py` in Blender 4.5, and the label by `web/art/label.py`, with no outside models. The two photos are CC0 and are recoloured by `web/art/photos.py`. The finished files are in `saboot/api/static`, so nobody needs Blender to run Saboot. Credits are in `LICENSES.txt` there.

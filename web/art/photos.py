@@ -1,4 +1,4 @@
-"""Prepares the pictures for the page: python web/art/photos.py <folder with city.png, kettle.png, agent.jpg, customer.jpg>"""
+"""Prepares the pictures for the page: python web/art/photos.py <folder with city.png, parcel.png, agent.jpg, customer.jpg>"""
 import sys
 from pathlib import Path
 
@@ -22,5 +22,5 @@ def save(im, name, width, **k):
 
 if (IN / "agent.jpg").exists():
     save(night(Image.open(IN / "agent.jpg")), "agent.webp", 1024, quality=82); save(night(Image.open(IN / "customer.jpg").crop((130, 90, 1024, 683))), "customer.webp", 1024, quality=82)
-if (IN / "kettle.png").exists():
-    save(Image.open(IN / "city.png").convert("RGB"), "city.webp", 2400, quality=80); save(Image.open(IN / "kettle.png"), "kettle.webp", 2400, quality=84, alpha_quality=90, method=6)
+if (IN / "parcel.png").exists():
+    save(Image.open(IN / "city.png").convert("RGB"), "city.webp", 2400, quality=80); save(Image.open(IN / "parcel.png"), "parcel.webp", 2400, quality=84, alpha_quality=90, method=6)
