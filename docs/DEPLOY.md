@@ -82,7 +82,7 @@ Not built. In this order, because each step removes a limit of the one before:
 2. **Login and real orders:** the shop's own sign-in, order system, courier and payment gateway in place of the simulators.
 3. **A scheduled job** for promises. It must run even when nobody is calling.
 4. **Our own listening server:** Maya on a graphics card, once calls are frequent enough that a card costs less than Deepgram.
-5. **Phone calls** through LiveKit.
+5. **Phone calls that know the caller.** The phone line itself is built ([PHONE.md](PHONE.md)), but every caller is the demo customer.
 
 | If this breaks | The caller gets |
 |---|---|

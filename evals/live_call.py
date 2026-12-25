@@ -71,4 +71,4 @@ async def main():
         await asyncio.sleep(1)
     print(s)
     for n in sys.argv[1:] or CALLS: await call(n)
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

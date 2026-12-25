@@ -32,6 +32,7 @@ from ..sim.seed import START, seed
 
 HERE = Path(__file__).parent
 DATA = Path(os.environ.get("SABOOT_DATA", HERE.parents[1] / "data"))
+DATA.mkdir(parents=True, exist_ok=True)
 
 
 class Demo:
@@ -128,6 +129,7 @@ def load_voice():
                     voice["ears"].maya(b"\0" * 32000, timeout=60)
                 except Exception:
                     pass
+            phone.prepare()
             voice.update(on=True, why="")
             return
         time.sleep(1)
@@ -144,13 +146,15 @@ async def life(app):
                 voice.update(why=f"voice could not start: {type(e).__name__}")
         app.state.loading = asyncio.create_task(go())
     trace.start()
+    line = await phone.exchange()
     yield
+    if line:
+        line.close()
     trace.stop()
     if voice.get("ears"):
         voice["ears"].close()
 
 
-DATA.mkdir(parents=True, exist_ok=True)
 app = FastAPI(title="Saboot", lifespan=life)
 
 
@@ -161,7 +165,7 @@ class OwnShop:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if not PUBLIC or scope["type"] not in ("http", "websocket") or scope["path"] == "/health":
+        if not PUBLIC or scope["type"] not in ("http", "websocket") or scope["path"] == "/health" or scope["path"].startswith("/phone/"):
             return await self.app(scope, receive, send)
         head = {k.decode().lower(): v.decode("latin1") for k, v in scope["headers"]}
         key = next((p.split("=", 1)[1] for p in head.get("cookie", "").split("; ") if p.startswith("shop=")), "")
@@ -199,7 +203,8 @@ def order_view(o):
 
 @app.get("/api/orders")
 def orders():
-    return dict(today=demo.db.today().isoformat(), orders=[order_view(o) for o in demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC, id DESC")])
+    calling = {demo.case(i).order["id"] for i, ws in demo.live.items() if isinstance(ws, phone.Line)}
+    return dict(today=demo.db.today().isoformat(), orders=[order_view(o) | dict(on_phone=o["id"] in calling) for o in demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC, id DESC")])
 
 
 @app.get("/api/status")
@@ -360,26 +365,54 @@ def act(c, what, do):
 class Session:
     def __init__(self, ws, case_id):
         self.ws, self.id, self.c = ws, case_id, demo.case(case_id)
-        self.lock, self.work, self.held = asyncio.Lock(), None, b""
+        self.lock, self.work, self.held, self.seg, self.buf, self.watching = asyncio.Lock(), None, b"", None, b"", None
 
-    async def run(self, text=None, pcm=None):
+    async def sound(self, pcm):
+        """16 kHz sound from the customer, in pieces of any size."""
+        if self.seg is None:
+            from ..agent.voice import Segmenter
+            self.seg = Segmenter(voice["judge"].finished)
+            self.watching = asyncio.create_task(self.guard(self.watch()))
+        self.buf += pcm
+        while len(self.buf) >= 1024:
+            frame, self.buf = self.buf[:1024], self.buf[1024:]
+            r = self.seg.feed(frame)
+            if r:
+                self.ws.state.talking, self.ws.state.since, self.ws.state.asked = r == "speech", time.monotonic(), 0
+            if r == "speech":
+                self.ws.state.playing.clear()
+                self.interrupted()
+                await self.ws.send_json(dict(type="stop"))
+            elif r:
+                self.held += r
+                self.begin(pcm=self.held)
+
+    def stop(self):
+        for t in (self.work, self.watching):
+            if t:
+                t.cancel()
+
+    async def about(self, text):
+        """The phone line uses this to notice that the caller has moved on to another order."""
+
+    async def run(self, text=None, pcm=None, heard=None):
         """Until the controller is called nothing has happened, so a customer who keeps talking can simply cancel this."""
         spoken, t0 = pcm is not None, time.perf_counter()
         text = hearing.hide(text) if text else text  # before the trace, the model or the database see it
         with trace.turn(session(self.c), self.c.order["customer"], "[speech]" if spoken else text, ["voice" if spoken else "typed"], **meta(self.c)) as s:
             try:
-                lines = await self.answer(s, text, pcm, t0)
+                lines = await self.answer(s, text, pcm, t0, heard)
             except asyncio.CancelledError:
                 s.set(saboot__interrupted=True)
                 raise
         if lines:
             await deliver(self.id, lines)
 
-    async def answer(self, s, text, pcm, t0):
+    async def answer(self, s, text, pcm, t0, heard=None):
         ms, second, heard_by = {}, text, "typed"
         if pcm is not None:
             with trace.step("listen", "CHAIN", f"[{len(pcm) / 32000:.1f} s of audio]") as x:
-                text, heard_by = await voice["ears"].hear(pcm)
+                text, heard_by = heard or await voice["ears"].hear(pcm)
                 text = hearing.hide(hearing.tidy(text or ""))
                 x.set(saboot__listener=heard_by)
                 x.out(text)
@@ -389,6 +422,7 @@ class Session:
                 self.held = b""
                 return []
             second = None
+            await self.about(text)
         await self.ws.send_json(dict(type="heard", text=text))
         check = pcm is not None and hearing.one_word(text) and self.c.case["stage"] in ("consent", "read_back")
         t = time.perf_counter()
@@ -445,14 +479,14 @@ class Session:
         q = self.ws.state
         while True:
             await asyncio.sleep(QUIET / 15)
-            if q.playing or q.talking or self.work and not self.work.done() or self.c.case["stage"] == "photo":
+            if q.playing or q.talking or self.work and not self.work.done():
                 q.since = time.monotonic() if not q.playing else q.since
                 continue
-            if time.monotonic() - q.since < QUIET:
+            if time.monotonic() - q.since < self.patience():
                 continue
             q.asked += 1
             async with self.lock:
-                await deliver(self.id, act(self.c, "[silence]", lambda: self.c.silent(q.asked)))
+                await self.nobody_speaks(q.asked)
             q.since = time.monotonic()
             if q.asked > 2:
                 for _ in range(40):  # let the goodbye play
@@ -461,6 +495,12 @@ class Session:
                     await asyncio.sleep(.25)
                 await self.ws.close(4000)
                 return
+
+    def patience(self):
+        return float("inf") if self.c.case["stage"] == "photo" else QUIET
+
+    async def nobody_speaks(self, times):
+        await deliver(self.id, act(self.c, "[silence]", lambda: self.c.silent(times)))
 
     def interrupted(self):
         """The customer spoke again before we answered: join the two pieces into one turn."""
@@ -484,7 +524,8 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
         await demo.live[id_].close(4409)
     demo.live[id_] = ws
     s = Session(ws, id_)
-    seg, buf, watch = None, b"", None
+    if s.c.phone:
+        s.c.put(channel="page")
     try:
         s.c.refunds.reconcile()
         await deliver(id_, s.c.greet())
@@ -495,23 +536,7 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
             if m.get("bytes") is not None:
                 if not voice["on"] or len(m["bytes"]) > 64_000:
                     continue
-                if seg is None:
-                    from ..agent.voice import Segmenter
-                    seg = Segmenter(voice["judge"].finished)
-                    watch = asyncio.create_task(s.guard(s.watch()))
-                buf += m["bytes"]
-                while len(buf) >= 1024:
-                    frame, buf = buf[:1024], buf[1024:]
-                    r = seg.feed(frame)
-                    if r:
-                        ws.state.talking, ws.state.since, ws.state.asked = r == "speech", time.monotonic(), 0
-                    if r == "speech":
-                        ws.state.playing.clear()
-                        s.interrupted()
-                        await ws.send_json(dict(type="stop"))
-                    elif r:
-                        s.held += r
-                        s.begin(pcm=s.held)
+                await s.sound(m["bytes"])
                 continue
             try:
                 j = json.loads(m.get("text") or "{}")
@@ -534,9 +559,7 @@ async def call(ws: WebSocket, id_: int, token: str = ""):
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
-        for t in (s.work, watch):
-            if t:
-                t.cancel()
+        s.stop()
         if demo.live.get(id_) is ws:
             del demo.live[id_]
         await asyncio.to_thread(trace.flush)
@@ -550,7 +573,7 @@ def staff(request: Request, key):
     if want:
         if not secrets.compare_digest(want, key):
             raise HTTPException(403, "console key needed")
-    elif request.client.host not in ("127.0.0.1", "::1", "testclient"):
+    elif request.client.host not in ("127.0.0.1", "::1", "testclient") or {"x-forwarded-for", "cf-connecting-ip"} & set(request.headers):  # a tunnel looks local too
         raise HTTPException(403, "set SABOOT_CONSOLE_KEY to open the console from another computer")
 
 
@@ -678,3 +701,8 @@ def console():
 @app.get("/health")
 def health():
     return dict(ok=True)
+
+
+from . import phone  # noqa: E402  it needs everything above
+
+app.include_router(phone.routes)

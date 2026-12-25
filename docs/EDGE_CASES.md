@@ -161,7 +161,7 @@ Version 1's example refunded damaged goods only within 7 days. The E-Commerce Ru
 1. The legal floor needs a lawyer.
 2. We have not measured how often the model picks the wrong act.
 3. We do not know how often couriers record false deliveries, so we cannot yet say how common case 6 is.
-4. Browser calling assumes a smartphone and data. The phone line comes later, with fewer permissions.
+4. Browser calling assumes a smartphone and data. The phone line removes that, but callers are not looked up by number yet.
 
 ## Sources
 

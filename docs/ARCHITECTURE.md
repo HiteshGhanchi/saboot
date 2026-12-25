@@ -373,7 +373,7 @@ A nightly report lists promises kept, late and unconfirmed. **Promises kept on t
 | **T2** | Call started from the signed-in order page | Order details, options, consent up to ₹2,000 |
 | **T3** | T2 plus a tap on the page | Larger amounts after approval, payout link |
 
-The hackathon build uses T0, T2 and T3 with browser calls. T1 arrives with the phone line. Nothing upgrades trust by voice, and a changed payout destination always needs T3.
+The hackathon build uses T0, T2 and T3 with browser calls. The phone line is built, but it treats every caller as the one demo customer, so T1 is still to do ([PHONE.md](PHONE.md)). Nothing upgrades trust by voice, and a changed payout destination always needs T3.
 
 ---
 
@@ -492,4 +492,4 @@ Every numbered edge case gets a test with the same number, so we can show which 
 | 6 | Handover and Whisper console | 21, 22, 25, 38 |
 | 7 | Evals, cloud, load test | 40, 44 |
 
-**Left out of the hackathon build:** phone line, real gateway, languages beyond Hindi, Hinglish and English, automatic learning, more than one shop. Cases 19, 20, 32, 42 and 43 are handled by rule or policy, with only a basic test.
+**Left out of the hackathon build:** looking up callers by number, real gateway, languages beyond Hindi, Hinglish and English, automatic learning, more than one shop. Cases 19, 20, 32, 42 and 43 are handled by rule or policy, with only a basic test.

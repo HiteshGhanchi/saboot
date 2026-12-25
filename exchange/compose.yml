@@ -1,0 +1,21 @@
+# The open-source phone exchange for calls over your own Wi-Fi. Never open these ports to the internet. See docs/PHONE.md
+services:
+  asterisk:
+    image: andrius/asterisk:23
+    environment:
+      SIP_PASSWORD: ${SIP_PASSWORD:?set it in .env}
+      LAN_IP: ${LAN_IP:?set it in .env}
+    ports:
+      - "5060:5060/udp"
+      - "10000-10019:10000-10019/udp"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/saboot:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        envsubst < /saboot/pjsip.conf > /etc/asterisk/pjsip.conf
+        cp /saboot/extensions.conf /saboot/rtp.conf /etc/asterisk/
+        chown -R asterisk:asterisk /etc/asterisk
+        exec asterisk -U asterisk -fvvv

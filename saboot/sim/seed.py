@@ -14,6 +14,11 @@ ORDERS = [
     ("SB-10486", "phone cover", "फ़ोन कवर", 29900, "COD", "2026-12-30", "2027-01-05", 0, dict(shipped="2027-01-02T09:00", out_for_delivery="2027-01-05T08:30"), 0, "INV-486"),
 ]
 
+# What callers call each item, for a phone call where nobody has picked an order on a page. Common mishearings are listed
+# too ("kettle" comes out as "cable"): the search is only among the caller's own orders, and the item is said back.
+NAMES = {"kettle": "केटल केतली कैटल kettle ketli केबल cable", "headphones": "हेडफ़ोन हेडफोन्स ईयरफ़ोन headphone headphones earphone", "backpack": "बैग बैकपैक bag backpack", "shirt": "शर्ट कमीज़ shirt",
+         "table lamp": "लैंप लैम्प lamp", "mixer": "मिक्सर मिक्सी mixer mixie grinder ग्राइंडर", "water bottle": "बोतल बॉटल bottle", "phone cover": "कवर cover"}
+
 
 def seed(db):
     for id_, item, say, paise, pay, placed, eta, flag, events, pays, inv in ORDERS:

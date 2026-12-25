@@ -7,7 +7,7 @@ LIMIT_PAISE = 200_000
 VERSIONS = {3: {"return_days": 7}}
 
 
-def decide(order, reason, delivered_at, today: date, shipped=False):
+def decide(order, reason, delivered_at, today: date, shipped=False, can_photo=True):
     """→ dict(outcome, rule, options, must_say, needs). outcome: offer | person | refuse"""
     days = (today - datetime.fromisoformat(delivered_at).date()).days if delivered_at else None
     refund = {"kind": "refund", "paise": order["paise"], "to": order["payment"]}
@@ -30,6 +30,9 @@ def decide(order, reason, delivered_at, today: date, shipped=False):
             return out | dict(rule="R-3 above the automatic limit")
         if order["payment"] == "COD":
             return out | dict(rule="R-5 cash orders need a payout link")
+        if not can_photo:  # never a dead end: the item is checked when it is collected, and the money follows the check
+            out["inputs"]["no_photo"] = True
+            return out | dict(outcome="offer", rule="R-10 no photo, so it is checked at pickup", options=[{"kind": "pickup"}], must_say=["pickup"])
         options = [refund, {"kind": "replacement", "item": order["item"]}]
         return out | dict(outcome="offer", rule="R-1 faulty or wrong item", options=options, must_say=[o["kind"] for o in options], needs=["photo"])
     if reason in LEGAL_FLOOR:

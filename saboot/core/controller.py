@@ -10,6 +10,7 @@ from .speech import P, render
 
 FUTURE = hearing.W("आएगा आएंगे आयेगा जाएगा जाएंगे जायेगा मिलेगा मिलेंगे होगा aayega aaega ayega aayenge jayega jaega jayenge milega milenge hoga will")
 PARCEL = hearing.W("parcel order delivery deliver पार्सल ऑर्डर डिलीवरी डिलीवर कूरियर courier सामान saman")
+NO_PHOTO = hearing.W("नहीं नही ना nahi nahin no not बिना bina without cannot मुश्किल mushkil")
 SHORT_PAID = hearing.W("कम kam कटे kate कट काट kat short less")
 
 
@@ -32,6 +33,11 @@ class Controller:
         c["data"] = json.loads(c["data"])
         return c
 
+    @property
+    def phone(self):
+        """On a phone call there is no page: no buttons, and lines that mention a page are said differently."""
+        return self.case["data"].get("channel") == "phone"
+
     def put(self, stage=None, **data):
         c = self.case
         self.db.set("cases", self.id, stage=stage or c["stage"], data=json.dumps({**c["data"], **data}, ensure_ascii=False))
@@ -47,7 +53,7 @@ class Controller:
     def say(self, phrase, ev=(), **slots):
         n = self.db.one("SELECT COUNT(*) n FROM utterances WHERE case_id=? AND phrase=?", self.id, phrase)["n"]
         slots.setdefault("item", (self.order["item_say"], self.order["item"]))
-        say, show = render(phrase, slots, ev, n)
+        say, show = render(phrase, slots, ev, n, self.phone)
         i = self.db.add("utterances", case_id=self.id, act=phrase.split(".")[0], phrase=phrase, evidence=list(ev), say=say, show=show, at=self.db.now())
         return dict(id=i, act=phrase.split(".")[0], phrase=phrase, say=say, show=show, evidence=list(ev))
 
@@ -76,7 +82,7 @@ class Controller:
         return ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
 
     def last_line(self):
-        u = self.db.one("SELECT show FROM utterances WHERE case_id=? AND phrase NOT IN ('ASK.there','CLOSE.silence') ORDER BY id DESC LIMIT 1", self.id)
+        u = self.db.one("SELECT show FROM utterances WHERE case_id=? AND phrase NOT IN ('ASK.there','CLOSE.silence','FACT.order') ORDER BY id DESC LIMIT 1", self.id)
         return u["show"] if u else ""
 
     # ---- entry points --------------------------------------------------
@@ -99,9 +105,10 @@ class Controller:
         stage, due = self.case["stage"], add_working(self.db.today(), BANK_DAYS)
         to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
         s = dict(item=(self.order["item_say"], ""), amount=self.amount(), to=to, due=day(due), asked=("कल", ""))
-        names = {"open": ["SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"], "options": ["CONSENT.refund", "CONSENT.replacement"],
+        names = {"open": ["SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"] + ["CONSENT.pickup"] * self.phone, "options": ["CONSENT.refund", "CONSENT.replacement"],
                  "consent": ["ACTION.pending", "ACTION.cancel", "ACTION.replacement", "ASK.change"], "sent": ["ANSWER.date_no", "ANSWER.date"]}.get(stage, [])
-        return [render(n, s, ["not said yet"], k)[0] for n in names for k in range(len(P[n]))]
+        phone = self.phone
+        return [render(n, s, ["not said yet"], k, phone)[0] for n in names for k in range(len(P[n]))]
 
     def photo(self):
         f = self.fact("photo", "received", "order page camera", "supporting")
@@ -112,11 +119,24 @@ class Controller:
             out.append(self.options(d))
         return out
 
-    def tap(self, yes):
+    def key(self, digit):
+        """Phone keypad. It counts as an answer only after the question was heard to its end and the keys were explained."""
+        c = self.case
+        asked = {"consent": c["stage"] == "consent" and self.consent_phrase(c["data"]["choice"]), "read_back": "READ_BACK"}.get(c["stage"])
+        if not asked:
+            return []
+        if not self.was_heard(asked):
+            return [self.nudge()]
+        if digit not in "12" or not c["data"].get("buttons"):
+            self.put(buttons=True)
+            return [self.say("ASK.buttons")]
+        return self.tap(digit == "1", "keypad", f"pressed {digit}")
+
+    def tap(self, yes, method="tap", said="tapped yes"):
         """Buttons on the signed-in page: no listening involved."""
         c = self.case
         if c["stage"] == "consent":
-            return self.go("tap", "tapped yes") if yes else self.declined()
+            return self.go(method, said) if yes else self.declined()
         if c["stage"] == "read_back":
             return self.amount_confirmed() if yes else self.amount_rejected(None)
         return []
@@ -198,6 +218,8 @@ class Controller:
         if c["stage"] == "options":
             return [*answers, *self.choose(m, text)]
         if c["stage"] == "photo":
+            if self.phone and set(hearing.words(text)) & NO_PHOTO and not answers:
+                return self.no_photo()
             return [*answers, self.say("ASK.photo_again")]
         if answers:
             return answers
@@ -281,6 +303,14 @@ class Controller:
         self.put("options")
         return [self.say("SYMPATHY"), self.options(self.decision())]
 
+    def no_photo(self):
+        """The caller cannot send a photo: offer a pickup, where the item is checked."""
+        old, delivered = self.decision(), self.get("delivered")
+        x = policy.decide(self.order, old["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(self.get("shipped")), can_photo=False)
+        self.db.add("decisions", case_id=self.id, inputs=x["inputs"], outcome=x["outcome"], options=x["options"], must_say=x["must_say"], needs=x["needs"],
+                    rule=x["rule"], policy_version=self.order["policy_version"], at=self.db.now())
+        return [self.ask_consent("pickup")]
+
     def options(self, d):
         return self.say("OPTIONS", [f"D{d['id']}", f"F{self.get('paid')['id']}"], amount=self.amount())
 
@@ -342,7 +372,7 @@ class Controller:
         d, kind = self.decision(), self.case["data"]["choice"]
         delivered = self.get("delivered")
         shipped = self.db.one("SELECT 1 FROM shipment_events WHERE order_id=? AND event='shipped'", self.order["id"])
-        now = policy.decide(self.order, d["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(shipped))
+        now = policy.decide(self.order, d["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(shipped), not d["inputs"].get("no_photo"))
         option = next((o for o in now["options"] if o["kind"] == kind), None)
         if now["options"] != d["options"] or not option:
             return [self.say("REVIEW", [f"D{d['id']}"]), self.person("the decision changed before sending", [f"D{d['id']}"])]

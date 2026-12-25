@@ -8,6 +8,7 @@ Updated 25 December 2026. Times are Indian time.
 | 27 Dec | Future AGI access and keys (step 1), then step 2 the same day | You |
 | From 26 Dec | One command a day (step 3). It does not need the Future AGI keys | You |
 | 28 to 31 Dec | Mark the replies (step 3), test with a real microphone (step 4) | You |
+| 28 to 31 Dec | Call it from your phone ([PHONE.md](PHONE.md)) | You |
 | 1 to 3 Jan | Screenshots (step 5), public repo (step 6) | You |
 | 4 to 5 Jan | Video (step 7) | You |
 | 6 Jan | Submit (step 8). One spare day | You |
@@ -20,6 +21,7 @@ Updated 25 December 2026. Times are Indian time.
 |---|---|
 | Support agent: tracking, returns, refunds, cancellation, replacement, payments, handover | Done, with automatic tests |
 | Voice, on this computer and in the container | Works in spoken test calls made with computer voices |
+| Phone calls | Code done and tested with an imitation of the phone companies. **No call from a real phone yet**, see [PHONE.md](PHONE.md) |
 | Tracing | Done. Checked against a stand-in server, **not yet against Future AGI** |
 | Hosted evals | Code done and tested with made-up answers, **never run for real** |
 | Key experiment: the model speaking freely against Saboot | Code done. Saboot gives the expected line on 30 of 30 when the model's answers are given. **Not yet run with the real model** |

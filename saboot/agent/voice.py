@@ -7,8 +7,10 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import wave
-from functools import lru_cache
+from collections import OrderedDict
+from concurrent.futures import Future
 from pathlib import Path
 
 import httpx
@@ -35,8 +37,27 @@ class Speaker:
         sys.path.insert(0, str(MODELS / "tiny-tts"))
         from indic_tiny_tts.export.onnx_infer import TinyTTSOnnx
         self.t = TinyTTSOnnx.from_pretrained(str(MODELS / "tiny-tts"), threads=THREADS)
-        self.say = lru_cache(256)(self._say)
+        self.made, self.lock = OrderedDict(), threading.Lock()
         self.say("एक सेकंड।")
+
+    def say(self, text):
+        """The last 256 lines are kept. A line that is already being made is waited for, not made a second time."""
+        with self.lock:
+            f, mine = self.made.get(text), text not in self.made
+            if mine:
+                f = self.made[text] = Future()
+                if len(self.made) > 256:
+                    self.made.popitem(last=False)
+            else:
+                self.made.move_to_end(text)
+        if mine:
+            try:
+                f.set_result(self._say(text))
+            except Exception as e:
+                with self.lock:
+                    self.made.pop(text, None)
+                f.set_exception(e)
+        return f.result()
 
     def _say(self, text):
         a = np.asarray(self.t.synthesize(text, voice="female"), np.float32)

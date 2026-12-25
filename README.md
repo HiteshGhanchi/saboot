@@ -48,6 +48,10 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
 
 `SABOOT_LLM` picks the first model: `gpt-oss` (default) or `qwen`. The other is the backup.
 
+## Call it from a phone
+
+Saboot also answers phone calls: from a phone on your Wi-Fi through Asterisk (free, open source), or on a real number through Exotel or Twilio. Setup, costs and what has been tested: [docs/PHONE.md](docs/PHONE.md).
+
 ## Tracing and evals with Future AGI
 
 Every customer turn is one trace, with a step for listening, the model, the decision, the payment gateway and the records the reply rests on. Set `FI_API_KEY` and `FI_SECRET_KEY` (Future AGI, Keys > Add API Key) and restart: traces appear under Observe in the project `saboot-support-agent`. Without keys they are only written to `data/traces.jsonl`.
@@ -72,7 +76,7 @@ The model only fills in a form, so it cannot invent a sentence. Code chooses the
 
 ## Tests
 
-`.venv\Scripts\python -m pytest`. Spoken test calls, with the server running: `.venv\Scripts\python evals/live_call.py`
+`.venv\Scripts\python -m pytest`. Spoken test calls, with the server running: `.venv\Scripts\python evals/live_call.py`. Phone calls: `evals/phone_call.py`
 
 ## What is simulated
 
