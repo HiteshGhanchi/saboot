@@ -10,6 +10,8 @@ A Hinglish customer support voice agent that only says what it can prove. It han
 
 What is left to do: [docs/TODO.md](docs/TODO.md).
 
+**See it:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. The recordings are made by the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
+
 ## Run it (Windows)
 
 You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, for voice, a [Deepgram](https://console.deepgram.com) key. No graphics card is needed.
