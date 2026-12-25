@@ -81,7 +81,7 @@ For every `MISS`: read the call in `evals/out/calls_live.jsonl`, decide whether 
 
 ## Step 4. Talk to it yourself
 
-Start it, open http://localhost:8000, pick the **kettle** and press Start call.
+Start it, open http://localhost:8000/shop, pick the **kettle** and press Start call.
 
 ```powershell
 .venv\Scripts\python -m saboot
@@ -129,16 +129,7 @@ git push -u origin main
 
 Read [VIDEO.md](VIDEO.md) for what to say about the model.
 
-| Time | Show | Say |
-|---|---|---|
-| 0:00 | You | "Refund calls fail because nobody can prove what was promised." One real example of yours |
-| 0:20 | Kettle call, live | Broken kettle, refund, the amount, your yes |
-| 1:05 | Same call | Ask "कल तक आ जाएगा ना?" It says no, 14 January. "It will not say yes just to please me" |
-| 1:20 | The customer's record | Every line has a record behind it |
-| 1:35 | Future AGI trace of that turn | One full run, step by step |
-| 1:55 | Eval results and COMPARE.md | The same model speaking freely against Saboot, and what failed |
-| 2:10 | The lamp | "An eval showed it treated *I don't like it* as *faulty*. Now it asks" |
-| 2:30 | Console | When it does not know, a person gets the whole case |
+Follow the shot list in [DEMO.md](DEMO.md).
 
 Say that the shop, the courier and the payment gateway are simulated.
 

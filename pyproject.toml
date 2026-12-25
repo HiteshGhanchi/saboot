@@ -12,7 +12,7 @@ dev = ["pytest"]
 include = ["saboot*"]
 
 [tool.setuptools.package-data]
-"saboot.api" = ["*.html"]
+"saboot.api" = ["*.html", "static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

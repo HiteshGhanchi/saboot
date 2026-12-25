@@ -36,7 +36,7 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
    $env:SABOOT_LISTENER = "deepgram"
    .venv\Scripts\python -m saboot
    ```
-5. Customer page: http://localhost:8000. Support console: http://localhost:8000/console
+5. Landing page: http://localhost:8000. Customer page: http://localhost:8000/shop. Support console: http://localhost:8000/console
 
 **Typing only, without models or Deepgram:** skip step 3 and set `$env:SABOOT_VOICE = "0"` before starting.
 

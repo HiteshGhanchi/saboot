@@ -1,0 +1,7 @@
+{
+  "name": "saboot-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.188.0", "@fontsource-variable/anek-devanagari": "^5.0.0" }
+}

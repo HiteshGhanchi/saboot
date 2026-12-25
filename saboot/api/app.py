@@ -17,6 +17,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from ..agent import trace
@@ -656,7 +657,15 @@ def control(b: Control, request: Request, x_console_key: str = Header("")):
     return dict(ok=True, now=demo.db.now())
 
 
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+
+
 @app.get("/")
+def landing():
+    return FileResponse(HERE / "landing.html")
+
+
+@app.get("/shop")
 def page():
     return FileResponse(HERE / "customer.html")
 
