@@ -12,6 +12,11 @@ _Version 2, 25 Dec 2026. Designed from the failures in [EDGE_CASES.md](EDGE_CASE
 - Measured in full spoken calls on the laptop: the reply starts 1.5 to 2.3 s after the customer stops, once 3 s. This is slower than the separate parts suggested. The graphics card slows down between turns, and the pause check adds time.
 - Future AGI tracing: one trace per customer turn ([DATA.md](DATA.md)). Evals: 20 test calls ([evals/RESULTS.md](../evals/RESULTS.md)).
 - Deployment: one container with Deepgram listening ([DEPLOY.md](DEPLOY.md)).
+- Silence on a voice call: asks after 15 seconds, asks once more, then ends the call and keeps the case. While waiting for a yes it repeats the whole question, so a "haan" can only answer that (23).
+- OTPs, PINs, CVVs and card-length numbers are removed before the model, the database or a trace see the words, and the customer is told never to share them (9).
+- Refunds to another account (29) and other languages (20) get a fixed honest answer.
+- The console counts how many calls needed no person, why the others did, and whether every action had a consent.
+- Not built yet: correcting a line during the call when a fact changes (12), a returning customer on another device, English replies.
 - Not built yet: customer login, a real gateway or courier, more than one server.
 
 ## 1. Rules that never bend

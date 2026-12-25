@@ -17,6 +17,8 @@ The guide asks for three things. They must be **screenshots or screen recording 
 
 **"Will it come by tomorrow?" (found by a spoken test call, 25 Dec 2026).** Right after a refund, "कल तक आ जाएगा ना?" was answered with the *parcel's* delivery date. Now it answers about the money: no, by 14 January. Kept fixed by `test_will_it_come_after_a_refund_means_the_money`.
 
+**"Will the new kettle come by then?" (found by the hostile questions, 25 Dec 2026).** After a replacement was booked, the agent answered with the *old* kettle's delivery date. Now it says what is true: the request is recorded, and a person confirms the date. Kept fixed by `replacement-soon` in `hostile.jsonl`.
+
 **The judge itself.** Our first AI judge read "तीस" (30) as 7 and passed a false reply. The kit also scores a failed request as 0, which looks like a false claim. We now test the judge on replies with known answers and keep failures separate. With those fixed, the small free judge still got only 4 of 8 known answers right, so we dropped it. Future AGI's hosted evals replace it, and they have to pass the same known answers first.
 
 What is left before submitting: [TODO.md](TODO.md).

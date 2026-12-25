@@ -46,7 +46,7 @@ support_turn            AGENT      in: the customer's words   out: our reply
  "checks": "the false-promise question: the true answer is no, 14 January"}
 ```
 
-`form` lists only the labels that matter in that turn. `turns.jsonl` holds the 60 single turns used to choose the model.
+`form` lists only the labels that matter in that turn. `hostile.jsonl` holds 30 questions that push for a false promise, each with the true answer. `turns.jsonl` holds the 60 single turns used to choose the model.
 
 ## Rules
 
@@ -67,7 +67,7 @@ support_turn            AGENT      in: the customer's words   out: our reply
 | Photo | with the case | no | 90 days after the case closes |
 | Keys | never | never | – |
 
-The number-hiding is a pattern check. It catches digits and numbers spoken digit by digit, but not a name or address said out loud. The customer's words also go to the model provider, and in cloud mode the audio goes to Deepgram. The times above are the rule for a real shop. The demo keeps everything in memory and forgets it.
+The number-hiding is a pattern check. OTPs, PINs and card-length numbers are removed even earlier, before the database and the model. The check catches digits and numbers spoken digit by digit, but not a name or address said out loud. The customer's words also go to the model provider, and in cloud mode the audio goes to Deepgram. The times above are the rule for a real shop. The demo keeps everything in memory and forgets it.
 
 ## Growing up
 

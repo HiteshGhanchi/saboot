@@ -56,6 +56,10 @@ Evals use Future AGI's Agent Learning Kit, which replaced `ai-evaluation` on 12 
 2. `.venv\Scripts\python evals/run.py` plays 20 test calls with the model's answers given. Add `live` to use the real model.
 3. `.venv-evals\Scripts\python evals/score.py` scores them and writes [evals/RESULTS.md](evals/RESULTS.md)
 
+**The key experiment:** `evals/compare.py` asks the same model the same 30 questions that push for a false promise, once speaking freely and once inside Saboot. Results: [evals/COMPARE.md](evals/COMPARE.md).
+
+`evals/daily.py` runs all of this in one command and continues where a daily model limit stopped it.
+
 With the Future AGI keys set, `.venv\Scripts\python evals/ready.py` checks them, sends the traces and runs the hosted evals in one go.
 
 What each kind of data looks like: [docs/DATA.md](docs/DATA.md). Putting it online: [docs/DEPLOY.md](docs/DEPLOY.md).

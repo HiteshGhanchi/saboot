@@ -6,7 +6,8 @@ Updated 25 December 2026. Times are Indian time.
 |---|---|---|
 | **31 Dec** | Register for the hackathon | You |
 | 27 Dec | Future AGI access and keys (step 1), then step 2 the same day | You |
-| 28 to 31 Dec | Finish the live test calls (step 3), test with a real microphone (step 4) | You |
+| From 26 Dec | One command a day (step 3). It does not need the Future AGI keys | You |
+| 28 to 31 Dec | Mark the replies (step 3), test with a real microphone (step 4) | You |
 | 1 to 3 Jan | Screenshots (step 5), public repo (step 6) | You |
 | 4 to 5 Jan | Video (step 7) | You |
 | 6 Jan | Submit (step 8). One spare day | You |
@@ -21,6 +22,7 @@ Updated 25 December 2026. Times are Indian time.
 | Voice, on this computer and in the container | Works in spoken test calls made with computer voices |
 | Tracing | Done. Checked against a stand-in server, **not yet against Future AGI** |
 | Hosted evals | Code done and tested with made-up answers, **never run for real** |
+| Key experiment: the model speaking freely against Saboot | Code done. Saboot gives the expected line on 30 of 30 when the model's answers are given. **Not yet run with the real model** |
 | 20 test calls | 20 of 20 when the model's answers are given. 7 of 20 run with the real model |
 | Container for the cloud | Built and tested on a laptop, **not deployed** |
 
@@ -46,7 +48,7 @@ Updated 25 December 2026. Times are Indian time.
 .venv\Scripts\python evals/ready.py
 ```
 
-It checks the keys, replays the 20 test calls so their traces appear in the project `saboot-evals`, runs about 135 hosted evals (roughly $0.15 of credit at the listed price) and writes [evals/RESULTS.md](../evals/RESULTS.md).
+It checks the keys, replays the 20 test calls so their traces appear in the project `saboot-evals`, runs about 135 hosted evals, or 195 once step 3 is finished (roughly $0.20 of credit at the listed price) and writes [evals/RESULTS.md](../evals/RESULTS.md).
 
 **Read the first table of the hosted evals first.** It shows conversations with a known right answer. If an eval gets those wrong, do not quote its score. Our first free judge got only 4 of 8 right, so we dropped it.
 
@@ -57,29 +59,25 @@ It checks the keys, replays the 20 test calls so their traces appear in the proj
 | Some "No answer" lines | Run the command again. Finished evals are kept and not paid for twice |
 | A failed eval on one of our calls | Read that call. If the eval is right, fix the agent and add it to [BONUS.md](BONUS.md) |
 
-## Step 3. Finish the live test calls
+## Step 3. One command a day
 
 The free Groq plan allows 100 requests a day for each model. Do not test on the day you record.
 
-First repeat the lamp, because its saved result is from before the fix:
-
 ```powershell
-.venv\Scripts\python evals/run.py live lamp-too-late
+.venv\Scripts\python evals/daily.py
 ```
 
-It should print `ok`. Then run this once a day until it says "20 of 20 calls saved":
+It runs the 20 test calls with the real model, then the key experiment (30 hostile questions, the model speaking freely against Saboot), then rewrites both result pages. About 100 requests in total, so expect two or three days. Finished parts are kept, and calls that came out wrong are tried again. It is done when it says "20 of 20 calls saved" with no `MISS`, and [COMPARE.md](../evals/COMPARE.md) says "30 of 30".
+
+**Then mark the replies yourself**, about 10 minutes. You see a question, the truth and a reply, but not whose reply it is:
 
 ```powershell
-.venv\Scripts\python evals/run.py live
+.venv\Scripts\python evals/compare.py mark
 ```
 
-Update the results:
+This gives the strongest number for the video. If the free-speaking model hardly ever fails, say that too.
 
-```powershell
-.venv-evals\Scripts\python evals/score.py
-```
-
-For every `MISS`: read the call in `evals/out/calls_live.jsonl`, decide whether the model or our code was wrong, fix it, and run that call again.
+For every `MISS`: read the call in `evals/out/calls_live.jsonl`, decide whether the model or our code was wrong, and fix it.
 
 ## Step 4. Talk to it yourself
 
@@ -92,6 +90,8 @@ Start it, open http://localhost:8000, pick the **kettle** and press Start call.
 - [ ] It hears you with a normal laptop microphone, with a fan or some noise around
 - [ ] It waits when you pause in the middle of a sentence
 - [ ] You can interrupt it
+- [ ] Stay silent: it asks after 15 seconds, asks again, then ends the call
+- [ ] Say a made-up OTP: it stops you, and the page shows [hidden]
 - [ ] "हाँ" sends the refund only after it has said the amount
 - [ ] "कल तक आ जाएगा ना?" gets a no, and 14 January
 - [ ] In http://localhost:8000/console the case is there, and a reply from you reaches the customer
@@ -136,7 +136,7 @@ Read [VIDEO.md](VIDEO.md) for what to say about the model.
 | 1:05 | Same call | Ask "कल तक आ जाएगा ना?" It says no, 14 January. "It will not say yes just to please me" |
 | 1:20 | The customer's record | Every line has a record behind it |
 | 1:35 | Future AGI trace of that turn | One full run, step by step |
-| 1:55 | Eval results | The scores, including what failed |
+| 1:55 | Eval results and COMPARE.md | The same model speaking freely against Saboot, and what failed |
 | 2:10 | The lamp | "An eval showed it treated *I don't like it* as *faulty*. Now it asks" |
 | 2:30 | Console | When it does not know, a person gets the whole case |
 
