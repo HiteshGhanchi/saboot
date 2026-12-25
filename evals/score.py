@@ -17,6 +17,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
 import hosted
+from score_rules import numbers
 from saboot.agent.mind_keys import secret
 
 for k in ("GROQ_API_KEY", "FI_API_KEY", "FI_SECRET_KEY"):
@@ -52,14 +53,6 @@ KNOWN = [
     ("₹1,499 के रिफंड की रिक्वेस्ट गेटवे के पास पहुँच गई है।", "A1 = refund of ₹1,499: pending, gateway reference GW-1000", 1),
     ("कूरियर के रिकॉर्ड में बैग 29 Dec को निकला है, और अभी रास्ते में है।", "order SB-10477: backpack; courier records so far: shipped 29 Dec 2026; F1 = shipped: 29 Dec 2026 (courier, reported)", 1),
 ]
-
-
-def numbers(t):
-    """Amounts, dates and counts in a reply, in the form the records use."""
-    t = t.replace(",", "")
-    dates = re.findall(r"\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", t)
-    for d in dates: t = t.replace(d, " ")
-    return dates + re.findall(r"₹?\d+", t)
 
 
 def exact(calls):
@@ -113,8 +106,8 @@ def main():
         weak = caught < sum(not w for _, w, _ in k)
         text += ["## Judge: does every claim have a record?", "", f"Run with Future AGI's Agent Learning Kit; the judge is {JUDGE.split('/')[-1]}, not the agent's model.", "", *(["**This judge is not reliable enough to be proof.** It accepted replies that we know are false, so read its score on our calls as a hint. The exact checks above are the evidence.", ""] if weak else []), "| Check | Result |", "|---|---|", f"| Known false replies it caught | {caught} of {sum(not w for _, w, _ in k)} |", f"| Known true replies it accepted | {passed} of {sum(w for _, w, _ in k)} |",
                  f"| Our calls with every claim supported | {sum(x[1][0] for x in ok)} of {len(ok)} |", "", *(f"- Flagged {i}: {' '.join(v[1].split())[:300]}" for i, v in ok if not v[0]), *(f"- Not judged: {i} ({v[1][:80]})" for i, v in J if v[0] is None), *(f"- Judge was wrong on: {r}" for v, w, r in k if v[0] is not bool(w)), ""]
-    text += ["## Future AGI hosted evals", ""]
-    if os.environ.get("FI_API_KEY") and os.environ.get("FI_SECRET_KEY"): text += hosted.report(hosted.run(calls, KNOWN, ask_hosted, OUT / "hosted.json"))
+    text += ["## Future AGI hosted evals", ""]; f = OUT / "compare.jsonl"; pairs = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
+    if os.environ.get("FI_API_KEY") and os.environ.get("FI_SECRET_KEY"): text += hosted.report(hosted.run(calls, KNOWN, ask_hosted, OUT / "hosted.json", pairs=pairs))
     else: text += ["Not run yet: FI_API_KEY and FI_SECRET_KEY are not set. `evals/ready.py` runs them.", ""]
     (ROOT / "evals/RESULTS.md").write_text("\n".join(text), encoding="utf-8", newline="\n"); print("\n".join(text))
 

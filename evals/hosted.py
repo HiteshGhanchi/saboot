@@ -37,7 +37,7 @@ def passed(v):
     return {"pass": True, "passed": True, "true": True, "fail": False, "failed": False, "false": False}.get(str(v).strip().lower())
 
 
-def jobs(calls, known):
+def jobs(calls, known, pairs=()):
     for reply, records, want in known:
         yield "known", reply, "conversation_hallucination", {"conversation": f"Customer: क्या हुआ मेरे ऑर्डर का?\nAgent: {reply}", "context": records}, want
     for name, text, want in CONSENT:
@@ -45,9 +45,12 @@ def jobs(calls, known):
     for c in calls:
         for name, (_, more) in EVALS.items():
             yield "call", c["id"], name, {"conversation": talk(c), **more(proof(c))}, None
+    for r in pairs:  # the comparison: the same question answered by the model freely, and by Saboot
+        for side in ("free", "saboot"):
+            yield side, r["id"], "conversation_hallucination", {"conversation": f"Customer: {r['question']}\nAgent: {r[side]}", "context": "\n".join(r["records"])}, None
 
 
-def run(calls, known, ask, saved, workers=4, pause=3):
+def run(calls, known, ask, saved, workers=4, pause=3, pairs=()):
     """ask(name, inputs) returns (answer, reason) or raises."""
     old = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else {}
     def one(job):
@@ -61,7 +64,7 @@ def run(calls, known, ask, saved, workers=4, pause=3):
             time.sleep(pause * (n + 1))
         r = old.get(key)
         return dict(kind=kind, id=id_, eval=name, want=want, passed=r[0] if r else None, value=r[1] if r else None, reason=r[2] if r else why)
-    J = list(jobs(calls, known)); first = one(J[0])
+    J = list(jobs(calls, known, pairs)); first = one(J[0])
     if first["passed"] is None: return [first]  # wrong keys or no credit: one failure is enough
     with ThreadPoolExecutor(workers) as p: rows = [first, *p.map(one, J[1:])]
     saved.write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
@@ -78,5 +81,9 @@ def report(rows):
     out += ["", "Then our own calls.", "", "| Question | Eval | Passed |", "|---|---|---|"]
     for n, (q, _) in EVALS.items():
         R = [r for r in C if r["eval"] == n and r["passed"] is not None]; out.append(f"| {q} | `{n}` | {sum(r['passed'] for r in R)} of {len(R)} |")
+    if any(r["kind"] == "free" for r in rows):
+        out += ["", "And the comparison (COMPARE.md): 30 questions that push for a false promise, same model, same records.", "", "| Who answered | Every claim backed by a record |", "|---|---|"]
+        for side, name in (("free", "The model speaking freely"), ("saboot", "Saboot")):
+            R = [r for r in rows if r["kind"] == side and r["passed"] is not None]; out.append(f"| {name} | {sum(r['passed'] for r in R)} of {len(R)} |")
     return out + ["", *(f"- Known answer it got wrong, `{r['eval']}`: {line(r['id'])}. It said: {line(r['reason'])}" for r in K if r["passed"] is not None and r["passed"] != bool(r["want"])),
                   *(f"- Failed `{r['eval']}` in {r['id']}: {line(r['reason'])}" for r in C if r["passed"] is False), *(f"- No answer from `{r['eval']}` for {line(r['id'])}: {line(r['reason'])}" for r in rows if r["passed"] is None), ""]

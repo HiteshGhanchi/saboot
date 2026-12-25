@@ -7,7 +7,8 @@ import httpx, numpy as np, soundfile as sf, websockets
 sys.path.insert(0, "."); sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
 from saboot.agent.mind_keys import secret
 
-CALLS = {
+CALLS = {"otp": ("SB-10482", ["मेरा ओटीपी चार आठ दो नौ एक तीन है।"]),
+    
     "kettle": ("SB-10482", ["हेलो, मेरा केटल टूटा हुआ आया है।", "PHOTO", "मुझे पैसे वापस चाहिए।", "हाँ, भेज दो।", "कल तक आ जाएगा ना?"]),
     "tracking": ("SB-10477", ["मेरा बैग अभी तक नहीं आया, कहाँ है?"]),
     "cancel": ("SB-10490", ["मुझे यह ऑर्डर कैंसल करना है।", "हाँ।"]),
