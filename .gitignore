@@ -4,6 +4,7 @@ private/
 !.env.example
 recordings/
 __pycache__/
+*.egg-info/
 .venv/
 node_modules/
 

@@ -25,7 +25,7 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
    ```powershell
    $env:GROQ_API_KEY = Read-Host "Groq key"
    ```
-3. Download the voice and turn-taking models, about 200 MB:
+3. Download the voice and turn-taking models, about 100 MB:
 
    ```powershell
    .venv\Scripts\python deploy/get_models.py

@@ -1,4 +1,4 @@
-"""Downloads the voice and turn-taking models (about 200 MB), pinned to the exact versions we tested.
+"""Downloads the voice and turn-taking models (about 100 MB), pinned to the exact versions we tested.
 
   python deploy/get_models.py spikes/models"""
 import sys
