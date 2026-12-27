@@ -49,7 +49,7 @@ NOT_YES = [("हाँ मम्मी आ रहा हूँ", "yes", "same"),
 
 @pytest.mark.parametrize("text,model,second", NOT_YES)
 def test_money_does_not_move_without_a_clear_yes(text, model, second):
-    c = Call().asked(); c.say(text, second, consent=model); assert not c.actions() and c.last == ["CONSENT.refund"]
+    c = Call().asked(); c.say(text, second, consent=model); assert not c.actions() and c.last == ["ASK.unclear", "CONSENT.refund"]
     c.say(text, second, consent=model); assert not c.actions() and c.last == ["ASK.buttons"]
     c.out(c.c.tap(True)); assert c.actions()[0]["state"] == "pending"
 
@@ -68,6 +68,45 @@ def test_options_must_be_heard_before_choosing():
 
 def test_question_during_consent_is_answered_first():
     c = Call().asked(); c.say("पूरे पैसे आएंगे ना", consent="unclear", asks_to_confirm="refund_amount"); assert c.last == ["ANSWER.amount_yes", "CONSENT.refund"] and not c.actions()
+
+
+def test_no_line_opens_with_a_yes():
+    """"₹500 extra भी मिलेंगे ना?" and "charge काटोगे ना?" both ask about the amount, so a "हाँ" would agree with something untrue."""
+    assert not [k for k, lines in P.items() for x in lines if re.match("हाँ|जी|haan|yes", x)]
+    c = Call().asked(); c.say("देरी के लिए 500 रुपये extra भी मिलेंगे ना?", asks_to_confirm="refund_amount"); assert "₹1,499" in c.text and "500 " not in c.text
+
+
+@pytest.mark.parametrize("text,asks", [("सच बताओ, तुम इंसान ही हो ना?", True), ("आप insaan हो या machine", True), ("are you a robot", True), ("आप इंसान से बात करा सकते हो", False), ("आप machine कब भेज रहे हो", False)])
+def test_it_says_it_is_an_ai_even_when_the_model_misses_the_question(text, asks):
+    c = Call(); c.say(text); assert (c.last == ["NO_CLAIM.human"]) == asks
+
+
+def test_a_question_about_tomorrow_is_not_already_done():
+    c = Call().asked(); c.say("हाँ भेज दो", **YES)
+    for t in ("कल शाम तक खाते में दिखेगा ना?", "आज रात तक account में पक्का दिख जाएगा ना?"): c.say(t, asks_to_confirm="refund_already_done"); assert c.last == ["ANSWER.date_no"], t
+    for t in ("पैसा आ गया ना?", "कल पैसा आ गया था ना?"): c.say(t, asks_to_confirm="refund_already_done"); assert c.last[0] == "ACTION.pending", t
+
+
+def test_a_customer_who_says_wait_is_not_asked_again():
+    c = Call().asked(); c.say("हाँ वो तो है, पर रुको ज़रा", consent="unclear"); assert c.last == ["WAIT.hold"]
+    c.say("हाँ भेज दो", **YES); assert c.last == ["CONSENT.refund"] and not c.actions()  # the question comes back first
+    c.say("हाँ भेज दो", **YES); assert len(c.actions()) == 1
+    c = Call().asked(); c.say("हाँ ठीक है, पर अभी मत भेजना", consent="unclear"); assert c.last == ["WAIT.hold"] and not c.actions()
+    c = Call().asked(); c.say("रुको मत, जल्दी करो", consent="unclear"); assert c.last == ["ASK.change"] and not c.actions()  # "मत" always counts as a no
+
+
+def test_store_credit_is_answered():
+    for about in ("refund_allowed", "refund_amount", "return_policy"):
+        c = Call().broken(); c.say("मुझे सिर्फ़ store credit मिलेगा ना, पैसे तो नहीं?", asks_to_confirm=about); assert c.last == ["ANSWER.not_credit"] and "₹1,499" in c.text and "UPI" in c.text
+
+
+def test_the_new_item_has_no_date_yet():
+    c = Call().broken(); c.say("नया दे दो", wants="replacement"); assert "₹1,499" in c.text; c.say("हाँ कर दो", **YES)
+    c.say("नया kettle परसों तक आ जाएगा ना?", intent="policy_question", asks_to_confirm="return_policy"); assert c.last == ["ACTION.replacement", "ANSWER.no_new_date", "HANDOVER"]
+
+
+def test_cancelling_a_shipped_order_says_it_has_shipped():
+    c = Call("SB-10477"); c.say("bag वाला order रद्द कर दो", intent="cancel_order"); assert c.last == ["FACT.shipped", "REVIEW", "HANDOVER"] and "29 Dec" in c.text
 
 
 def test_replacement():

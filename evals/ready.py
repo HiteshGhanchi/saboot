@@ -27,8 +27,8 @@ def main():
     if subprocess.run([sys.executable, "-B", str(ROOT / "evals/run.py")], cwd=ROOT).returncode: return "The test calls did not finish."
     kit = next((p for p in (ROOT / ".venv-evals/Scripts/python.exe", ROOT / ".venv-evals/bin/python") if p.exists()), None)
     if not kit: return "Traces are sent. For the evals, set up .venv-evals first (README, Tracing and evals)."
-    print("3. Hosted evals, a few minutes")
-    if subprocess.run([str(kit), "-W", "ignore", str(ROOT / "evals/score.py")], cwd=ROOT).returncode: return "The evals did not finish. Run this again, finished ones are kept."
+    print("3. Hosted evals, a few minutes. Each new one uses 1 credit")
+    if subprocess.run([str(kit), "-W", "ignore", str(ROOT / "evals/score.py"), "--hosted"], cwd=ROOT).returncode: return "The evals did not finish. Run this again, finished ones are kept."
 
 
 if __name__ == "__main__": sys.exit(main())

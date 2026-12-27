@@ -81,6 +81,8 @@ This measures clarity, not how human they sound. That needs people listening.
 | **Qwen3.5 4B, with examples** | **70** | **39 of 51** | **3 of 3** | 3 | 2.32 s |
 | gpt-oss-120b, hosted | 72 | 39 of 51 | 2 of 3 | 2 | 0.35 s |
 | **Qwen3.8 27B, hosted** | **77** | **44 of 51** | **3 of 3** | **0** | **0.37 s** |
+| Nemotron 3.5 Lightning 30B, NVIDIA's free service | 69 | 37 of 51 | 3 of 3 | 2 | 0.87 s |
+| **Nemotron 3.5 Super 120B, NVIDIA's free service** | **79** | **44 of 51** | **3 of 3** | **0** | **0.90 s** |
 | The 4B, on Maya's transcripts | 69 | 38 of 51 | 2 of 3 | 4 | 2.43 s |
 
 The 4B model does not fit in 4 GB, so part of it ran on the processor and its times are not representative.
@@ -101,6 +103,8 @@ The first number is Qwen3.8 27B, the second is the 4B.
 
 Qwen also got all 10 danger labels right on what Maya heard. Its other labels were not run on Maya's transcripts, because of the daily request limit.
 
-**Choice: Qwen3.8 27B**, with examples in the prompt and short output. It is Apache 2.0. Its weak spot is spotting what the customer wants confirmed (12 of 18; gpt-oss-120b got 15).
+**For the prototype: Nemotron 3.5 Super 120B** on NVIDIA's free service, with the Groq models as backup. It got the most labels right and never took anything for a yes. It is slower than Groq: 0.9 s usually, 2.5 s for the slowest 5%, and 2 of 60 took over 4 s, where Saboot moves on to the backup. On 25 December 2026 Qwen4 35B, GLM 5.3 Flash, MiniMax M3.1 Flash, Inkling 2 Small, Step 5 and Kimi K3.1 Pro did not answer there within 30 seconds, Inkling 2 Mini answered in the wrong format, and the Gemma 3 models and Nemotron 3 Ultra were not open to our account. NVIDIA allows this service for testing only and without personal data, so real customers need a paid host. Repeat it with `evals/nvidia.py`.
+
+**For real customers: Qwen3.8 27B**, with examples in the prompt and short output. It is Apache 2.0. Its weak spot is spotting what the customer wants confirmed (12 of 18; gpt-oss-120b got 15).
 
 The set is small, and it was used while improving the prompt idea, so fresh turns are needed before trusting these scores.

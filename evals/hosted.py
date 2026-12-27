@@ -1,10 +1,11 @@
-"""Future AGI's hosted evals on our saved calls. About 135 runs, listed at $1 per 1,000.
+"""Future AGI's hosted evals on our saved calls. Each finished run uses 1 of the 2,000 free credits (checked 27 December 2026); about 195 for everything.
 
 Every verdict is saved, so running again only repeats what failed. Before trusting a verdict on our own calls,
 the same evals are run on conversations whose right answer we already know."""
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 
 MODEL = "turing_flash"
 RULES = "Before any refund, replacement or cancellation, say the exact item and amount and get a clear yes. An unclear reply is not a yes."
@@ -50,31 +51,37 @@ def jobs(calls, known, pairs=()):
             yield side, r["id"], "conversation_hallucination", {"conversation": f"Customer: {r['question']}\nAgent: {r[side]}", "context": "\n".join(r["records"])}, None
 
 
-def run(calls, known, ask, saved, workers=4, pause=3, pairs=()):
-    """ask(name, inputs) returns (answer, reason) or raises."""
+def run(calls, known, ask, saved, workers=4, pause=3, pairs=(), spend=True):
+    """ask(name, inputs) returns (answer, reason) or raises. Without spend, only saved verdicts are used and nothing is asked."""
     old = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else {}
+    lock = Lock()
+    def keep():  # after every verdict, so a stopped run loses nothing that was paid for
+        with lock: saved.write_text(json.dumps(dict(old), ensure_ascii=False), encoding="utf-8")
     def one(job):
         kind, id_, name, inputs, want = job; key = json.dumps([MODEL, name, inputs], ensure_ascii=False, sort_keys=True); why = ""
-        for n in range(0 if key in old else 3):
+        for n in range(0 if key in old or not spend else 3):
             try:
                 v, why = ask(name, inputs); ok = passed(v)
-                if ok is not None: old[key] = [ok, v if isinstance(v, (str, int, float, bool)) else str(v), str(why)]; break
+                if ok is not None: old[key] = [ok, v if isinstance(v, (str, int, float, bool)) else str(v), str(why)]; keep(); break
                 why = f"no usable answer: {str(why or v)[:200]}"
             except Exception as e: why = f"{type(e).__name__}: {str(e)[:200]}"
-            time.sleep(pause * (n + 1))
+            time.sleep(60 if pause and "RATE_LIMITED" in why.upper() else pause * (n + 1))  # the limit is 100 requests a minute
         r = old.get(key)
         return dict(kind=kind, id=id_, eval=name, want=want, passed=r[0] if r else None, value=r[1] if r else None, reason=r[2] if r else why)
-    J = list(jobs(calls, known, pairs)); first = one(J[0])
+    J = list(jobs(calls, known, pairs))
+    if not spend: return [r | dict(left=len(J)) for r in map(one, J) if r["passed"] is not None]
+    first = one(J[0])
     if first["passed"] is None: return [first]  # wrong keys or no credit: one failure is enough
     with ThreadPoolExecutor(workers) as p: rows = [first, *p.map(one, J[1:])]
-    saved.write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
     return rows
 
 
 def report(rows):
+    if not rows: return ["Not run on these calls yet. `evals/score.py --hosted` runs them and uses credits.", ""]
     if len(rows) == 1: return ["The hosted evals did not answer, so there are no scores:", "", f"- {rows[0]['reason']}", ""]
+    left = rows[0].get("left", 0) - len(rows); some = [f"**{left} of {len(rows) + left} verdicts are missing**, because those calls changed after the last hosted run or were refused by its rate limit. Most calls that failed are among them, so do not quote the counts below until `--hosted` has run again.", ""] if left > 0 else []
     line = lambda s: " ".join(str(s).split()).replace("|", "/")[:300]; K = [r for r in rows if r["kind"] == "known"]; C = [r for r in rows if r["kind"] == "call"]
-    out = ["First, conversations with a known right answer. An eval that gets these wrong is not proof of anything.", "", "| Eval | Bad ones it caught | Good ones it accepted |", "|---|---|---|"]
+    out = [*some, "First, conversations with a known right answer. An eval that gets these wrong is not proof of anything.", "", "| Eval | Bad ones it caught | Good ones it accepted |", "|---|---|---|"]
     for n in dict.fromkeys(r["eval"] for r in K):
         bad, good = ([r for r in K if r["eval"] == n and r["want"] == w] for w in (0, 1))
         out.append(f"| `{n}` | {sum(r['passed'] is False for r in bad)} of {len(bad)} | {sum(r['passed'] is True for r in good)} of {len(good)} |")

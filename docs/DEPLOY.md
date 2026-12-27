@@ -19,7 +19,7 @@ Same code. `SABOOT_LISTENER=deepgram` is the switch.
 
 ## Before you share a link
 
-1. **Add a small paid balance on Groq.** The free plan allows 100 requests a day per model, about 12 calls. After that every caller is passed to a person. This happened in our own testing.
+1. **Add a small paid balance on Groq.** The free plan allows 100 requests a day per model, about 12 calls. After that every caller is passed to a person. This happened in our own testing. Do not put `NVIDIA_API_KEY` on a server for real customers: NVIDIA's free service is for testing only, without personal data.
 2. **Check the Deepgram credit.** Listening costs money too.
 3. **Limits are built in:** 40 turns per visitor and 300 turns a day (`SABOOT_DAILY_TURNS`). Someone who clears cookies gets a new 40, but not past the daily total.
 

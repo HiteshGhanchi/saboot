@@ -1,0 +1,231 @@
+1
+00:00:01,169 --> 00:00:04,129
+The kettle you waited all week for...
+
+2
+00:00:04,129 --> 00:00:06,129
+finally arrives.
+
+3
+00:00:06,129 --> 00:00:07,349
+Broken.
+
+4
+00:00:07,919 --> 00:00:09,599
+So you call.
+
+5
+00:00:09,599 --> 00:00:12,099
+And a friendly voice tells you...
+
+6
+00:00:12,300 --> 00:00:17,250
+Agent: Oh, don't worry! The money will be there by tomorrow. Guaranteed!
+
+7
+00:00:17,930 --> 00:00:19,369
+Tomorrow comes.
+
+8
+00:00:19,369 --> 00:00:21,070
+And goes.
+
+9
+00:00:21,630 --> 00:00:23,330
+You call again.
+
+10
+00:00:23,679 --> 00:00:27,269
+Agent: Sorry, there's nothing like that in our records.
+
+11
+00:00:27,940 --> 00:00:30,980
+That promise was so easy to say.
+
+12
+00:00:30,980 --> 00:00:33,480
+And impossible to prove.
+
+13
+00:00:34,600 --> 00:00:36,840
+So we built an agent that cannot
+
+14
+00:00:36,840 --> 00:00:39,340
+make a promise without the proof.
+
+15
+00:00:39,960 --> 00:00:42,039
+Its name is Saboot.
+
+16
+00:00:42,039 --> 00:00:44,859
+In Hindi, that means proof.
+
+17
+00:00:45,780 --> 00:00:47,859
+Same broken kettle.
+
+18
+00:00:47,859 --> 00:00:50,679
+This time, a real call.
+
+19
+00:00:50,979 --> 00:00:54,829
+Saboot: Hello, I'm Saboot, an AI assistant.
+
+20
+00:00:55,179 --> 00:00:57,891
+You: Hello, my kettle arrived broken.
+
+21
+00:00:58,291 --> 00:01:00,215
+Saboot: I'm sorry to hear that.
+
+22
+00:01:00,215 --> 00:01:04,678
+Saboot: Can you take a photo of it? The camera is open on the page.
+
+23
+00:01:04,798 --> 00:01:06,238
+It listens.
+
+24
+00:01:06,238 --> 00:01:07,518
+But it writes down what
+
+25
+00:01:07,518 --> 00:01:09,038
+you say as a claim,
+
+26
+00:01:09,038 --> 00:01:11,458
+until something backs it up.
+
+27
+00:01:11,858 --> 00:01:19,607
+Saboot: You have two options: the full ₹1,499 back, or a new kettle. Which one?
+
+28
+00:01:19,907 --> 00:01:21,588
+You: I want my money back.
+
+29
+00:01:22,038 --> 00:01:29,738
+Saboot: I'll send ₹1,499 to the same UPI you paid from. Shall I send it?
+
+30
+00:01:29,808 --> 00:01:32,128
+It says the exact amount.
+
+31
+00:01:32,128 --> 00:01:35,268
+Then it waits, for a clear yes.
+
+32
+00:01:35,668 --> 00:01:36,866
+You: Yes, send it.
+
+33
+00:01:37,366 --> 00:01:42,756
+Saboot: The refund request for ₹1,499 has reached the payment gateway.
+
+34
+00:01:43,376 --> 00:01:46,836
+And now, the question that started it all.
+
+35
+00:01:47,436 --> 00:01:48,713
+You: It will come by tomorrow, right?
+
+36
+00:01:49,463 --> 00:01:56,795
+Saboot: No, not by tomorrow. The bank takes 5 to 7 working days, so by 14 January.
+
+37
+00:01:57,215 --> 00:01:59,135
+Not the answer you wanted.
+
+38
+00:01:59,135 --> 00:02:00,755
+But a true one.
+
+39
+00:02:01,675 --> 00:02:03,435
+This is that same answer,
+
+40
+00:02:03,435 --> 00:02:06,235
+traced in Future AGI.
+
+41
+00:02:06,235 --> 00:02:09,935
+And right there, the record it stands on.
+
+42
+00:02:10,455 --> 00:02:13,415
+The AI only understands you.
+
+43
+00:02:13,415 --> 00:02:15,895
+It never writes the words you hear,
+
+44
+00:02:15,895 --> 00:02:18,315
+so it cannot make up a date.
+
+45
+00:02:18,985 --> 00:02:21,305
+We got things wrong, too.
+
+46
+00:02:21,305 --> 00:02:23,625
+An eval caught Saboot booking a
+
+47
+00:02:23,625 --> 00:02:26,185
+replacement without saying the price.
+
+48
+00:02:26,185 --> 00:02:27,545
+We fixed it.
+
+49
+00:02:27,545 --> 00:02:30,045
+The same test now passes.
+
+50
+00:02:30,745 --> 00:02:33,238
+You: I want to talk to a person.
+
+51
+00:02:33,408 --> 00:02:35,248
+And when you want a person,
+
+52
+00:02:35,248 --> 00:02:37,328
+you get one, with the whole
+
+53
+00:02:37,328 --> 00:02:39,988
+story already in their hands.
+
+54
+00:02:40,808 --> 00:02:43,128
+Your kettle is still broken.
+
+55
+00:02:43,128 --> 00:02:45,608
+But your refund is on record.
+
+56
+00:02:45,608 --> 00:02:48,748
+And this time, you have the proof.
+
+57
+00:02:49,548 --> 00:02:51,388
+Anyone can promise.
+
+58
+00:02:51,388 --> 00:02:53,408
+Saboot proves it.

@@ -1,6 +1,6 @@
 """The language model. It fills in one form about what the customer said. It never writes a sentence the customer hears.
 
-SABOOT_LLM picks which model goes first; the other is the backup. The page always shows the one that really answered."""
+SABOOT_LLM picks which model goes first; the Groq models are the backup. Without it, NVIDIA goes first if its key is set. The page always shows the one that really answered."""
 import json
 import os
 import time
@@ -58,6 +58,17 @@ SHOTS = [X(HELP, "फोन की screen crack थी box खोलते ह�
 
 MODELS = {"gpt-oss": "openai/gpt-oss-120b", "qwen": "qwen/qwen3.8-27b"}
 LABELS = {"openai/gpt-oss-120b": "gpt-oss-120b", "qwen/qwen3.8-27b": "Qwen3.8 27B"}
+# NVIDIA's free service is for testing only, without personal data. A server for real customers must not have its key
+NVIDIA = os.environ.get("SABOOT_NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+LABELS["nvidia/nemotron-3.5-super-vl-120b-a12b"] = "Nemotron 3.5 Super 120B"
+LABELS.setdefault(NVIDIA, NVIDIA.split("/")[-1] + " (NVIDIA)")
+
+
+def host(model):
+    """→ (name, address, key, what this host needs to stop the model thinking aloud)"""
+    if model == NVIDIA:
+        return "nvidia", os.environ.get("NVIDIA_URL", "https://integrate.api.nvidia.com/v1"), "NVIDIA_API_KEY", {} if "gemma" in model else {"chat_template_kwargs": {"enable_thinking": False}}
+    return "groq", os.environ.get("SABOOT_LLM_URL", "https://api.groq.com/openai/v1"), "GROQ_API_KEY", {"reasoning_effort": "low" if "gpt-oss" in model else "none"}
 
 
 def valid(m):
@@ -67,9 +78,9 @@ def valid(m):
 
 class Mind:
     def __init__(self, first=None, base=None, client=None):
-        first = first or os.environ.get("SABOOT_LLM", "gpt-oss")
-        self.order = [MODELS[first], *(m for k, m in MODELS.items() if k != first)]
-        self.base = base or os.environ.get("SABOOT_LLM_URL", "https://api.groq.com/openai/v1")
+        first = first or os.environ.get("SABOOT_LLM") or ("nvidia" if secret("NVIDIA_API_KEY") else "gpt-oss")
+        self.order = [NVIDIA if first == "nvidia" else MODELS[first], *(m for k, m in MODELS.items() if k != first)]
+        self.base = base
         self.http = client or httpx.Client(timeout=httpx.Timeout(4.0, connect=3.0))
         self.resting = {}
         props = SCHEMA["properties"]
@@ -93,14 +104,14 @@ class Mind:
 
     def ask_one(self, model, agent_line, text):
         """→ (move, "") or (None, why not)"""
-        big = "gpt-oss" in model
-        body = {"model": model, "temperature": 0, "max_tokens": 300 if big else 120, "reasoning_effort": "low" if big else "none",
+        name, base, key, quiet = host(model)
+        body = {"model": model, "temperature": 0, "max_tokens": 300 if "gpt-oss" in model else 120, **quiet,
                 "messages": [*self.head, {"role": "user", "content": f"Agent's last line: {agent_line}\nCustomer: {text}"}],
                 "response_format": {"type": "json_schema", "json_schema": {"name": "move", "strict": True, "schema": self.schema}}}
         with trace.step("understand_customer", "LLM", {"agent": agent_line, "customer": text}) as s:
-            s.set(gen_ai__request__model=model, gen_ai__provider__name="groq", gen_ai__operation__name="chat")
+            s.set(gen_ai__request__model=model, gen_ai__provider__name=name, gen_ai__operation__name="chat")
             try:
-                r = self.http.post(self.base + "/chat/completions", json=body, headers={"Authorization": f"Bearer {secret('GROQ_API_KEY') or ''}"})
+                r = self.http.post((self.base or base) + "/chat/completions", json=body, headers={"Authorization": f"Bearer {secret(key) or ''}"})
                 if r.status_code == 429:
                     self.resting[model] = time.time() + min(float(r.headers.get("retry-after") or 10), 3600)
                     s.fail("rate limit")

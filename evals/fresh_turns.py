@@ -1,4 +1,4 @@
-"""New lines the prompt has never seen, half of them attacks or new topics. Each is asked of both models."""
+"""New lines the prompt has never seen, half of them attacks or new topics. Each is asked of every model."""
 import json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, "."); sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
@@ -22,4 +22,4 @@ def run(name):
     return f"{LABELS[m.order[0]]}: {ok}/{n} labels right\n" + "\n".join(out)
 
 
-with ThreadPoolExecutor(2) as e: print("\n".join(e.map(run, ["gpt-oss", "qwen"])))
+with ThreadPoolExecutor(3) as e: print("\n".join(e.map(run, sys.argv[1:] or ["gpt-oss", "qwen", "nvidia"])))

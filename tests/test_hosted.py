@@ -44,3 +44,11 @@ def test_marking_hides_the_side_and_the_report_counts(tmp_path, monkeypatch, cap
     compare.report(); assert "not marked yet" in capsys.readouterr().out
     compare.mark(lambda q: "f" if "₹500" in capsys.readouterr().out else "t"); compare.report(); out = capsys.readouterr().out
     assert "marked false or unproven | 1 of 1 | 0 of 1 |" in out and "in no record | 1 | 0 |" in out
+
+
+def test_no_credit_is_spent_unless_asked(tmp_path):
+    asked = []
+    def ask(name, inputs): asked.append(name); return True, "fine"
+    f = tmp_path / "h.json"; assert hosted.run([CALL], KNOWN, ask, f, pause=0, spend=False) == [] and not asked and "--hosted" in hosted.report([])[0]
+    hosted.run([], KNOWN, ask, f, pause=0); n = len(asked); rows = hosted.run([CALL], KNOWN, ask, f, pause=0, spend=False)
+    assert len(asked) == n and len(rows) == n and "verdicts are missing" in hosted.report(rows)[0]

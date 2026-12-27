@@ -8,7 +8,7 @@ from .numbers import day, digits, rupees
 from .refunds import BANK_DAYS, Promises, Refunds
 from .speech import P, render
 
-FUTURE = hearing.W("आएगा आएंगे आयेगा जाएगा जाएंगे जायेगा मिलेगा मिलेंगे होगा aayega aaega ayega aayenge jayega jaega jayenge milega milenge hoga will")
+FUTURE = hearing.W("आएगा आएंगे आयेगा जाएगा जाएंगे जायेगा मिलेगा मिलेंगे होगा aayega aaega ayega aayenge jayega jaega jayenge milega milenge hoga दिखेगा दिखेंगे पहुँचेगा पहुँचेंगे dikhega dikhenge pahunchega pahunchenge will")
 PARCEL = hearing.W("parcel order delivery deliver पार्सल ऑर्डर डिलीवरी डिलीवर कूरियर courier सामान saman")
 NO_PHOTO = hearing.W("नहीं नही ना nahi nahin no not बिना bina without cannot मुश्किल mushkil")
 SHORT_PAID = hearing.W("कम kam कटे kate कट काट kat short less")
@@ -106,7 +106,7 @@ class Controller:
         to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
         s = dict(item=(self.order["item_say"], ""), amount=self.amount(), to=to, due=day(due), asked=("कल", ""))
         names = {"open": ["SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"] + ["CONSENT.pickup"] * self.phone, "options": ["CONSENT.refund", "CONSENT.replacement"],
-                 "consent": ["ACTION.pending", "ACTION.cancel", "ACTION.replacement", "ASK.change"], "sent": ["ANSWER.date_no", "ANSWER.date"]}.get(stage, [])
+                 "consent": ["ACTION.pending", "ACTION.cancel", "ACTION.replacement", "ASK.change", "ASK.unclear", "WAIT.hold"], "sent": ["ANSWER.date_no", "ANSWER.date"]}.get(stage, [])
         phone = self.phone
         return [render(n, s, ["not said yet"], k, phone)[0] for n in names for k in range(len(P[n]))]
 
@@ -186,11 +186,16 @@ class Controller:
                 return [self.person("cash on delivery, needs a payout link", ["orders.payment"])]
             rule = self.say("RULE.same_source", ["rule: refunds go to the original payment method"], to=self.paid_by())
             return [rule, self.nudge()] if c["stage"] == "consent" else [rule]
+        if m["asks_to_confirm"] == "nothing" and m["problem"] == "none" and hearing.asks_if_human(text):
+            m = {**m, "intent": "answer_to_agent", "asks_to_confirm": "is_agent_human"}
         a, w = self.action(), set(hearing.words(text))
+        if a and a["kind"] == "refund" and m["asks_to_confirm"] == "refund_already_done" and w & FUTURE and hearing.date(text, self.db.today(), future=True):
+            m = {**m, "asks_to_confirm": "refund_arrival_date"}  # "will it show by tomorrow" is not "has it come"
         if a and a["kind"] == "refund" and w & FUTURE and not w & PARCEL and "delivery" in m["intent"] + m["asks_to_confirm"]:
             m = {**m, "intent": "refund_status", "asks_to_confirm": "refund_arrival_date"}  # nothing else is on its way, so "will it come" means the money
-        if a and a["kind"] in ("replacement", "pickup") and w & FUTURE and "delivery" in m["intent"] + m["asks_to_confirm"]:
-            return self.status(a)  # they mean the new item or the pickup, not the parcel that already came
+        if a and a["kind"] in ("replacement", "pickup") and w & FUTURE and ("delivery" in m["intent"] + m["asks_to_confirm"] or hearing.date(text, self.db.today(), future=True)):
+            now = self.status(a)  # they mean the new item or the pickup, not the parcel that already came
+            return [now[0], self.say("ANSWER.no_new_date", [f"A{a['id']}"]), *now[1:]] if a["kind"] == "replacement" else now
         info = self.information(m)
         if info:
             return info
@@ -294,7 +299,9 @@ class Controller:
             self.put("open")
             return [self.say("RULE.refuse", [f"D{d}", f"F{delivered['id']}"], days=(digits(days), str(days)), date=day(date.fromisoformat(delivered["value"][:10])))]
         if x["outcome"] == "person":
-            return [self.say("SYMPATHY"), self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
+            shipped = reason == "cancel" and self.get("shipped")  # say why it cannot simply be cancelled
+            why = self.say("FACT.shipped", [f"F{shipped['id']}"], date=day(date.fromisoformat(shipped["value"][:10]))) if shipped else self.say("SYMPATHY")
+            return [why, self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
         if not x["needs"]:  # one clear thing to do, so ask for permission straight away
             return [*(self.delivery(None, text) if reason == "late" else []), self.ask_consent(x["options"][0]["kind"])]
         if not self.get("photo"):
@@ -327,7 +334,7 @@ class Controller:
 
     def ask_consent(self, kind):
         d = self.decision()
-        self.put("consent", choice=kind, unsure=0)
+        self.put("consent", choice=kind, unsure=0, held=False)
         to = self.paid_by()
         return self.say(self.consent_phrase(kind), [f"D{d['id']}"], amount=self.amount(), to=to)
 
@@ -347,9 +354,14 @@ class Controller:
         code = hearing.consent(text)
         if code == "no" or m["consent"] == "no":
             return self.declined()
-        clear = code == "yes" and m["consent"] == "yes"
+        if hearing.waits(text):
+            self.put(held=True)
+            return [self.say("WAIT.hold")]
+        clear = said_yes = code == "yes" and m["consent"] == "yes"
+        if clear and self.case["data"].get("held"):
+            return [self.ask_consent(kind)]  # "ready" after a pause is not yet a yes to the question
         if clear and hearing.one_word(text):
-            clear = bool(second) and hearing.consent(hearing.tidy(second)) == "yes"
+            clear = said_yes = bool(second) and hearing.consent(hearing.tidy(second)) == "yes"
         if clear and not self.was_heard(self.consent_phrase(kind)):
             clear = False
         if clear:
@@ -360,7 +372,7 @@ class Controller:
             return [self.say("ASK.buttons")]
         again = self.ask_consent(kind)
         self.put(unsure=n)
-        return [again]
+        return [again] if said_yes else [self.say("ASK.unclear"), again]
 
     def declined(self):
         self.put("options" if len(self.decision()["options"]) > 1 else "open", choice=None, buttons=False, reason=None)
@@ -445,6 +457,8 @@ class Controller:
             return self.status(a) if a else [self.say("ANSWER.no_refund_yet", ["actions: none"])]
         d = self.decision()
         offered = d and d["outcome"] == "offer"
+        if offered and about in ("refund_amount", "refund_allowed", "return_policy", "other") and hearing.store_credit(text) and any(o["kind"] == "refund" for o in d["options"]):
+            return [self.say("ANSWER.not_credit", [f"D{d['id']}", *paid], amount=self.amount(), to=self.paid_by())]
         if about == "refund_amount":
             return [self.say("ANSWER.amount_yes", [f"D{d['id']}", *paid], amount=self.amount())] if offered else [self.say("FACT.paid", paid, amount=self.amount())]
         if about == "refund_allowed":

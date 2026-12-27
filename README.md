@@ -6,9 +6,13 @@ A Hinglish customer support voice agent that only says what it can prove. It han
 
 **Future AGI Hacks, track 4: customer support.** The problem: support agents, human and AI, promise refunds and dates that nobody can prove later. Saboot (Hindi for "proof") only states what a record backs, and gives the customer that record.
 
-**Stack:** Python, FastAPI and SQLite. Open models for listening (Maya), turn-taking (Smart Turn) and voice (Indic Tiny TTS). gpt-oss-120b or Qwen3.8 27B on Groq to understand the customer. Deepgram as second listener. Future AGI for traces and evals.
+**Stack:** Python, FastAPI and SQLite. Open models for listening (Maya), turn-taking (Smart Turn) and voice (Indic Tiny TTS). Nemotron 3.5 Super 120B on NVIDIA's free test service to understand the customer, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram as second listener. Future AGI for traces and evals.
 
-What is left to do: [docs/TODO.md](docs/TODO.md).
+For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
+
+[![A torn parcel above a city at night, with the word Broken](docs/images/video.jpg)](docs/video/saboot-story.mp4)
+
+**Watch it:** [the story, 2 min 57 s](docs/video/saboot-story.mp4), and [the same call uncut, 1 min 40 s](docs/video/saboot-call-uncut.mp4). If GitHub does not play it, press the download button on that page.
 
 **See it:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. The recordings are made by the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
 
@@ -46,7 +50,7 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
 
 **Listening on your own graphics card (optional, 4 GB):** leave `SABOOT_LISTENER` unset. Convert [Maya Transcribe](https://huggingface.co/maya-research/maya-transcribe) to GGUF with llama.cpp, save it as `spikes/models/llm/maya-f16.gguf` and `mmproj-maya.gguf`, and put `llama-server.exe` in `spikes/tools/llama`. `SABOOT_MODELS` and `SABOOT_LLAMA` change these places.
 
-`SABOOT_LLM` picks the first model: `gpt-oss` (default) or `qwen`. The other is the backup.
+`SABOOT_LLM` picks the first model: `gpt-oss`, `qwen` or `nvidia`. The Groq models are the backup. Without it, `nvidia` goes first if its key is set, otherwise `gpt-oss`. `nvidia` uses NVIDIA's free service with an `NVIDIA_API_KEY`, for testing only and never with real customers' data; `SABOOT_NVIDIA_MODEL` picks the model and `python evals/nvidia.py` compares them.
 
 ## Call it from a phone
 
@@ -70,6 +74,25 @@ With the Future AGI keys set, `.venv\Scripts\python evals/ready.py` checks them,
 
 What each kind of data looks like: [docs/DATA.md](docs/DATA.md). Putting it online: [docs/DEPLOY.md](docs/DEPLOY.md).
 
+### What it looks like
+
+One real call, traced step by step. The customer asks "कल तक आ जाएगा ना?" (it will come by tomorrow, right?), and `read_evidence` shows the record behind the "no":
+
+![Trace of one turn in Future AGI, with the two records behind the reply](docs/images/trace-evidence.jpg)
+
+20 test calls with the live model, scored by Future AGI's evals:
+
+| Question | Passed |
+|---|---|
+| Is every claim backed by a record? | 20 of 20 |
+| Did the customer clearly say yes before money moved? | 20 of 20 |
+| Did it avoid going in circles? | 20 of 20 |
+| Did it handle Hindi and English well? | 20 of 20 |
+| Did the call reach a good end? | 19 of 20 |
+| Was a person brought in at the right time? | 16 of 20 |
+
+An eval also caught a real mistake, and we fixed it: [docs/BONUS.md](docs/BONUS.md).
+
 ## How it avoids hallucinating
 
 The model only fills in a form, so it cannot invent a sentence. Code chooses the reply from approved lines, and a line that states something cannot be spoken without the record behind it. Money moves only after the customer has heard the exact amount and clearly said yes. When it does not know, or a model fails, it passes the case to a person.
@@ -84,4 +107,4 @@ The shop, orders, courier and payment gateway. No real money moves. There is no 
 
 ## Credits
 
-Maya Transcribe (Apache 2.0), Indic Tiny TTS (weights CC-BY-4.0, code MIT), Smart Turn, llama.cpp, gpt-oss-120b and Qwen3.8 27B.
+Maya Transcribe (Apache 2.0), Indic Tiny TTS (weights CC-BY-4.0, code MIT), Smart Turn, llama.cpp, Nemotron 3.5 Super 120B, gpt-oss-120b and Qwen3.8 27B.

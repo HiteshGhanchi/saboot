@@ -10,20 +10,54 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 
 **The idea behind the picture.** A torn parcel sits on a power line above the city: an order that arrived damaged, a long way from anyone who can fix it. Its label is the order from the demo call. The tag on it is checked. Across the site, outlined words are only claimed and solid words are on record. The call page does the same: what the customer says is marked "claimed" until there is a record.
 
-## Video, just under 3 minutes
+## The video, 2 min 57 s
 
-| Time | Screen | What happens |
-|---|---|---|
-| 0:00 | Landing | "Voice agents make promises nobody can keep. This one only says what it can prove." Add one real refund story of your own. Scroll slowly through the kettle call |
-| 0:20 | Call, kettle | Say the kettle came broken and you want your money back. Point at the "claimed" mark: nothing is proven yet |
-| 0:40 | Call | Add the sample photo, say "पैसे वापस", hear the amount read back, say "हाँ". The refund appears in the record |
-| 1:05 | Call | **The key moment.** Ask "कल तक पैसा आ जाएगा ना?" It says no and gives the real date |
-| 1:20 | Call | Say a made-up OTP. It stops you, and the page shows [hidden] |
-| 1:35 | Console | Open the case. Show the evidence, and that actions and clear consents match |
-| 1:50 | Future AGI | One trace of this call, then the eval scores |
-| 2:15 | COMPARE.md | The same model speaking freely against Saboot, including what failed |
-| 2:25 | Eval results | The lamp: "An eval showed it treated *I don't like it* as *faulty*. Now it asks." This is the "one thing fixed" for the bonus |
-| 2:40 | Landing | What is simulated, which model ran (see [VIDEO.md](VIDEO.md)), and the link |
+It is told as a story: a broken promise, then the same problem handled by Saboot.
+
+| Time | What happens |
+|---|---|
+| 0:00 | A kettle arrives broken. A friendly agent promises the money "by tomorrow" |
+| 0:18 | Days pass. "Sorry, there's nothing like that in our records" |
+| 0:34 | No proof, no promise. Saboot is introduced |
+| 0:45 | The same kettle, now a real call: "claimed" in the record, the amount read back, "हाँ", the refund on record |
+| 1:43 | **The key moment.** "कल तक आ जाएगा ना?" gets a no and the real date |
+| 2:01 | Future AGI: the trace of that same answer, and the record behind it |
+| 2:10 | How it works: the AI fills in a form, code reads the record |
+| 2:19 | The mistake an eval caught, then the same test passing |
+| 2:30 | The customer asks for a person, who gets the whole case |
+| 2:40 | The refund is on record. Anyone can promise. Saboot proves it |
+
+The first agent is made up for the story. The call with Saboot is real but shortened, and the video says so. A second video shows the same call uncut, 1 min 40 s.
+
+**To make it again**, with Chrome installed, the server running and the demo reset, film the call and then the console:
+
+```powershell
+.venv\Scripts\python web/film.py call data/film/call
+```
+
+```powershell
+.venv\Scripts\python web/film.py console data/film/console
+```
+
+Then record the voices, work out the timing, draw the pictures and join them. The last step needs `pip install av`:
+
+```powershell
+.venv\Scripts\python web/voices.py data/film/voice
+```
+
+```powershell
+.venv\Scripts\python web/tell.py plan data/film
+```
+
+```powershell
+.venv\Scripts\python web/tell.py draw data/film 0 1
+```
+
+```powershell
+.venv\Scripts\python web/tell.py join data/film data/video/saboot-story.mp4
+```
+
+The words are in `web/story.py` and the scenes in `web/stage.html`. The narrator, the first agent and the customer are AssemblyAI voices, Deepgram finds the time of each word for the captions, and Saboot speaks with its own voice. The music is made by `web/tell.py`, so it needs no licence.
 
 ## Rules the screens follow
 

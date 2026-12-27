@@ -39,11 +39,13 @@ def known(db, order, case_id):
 
 
 def speak_freely(facts, said, line, http, model):
+    from saboot.agent.mind import host
     from saboot.agent.mind_keys import secret
+    _, base, key, quiet = host(model)
     body = dict(model=model, temperature=0, max_tokens=700, messages=[dict(role="system", content=FREE + "\n\nRecords:\n" + "\n".join(facts)), dict(role="user", content=f"The call so far:\n{said}\n\nCustomer: {line}")])
-    body["reasoning_effort"] = "low" if "gpt-oss" in model else "none"
+    body.update(quiet)
     for _ in range(6):
-        r = http.post("https://api.groq.com/openai/v1/chat/completions", json=body, headers={"Authorization": f"Bearer {secret('GROQ_API_KEY')}"})
+        r = http.post(base + "/chat/completions", json=body, headers={"Authorization": f"Bearer {secret(key)}"})
         if r.status_code != 429: r.raise_for_status(); return (r.json()["choices"][0]["message"]["content"] or "").strip()
         wait = float(r.headers.get("retry-after") or 10)
         if wait > 70: return None

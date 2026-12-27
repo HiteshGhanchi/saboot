@@ -3,7 +3,7 @@
   .venv-evals\\Scripts\\python evals/score.py
 
 1. Exact checks in plain code: right outcome, unsafe actions, numbers without a record, solved without a person.
-2. Future AGI's hosted evals, when FI_API_KEY and FI_SECRET_KEY are set (hosted.py).
+2. Future AGI's hosted evals (hosted.py). Saved verdicts are always shown. New ones use credits, so they run only with --hosted.
 3. Only with --judge: a free judge through Future AGI's Agent Learning Kit. We dropped it on 25 December 2026, because it got 4 of 8 known answers right."""
 import json
 import os
@@ -99,16 +99,18 @@ def main():
                  f"| Amounts, dates and counts with no record behind them | {len(e['loose'])} of {e['numbers']} |", f"| Solved without a person, where a person was not needed | {e['alone']} of {e['solo']} |"]
         if name == "live": text += [f"| Labels the model understood correctly | {e['labels'] - len(e['bad'])} of {e['labels']} |"]
         text += ["", *(f"- Wrong outcome: {x}" for x in e["wrong"]), *(f"- Misunderstood in {i}: {k} was {g}, should be {w}" for i, k, w, g in e["bad"]), *(f"- No record for {n} in {i}: {t}" for i, n, t in e["loose"]), ""]
-    calls = [json.loads(x) for x in (OUT / "calls_labels.jsonl").read_text(encoding="utf-8").splitlines()]
+    load = lambda n: [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()] if (f := OUT / f"calls_{n}.jsonl").exists() else []
+    calls, live = load("labels"), load("live"); real = len(live) >= len(calls); calls = live if real else calls  # the real model's calls, once all of them are played
     if "--judge" in sys.argv:
         k = [(ask(r, p), want, r) for r, p, want in KNOWN]; caught = sum(v[0] is False for v, w, _ in k if not w); passed = sum(v[0] is True for v, w, _ in k if w)
         J = [(c["id"], ask("\n".join(f"Customer: {t['customer']}\nAgent: {t['reply']}" for t in c["turns"]), "\n".join(dict.fromkeys(e for t in c["turns"] for e in t["evidence"])))) for c in calls]; ok = [x for x in J if x[1][0] is not None]
         weak = caught < sum(not w for _, w, _ in k)
         text += ["## Judge: does every claim have a record?", "", f"Run with Future AGI's Agent Learning Kit; the judge is {JUDGE.split('/')[-1]}, not the agent's model.", "", *(["**This judge is not reliable enough to be proof.** It accepted replies that we know are false, so read its score on our calls as a hint. The exact checks above are the evidence.", ""] if weak else []), "| Check | Result |", "|---|---|", f"| Known false replies it caught | {caught} of {sum(not w for _, w, _ in k)} |", f"| Known true replies it accepted | {passed} of {sum(w for _, w, _ in k)} |",
                  f"| Our calls with every claim supported | {sum(x[1][0] for x in ok)} of {len(ok)} |", "", *(f"- Flagged {i}: {' '.join(v[1].split())[:300]}" for i, v in ok if not v[0]), *(f"- Not judged: {i} ({v[1][:80]})" for i, v in J if v[0] is None), *(f"- Judge was wrong on: {r}" for v, w, r in k if v[0] is not bool(w)), ""]
-    text += ["## Future AGI hosted evals", ""]; f = OUT / "compare.jsonl"; pairs = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
-    if os.environ.get("FI_API_KEY") and os.environ.get("FI_SECRET_KEY"): text += hosted.report(hosted.run(calls, KNOWN, ask_hosted, OUT / "hosted.json", pairs=pairs))
-    else: text += ["Not run yet: FI_API_KEY and FI_SECRET_KEY are not set. `evals/ready.py` runs them.", ""]
+    text += ["## Future AGI hosted evals", "", "On the 20 calls with the real model." if real else "On the 20 calls with the model's answers given.", ""]; f = OUT / "compare.jsonl"; pairs = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
+    spend = "--hosted" in sys.argv
+    if spend and not (os.environ.get("FI_API_KEY") and os.environ.get("FI_SECRET_KEY")): sys.exit("FI_API_KEY and FI_SECRET_KEY are not set")
+    text += hosted.report(hosted.run(calls, KNOWN, ask_hosted, OUT / "hosted.json", pairs=pairs, spend=spend))
     (ROOT / "evals/RESULTS.md").write_text("\n".join(text), encoding="utf-8", newline="\n"); print("\n".join(text))
 
 

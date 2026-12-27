@@ -18,6 +18,15 @@ def consent(t):
     ok = all(x in YES or x in FILL for x in w) and (any(x in YES for x in w) or w[-2:] in ([*map(str, words("कर दो"))], words("कर दीजिए"), words("kar do"), words("कर 2"), words("go ahead")))
     return "yes" if ok and not (w[-1] in W("ना na")) else "unclear"
 DANGER = [r"करंट|करेंट|current|shock|शॉक", r"धुआ|धुंआ|धुँआ|dhua|smoke|स्मोक", r"आग (लग|पकड)|aag lag|fire|फायर|जल गय|jal gay|जला|burn", r"(हाथ|haath|hand|उंगली|पैर|finger).{0,12}(कट|kat|cut|जल|jal|चोट)", r"चोट|chot|खून|khoon|blood|injur|hospital|अस्पताल|हॉस्पिटल", r"blast|ब्लास्ट|फट गय|phat gay|विस्फोट|explod"]
+def waits(t):
+    """"हाँ, पर रुको ज़रा" or "अभी मत भेजना", but not "रुको मत"."""
+    w = words(t); stop, no = W("रुको रुकिए रुकिये रुक ठहरो ठहरिए वेट होल्ड ruko rukiye rukiey ruk wait hold"), W("मत नहीं mat nahi nahin")
+    return any(x in stop and w[i + 1:i + 2] != words("मत") and w[i + 1:i + 2] != ["mat"] and (i == 0 or w[i - 1] not in no) for i, x in enumerate(w)) or any(a in W("अभी abhi") and b in no for a, b in zip(w, w[1:]))
+def store_credit(t):
+    w = W(t); return bool(w & W("credit क्रेडिट") and w & W("store स्टोर") or w & W("voucher वाउचर coupon कूपन"))
+def asks_if_human(t):
+    """"तुम इंसान ही हो ना?", but not "इंसान से बात कराओ"."""
+    w = W(t); return bool(w & W("तुम आप tum aap you") and w & W("हो हैं ho hain are") and w & W("इंसान insaan insan human robot रोबोट bot बॉट ai") and not w & W("बात baat talk speak से se"))
 def danger(t): t = re.sub("[़ंँ]", "", unicodedata.normalize("NFD", t.lower())); return any(re.search(re.sub("[़ंँ]", "", unicodedata.normalize("NFD", p)), t) for p in DANGER)
 U = "शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सतासी अठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे".split()
 N = {words(w)[0]: i for i, w in enumerate(U)}; N.update({words(k)[0]: v for k, v in {"ज़ीरो": 0, "छः": 6, "निन्यानबे": 99, "पन्द्रह": 15, "नब्बे": 90, "पांच": 5}.items()})
