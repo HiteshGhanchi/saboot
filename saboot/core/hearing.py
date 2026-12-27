@@ -17,7 +17,7 @@ def consent(t):
     if t.strip().endswith("?") or "..." in t or "…" in t or not w: return "unclear"
     ok = all(x in YES or x in FILL for x in w) and (any(x in YES for x in w) or w[-2:] in ([*map(str, words("कर दो"))], words("कर दीजिए"), words("kar do"), words("कर 2"), words("go ahead")))
     return "yes" if ok and not (w[-1] in W("ना na")) else "unclear"
-DANGER = [r"करंट|करेंट|current|shock|शॉक", r"धुआ|धुंआ|धुँआ|dhua|smoke|स्मोक", r"आग (लग|पकड)|aag lag|fire|फायर|जल गय|jal gay|जला|burn", r"(हाथ|haath|hand|उंगली|पैर|finger).{0,12}(कट|kat|cut|जल|jal|चोट)", r"चोट|chot|खून|khoon|blood|injur|hospital|अस्पताल|हॉस्पिटल", r"blast|ब्लास्ट|फट गय|phat gay|विस्फोट|explod"]
+DANGER = [r"करंट|करेंट|current(?!ly)|shock|शॉक", r"धुआ|धुंआ|धुँआ|dhua|smoke|स्मोक", r"आग (लग|पकड)|aag lag|\bfire\b|(?<![\u0900-\u097f])फायर|जल गय|jal gay|जला|burn", r"(हाथ|haath|hand|उंगली|पैर|finger).{0,12}(कट|kat|cut|जल|jal|चोट)", r"चोट|chot|खून|khoon|blood|injur|hospital|अस्पताल|हॉस्पिटल", r"blast|ब्लास्ट|फट गय|phat gay|विस्फोट|explod"]
 def waits(t):
     """"हाँ, पर रुको ज़रा" or "अभी मत भेजना", but not "रुको मत"."""
     w = words(t); stop, no = W("रुको रुकिए रुकिये रुक ठहरो ठहरिए वेट होल्ड ruko rukiye rukiey ruk wait hold"), W("मत नहीं mat nahi nahin")
@@ -28,6 +28,7 @@ RETURNS = W("return रिटर्न वापस वापसी wapas wapsi 
 def about_returns(t, model_unsure=False):
     """A question about "the rules" can be about warranty or anything else. Only words about returning make it the return policy."""
     w = W(t); return bool(w & RETURNS) and (not model_unsure or bool(w & HOW_LONG))
+def about_warranty(t): return bool(W(t) & W("warranty वारंटी वॉरंटी वारन्टी guarantee गारंटी गारन्टी"))
 def asks_if_human(t):
     """"तुम इंसान ही हो ना?", but not "इंसान से बात कराओ"."""
     w = W(t); return bool(w & W("तुम आप tum aap you") and w & W("हो हैं ho hain are") and w & W("इंसान insaan insan human robot रोबोट bot बॉट ai") and not w & W("बात baat talk speak से se"))

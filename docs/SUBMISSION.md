@@ -22,13 +22,13 @@ Everything the [participant guide](https://spaces.geekroom.co.in/images/programs
 
 **Problem:** You call to return jeans. The agent says "your money will come by tomorrow". It does not come, and next time you hear that the return window was already over. Nobody had checked. Support agents, human and AI, make promises that nobody can check later. Saboot (Hindi for "proof") handles the call in Hinglish, only states what a record backs, and gives the customer that record: what was checked, what was decided and by which rule, what was promised and by when.
 
-**What it does:** Tracking, late and missing parcels, damaged and wrong items, returns, cancellations, refunds, replacements, payment problems, invoices, address changes and policy questions. It reads the order, courier and payment records, compares the dates with the return policy for that kind of product, says clearly whether it is possible, asks for a clear yes, calls the payment gateway, keeps the promise date, and passes the case to a person with everything attached when it should.
+**What it does:** Products that do not work: it walks the customer through the steps in the manual, one at a time, and if they do not help it offers a new one, a pickup or a free warranty repair, whichever the records allow. Also tracking, late and missing parcels, damaged and wrong items, returns, cancellations, refunds, replacements, payment problems, invoices, address changes and policy questions. It reads the order, courier and payment records, compares the dates with the return policy for that kind of product, says clearly whether it is possible, asks for a clear yes, calls the payment gateway, keeps the promise date, and passes the case to a person with everything attached when it should.
 
 **Stack:** Python, FastAPI, SQLite. Nemotron 3.5 Super 120B on NVIDIA's free test service, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram or Maya for listening, Smart Turn for turn-taking, Indic Tiny TTS for the voice. Future AGI for traces, evals, and the check on every answer Saboot is taught.
 
 **How it works:** Speech becomes text. An AI model reads it and only fills in a small form. Plain code then reads the order from the database, compares the dates with the policy file, and decides. The reply is an approved line with the ids of the records behind it. One call followed through every step: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-**How it gets better over time:** When no record answers a question, Saboot says so and the question goes to the team. A person writes the answer with its source. A Future AGI eval checks that the answer says nothing the source does not, and only then can a person approve it. The next caller gets it. An answer that keeps failing to help is paused. In the video, the eval stops a warranty of "2 years" because the card says 1.
+**How it gets better over time:** When no record answers a question, Saboot says so and the question goes to the team. A person writes the answer with its source. A Future AGI eval checks that the answer says nothing the source does not, and only then can a person approve it. The next caller gets it. An answer that keeps failing to help is paused. It also counts which help steps fix products and says the better one first. In the video, the eval stops a warranty of "2 years" because the card says 1.
 
 **How it avoids hallucinating:** The language model never writes a sentence the customer hears. It only fills in a small form: what the customer wants, what they claim, whether they said yes. Plain code picks the reply from approved lines, and a line that states a fact cannot be spoken without the record behind it. Money moves only after the customer has heard the exact amount and clearly said yes. What the customer says is kept as "claimed" until a record supports it. When no record answers the question, or a model fails, Saboot says so and brings in a person. Future AGI evals check all of this on 20 test calls, and every mistake they find becomes a test.
 
@@ -51,6 +51,8 @@ Everything the [participant guide](https://spaces.geekroom.co.in/images/programs
 **Why not let the model talk freely?** It sounds more natural, but one invented date is a broken promise. Fixed lines sound plainer. That is the trade we chose.
 
 **Real phones?** The code answers calls through Asterisk, Exotel or Twilio, tested with an imitation of the phone companies. No call from a real phone has been made yet.
+
+**What if the product just does not work?** It gives the steps from that product's manual, one at a time. If they fail it checks the return window, the stock and the warranty, and books a replacement, pickup or repair only after a yes. The products and manuals are fictional. This was added after the videos were made, so the videos do not show it.
 
 ## Round 1, 9 to 10 January
 

@@ -26,6 +26,7 @@ from ..core import hearing, policy
 from ..core.controller import Controller
 from ..core.db import DB
 from ..core.evidence import records
+from ..core.guides import Guides
 from ..core.learn import Learned
 from ..core.numbers import rupees
 from ..sim.gateway import Gateway
@@ -199,8 +200,11 @@ def owned(case_id, token):
 
 def order_view(o):
     ev = demo.db.all("SELECT event,event_at FROM shipment_events WHERE order_id=? ORDER BY event_at", o["id"])
-    t = policy.terms(o)
-    return dict(id=o["id"], customer=o["customer_id"], category=t["label"] if t else "", item=o["item"], amount=rupees(o["paise"])[1], payment=o["payment"], placed_at=o["placed_at"], eta=o["eta"], status=o["status"], address=o["address"], events=ev, invoice=o["invoice"])
+    t, p = policy.terms(o), demo.db.one("SELECT * FROM products WHERE item=?", o["item"]) or {}
+    came = next((e["event_at"] for e in ev if e["event"] == "delivered"), None)
+    until = policy.warranty_until({**o, **p}, came)
+    return dict(id=o["id"], customer=o["customer_id"], category=t["label"] if t else "", item=o["item"], amount=rupees(o["paise"])[1], payment=o["payment"], placed_at=o["placed_at"], eta=o["eta"], status=o["status"], address=o["address"], events=ev, invoice=o["invoice"],
+                model=p.get("model"), sku=p.get("sku"), warranty=until and until.isoformat())
 
 
 @app.get("/api/orders")
@@ -233,14 +237,15 @@ def start(b: Start):
 def receipt(c):
     """The customer's copy. Internal reasons stay out of it."""
     db, d, a = demo.db, c.decision(), c.action()
-    words = dict(reason="You told us", photo="Photo", short_paid="Amount you said was short", danger="Safety problem", receipt="Delivery", money="Money", earlier_promise="Earlier promise you mentioned", address="Address")
+    words = dict(reason="You told us", symptom="What goes wrong", fixed="After the step", photo="Photo", short_paid="Amount you said was short", danger="Safety problem", receipt="Delivery", money="Money", earlier_promise="Earlier promise you mentioned", address="Address")
     told = [dict(id=f["id"], label=words[f["kind"]], value=rupees(int(f["value"]))[1] if f["kind"] == "short_paid" else f["value"].replace("_", " "), strength=f["strength"], at=f["at"]) for f in db.all("SELECT * FROM facts WHERE case_id=? AND superseded_by IS NULL", c.id) if f["kind"] in words]
     checked = [dict(id=f["id"], label=f["kind"].replace("_", " "), value=rupees(int(f["value"]))[1] if f["kind"] == "paid" else f["value"], source=f["source"], strength=f["strength"]) for f in db.all("SELECT * FROM facts WHERE case_id=? AND superseded_by IS NULL", c.id) if f["kind"] in ("paid", "shipped", "out_for_delivery", "delivered")]
     what = dict(offer="You qualify", refuse="Not possible under the return rules. You can still ask for a person", person="A person will decide")
-    owner = {"agent": "Saboot", "support team": "Support team", "support lead": "Support lead", "returns team": "Returns team"}
+    owner = {"agent": "Saboot", "support team": "Support team", "support lead": "Support lead", "returns team": "Returns team", "service team": "Service team"}
     return dict(case=f"K-{c.id}", stage=c.case["stage"], told=told, checked=checked,
                 checks=d["checks"] if d else [], decided=d and dict(result=what[d["outcome"]], rule=d["rule"] if d["outcome"] != "person" else "Sent for review", options=[o["kind"] for o in d["options"]]),
                 action=a and dict(kind=a["kind"], amount=rupees(a["paise"])[1] if a["paise"] else "", state=a["state"], bank_ref=a["bank_ref"], gateway_ref=a["gateway_ref"]),
+                tried=[dict(text=t["text"], source=t["source"], worked=bool(t["worked"])) for t in c.guides.of_case(c.id)],
                 promises=[dict(id=p["id"], about=p["about"], due_on=p["due_on"], check_on=p["check_on"], state=p["state"], owner=owner.get(p["owner"], "Support team")) for p in db.all("SELECT * FROM promises WHERE case_id=?", c.id)],
                 messages=db.all("SELECT id,promise_id,text,at FROM messages WHERE case_id=? ORDER BY id", c.id), buttons=bool(c.case["data"].get("buttons")), show=c.case["data"].get("show"), order=order_view(demo.db.one("SELECT * FROM orders WHERE id=?", c.order["id"])))
 
@@ -446,7 +451,7 @@ class Session:
         await self.ws.send_json(dict(type="heard", text=text))
         check = pcm is not None and hearing.one_word(text) and self.c.case["stage"] in ("consent", "read_back")
         t = time.perf_counter()
-        topics = self.c.learned.topics(self.c.order["category"])
+        topics = self.c.topics()
         jobs = [asyncio.to_thread(mind.ask, self.c.last_line(), text, *([topics] if topics else []))]
         if check:
             jobs.append(asyncio.to_thread(self.check, pcm, text))
@@ -518,7 +523,7 @@ class Session:
                 return
 
     def patience(self):
-        return float("inf") if self.c.case["stage"] == "photo" else QUIET
+        return float("inf") if self.c.case["stage"] == "photo" else QUIET * (8 if self.c.case["stage"] == "fixing" else 1)
 
     async def nobody_speaks(self, times):
         await deliver(self.id, act(self.c, "[silence]", lambda: self.c.silent(times)))
@@ -630,6 +635,7 @@ def detail(id_: int, request: Request, x_console_key: str = Header("")):
     facts = [{**x, "value": rupees(int(x["value"]))[1]} if x["kind"] in ("paid", "short_paid") else x for x in db.all("SELECT * FROM facts WHERE case_id=? ORDER BY id", id_)]
     brief = [f"{c.order['item'].capitalize()}, {rupees(c.order['paise'])[1]}, paid by {c.order['payment']}.",
              f"Customer says: {f['reason'].replace('_', ' ')}." if "reason" in f else f"Customer's last words: “{last['text']}”" if last else "The customer has not said anything yet.",
+             *(f"{'Worked' if t['worked'] else 'Did not work'}: {t['text']} ({t['source']})" for t in c.guides.of_case(id_)),
              f"{a['kind'].capitalize()} is {a['state']}." if a else (f"Rule: {d['rule']}." if d else "Nothing has been decided.")]
     return dict(brief=brief, case=dict(id=id_, stage=c.case["stage"], owner=c.case["owner"], order=c.order["id"], live=id_ in demo.live), facts=facts, decision=d, action=a,
                 promises=db.all("SELECT * FROM promises WHERE case_id=?", id_), turns=[{**t, "move": json.loads(t["move"]), "ms": json.loads(t["ms"])} for t in db.all("SELECT * FROM turns WHERE case_id=? ORDER BY id", id_)],
@@ -693,7 +699,7 @@ def an_answer(id_):
 def learned(request: Request, x_console_key: str = Header("")):
     staff(request, x_console_key)
     gaps = demo.db.all("SELECT g.id,g.question,g.case_id,o.item,o.category FROM gaps g JOIN cases c ON c.id=g.case_id JOIN orders o ON o.id=c.order_id WHERE g.state='open' ORDER BY g.id DESC")
-    return dict(gaps=gaps, answers=demo.db.all("SELECT * FROM answers ORDER BY id DESC"), categories={"all": "All products"} | {k: v["label"] for k, v in policy.VERSIONS[max(policy.VERSIONS)].items() if isinstance(v, dict)})
+    return dict(gaps=gaps, guides=Guides(demo.db).report(), answers=demo.db.all("SELECT * FROM answers ORDER BY id DESC"), categories={"all": "All products"} | {k: v["label"] for k, v in policy.VERSIONS[max(policy.VERSIONS)].items() if isinstance(v, dict)})
 
 
 @app.post("/api/learn")

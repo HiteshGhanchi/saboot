@@ -31,5 +31,11 @@ def digits(n):
     return " ".join(DIGITS[int(c)] for c in str(n))
 
 
+def day_year(d):
+    """For dates that may be in another year, like the end of a warranty."""
+    say, show = day(d)
+    return f"{say} {number(d.year)}", f"{show} {d.year}"
+
+
 def day(d):
     return f"{U[d.day]} {MONTHS[d.month - 1]}", f"{d.day} {SHORT[d.month - 1]}"

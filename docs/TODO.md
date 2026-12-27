@@ -16,6 +16,7 @@ Updated 27 December 2026. Times are Indian time.
 | Part | State |
 |---|---|
 | Support agent: tracking, returns, refunds, cancellation, replacement, payments, handover | Done, with automatic tests |
+| Products that do not work | Help steps, then replacement, pickup, warranty repair or a person. 39 of 39 sentences right with the real model ([FIXES.md](../evals/FIXES.md)), and two spoken calls right. Added after the videos and the Future AGI scores |
 | Voice | Works in spoken calls made with computer voices. Not yet tried with a person's voice |
 | Phone calls | Code done and tested with an imitation of the phone companies. **No call from a real phone yet** |
 | Tracing and hosted evals | Working with Future AGI. Four evals of the comparison have no answer yet because of its rate limit |
@@ -55,7 +56,7 @@ How it was set up: [DEPLOY.md](DEPLOY.md). It uses free model services. If both 
 
 ## Known limits, in case judges ask
 
-- **Simulated:** orders, courier and payments. No customer login.
+- **Simulated:** orders, products, manuals, the service team, courier and payments. No customer login.
 - **One server only:** visitors' demo shops are kept in memory.
 - **Numbers and dates** in Hindi are the weakest part of listening. The agent repeats amounts and asks for a yes before money moves.
 - **The model limit:** when both models are used up, every caller goes to a person.

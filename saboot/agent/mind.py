@@ -107,7 +107,15 @@ class Mind:
         name, base, key, quiet = host(model)
         head, schema = self.head, self.schema
         if topics:  # only when there are any, so an ordinary turn stays exactly as it was tested
-            more = "\n\nThe team has also answered the questions below. Each line is key: question → answer. If one of these answers settles what the customer asks, even in other words, set q to its key. If it does not, choose q as before.\n" + "\n".join(f"{k}: {v}" for k, v in topics.items())
+            pick = lambda *p: {k: v for k, v in topics.items() if k.startswith(p)}
+            known, guides, tried = pick("k"), pick("g"), pick("fix_")
+            lines = lambda d: "\n".join(f"{k}: {v}" for k, v in d.items())
+            more = ""
+            if guides:
+                more += "\n\nThe shop has help steps for these faults of the customer's item. If the customer says the item has one of these faults, in any words, set q to its key and fill the other fields as usual. Do not when the item is broken, cracked, leaking, burning, wrong or missing, or when they simply do not like it.\n" + lines(guides)
+            if tried:
+                more += "\n\nThe agent just asked the customer to try a step and whether the item works now. Set q to the key that fits the reply. If none fits, choose q as before.\n" + lines(tried)
+            if known: more += "\n\nThe team has also answered the questions below. Each line is key: question → answer. If one of these answers settles what the customer asks, even in other words, set q to its key. If it does not, choose q as before.\n" + lines(known)
             head = [{"role": "system", "content": head[0]["content"] + more}, *head[1:]]
             schema = {**schema, "properties": {**schema["properties"], "q": {"type": "string", "enum": [*schema["properties"]["q"]["enum"], *topics]}}}
         body = {"model": model, "temperature": 0, "max_tokens": 300 if "gpt-oss" in model else 120, **quiet,
@@ -116,7 +124,11 @@ class Mind:
         with trace.step("understand_customer", "LLM", {"agent": agent_line, "customer": text}) as s:
             s.set(gen_ai__request__model=model, gen_ai__provider__name=name, gen_ai__operation__name="chat")
             try:
-                r = self.http.post((self.base or base) + "/chat/completions", json=body, headers={"Authorization": f"Bearer {secret(key) or ''}"})
+                for again in (.4, .4, 0):  # a busy free service refuses at random and at once, so two quick tries come before the backup
+                    r = self.http.post((self.base or base) + "/chat/completions", json=body, headers={"Authorization": f"Bearer {secret(key) or ''}"})
+                    if r.status_code != 429 or "retry-after" in r.headers or not again:
+                        break
+                    time.sleep(again)
                 if r.status_code == 429:
                     self.resting[model] = time.time() + min(float(r.headers.get("retry-after") or 10), 3600)
                     s.fail("rate limit")

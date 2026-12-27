@@ -1,0 +1,51 @@
+{
+  "note": "Fictional products and manuals for the demo shop. warranty_months counts from delivery. null means nobody has entered the warranty card yet.",
+  "warranty_excludes": "breakage or water damage",
+  "products": {
+    "kettle":         {"sku": "KT-15",  "model": "BoilUp 1.5 L",       "warranty_months": 12,   "stock": 32},
+    "headphones":     {"sku": "HP-40",  "model": "Dhun Over-Ear",      "warranty_months": 12,   "stock": 18},
+    "mixer":          {"sku": "MX-750", "model": "Ghumao 750 W",       "warranty_months": 24,   "stock": 9},
+    "table lamp":     {"sku": "TL-02",  "model": "Raat LED",           "warranty_months": 6,    "stock": 21},
+    "earbuds":        {"sku": "EB-11",  "model": "Dhun Buds",          "warranty_months": 12,   "stock": 40},
+    "smart watch":    {"sku": "SW-07",  "model": "Pal Watch",          "warranty_months": null, "stock": 15},
+    "trimmer":        {"sku": "TR-05",  "model": "Saaf Trim",          "warranty_months": 12,   "stock": 27},
+    "wifi router":    {"sku": "RT-12",  "model": "Taar AC1200",        "warranty_months": 12,   "stock": 11},
+    "water purifier": {"sku": "WP-08",  "model": "Boond RO 8 L",       "warranty_months": 12,   "stock": 4},
+    "air fryer":      {"sku": "AF-04",  "model": "Karak 4 L",          "warranty_months": 12,   "stock": 13},
+    "speaker":        {"sku": "SP-20",  "model": "Dhun Box",           "warranty_months": 12,   "stock": 0, "restock_on": "2027-01-12"}
+  },
+  "guides": [
+    {"item": "kettle", "symptom": "does not heat water, or does not turn on", "source": "KT-15 manual, page 6", "steps": [
+      "प्लग निकालिए, केतली को बेस से उठाइए, और देखिए कि बेस सूखा है। फिर केतली ठीक से बैठाकर प्लग लगाइए, और बटन दबाइए।",
+      "प्लग निकालकर किसी दूसरे सॉकेट में लगाइए, और फिर चालू कीजिए।"]},
+    {"item": "mixer", "symptom": "stopped while running, or does not start", "source": "MX-750 manual, page 9", "steps": [
+      "प्लग निकालिए और जार हटाइए। 5 मिनट बाद मशीन के नीचे वाला लाल बटन दबाइए, और फिर चालू कीजिए।",
+      "प्लग निकालिए, जार को घुमाकर तब तक बैठाइए जब तक क्लिक की आवाज़ न आए, और फिर चालू कीजिए।"]},
+    {"item": "table lamp", "symptom": "does not light up", "source": "TL-02 manual, page 3", "steps": [
+      "लैंप का प्लग निकालकर किसी दूसरे सॉकेट में लगाइए, और बटन दबाइए।"]},
+    {"item": "earbuds", "symptom": "one side or both sides have no sound", "source": "EB-11 manual, page 8", "steps": [
+      "दोनों ईयरबड्स को केस में रखकर 15 मिनट चार्ज कीजिए, और फिर कान में लगाकर देखिए।",
+      "दोनों को केस में रखिए, केस का बटन 10 सेकंड दबाकर रखिए, और फ़ोन से दोबारा जोड़िए।"]},
+    {"item": "smart watch", "symptom": "does not turn on, or does not charge", "source": "SW-07 manual, page 12", "steps": [
+      "घड़ी के पीछे के चार्जिंग वाले हिस्से को सूखे कपड़े से साफ़ कीजिए, और साथ आए चार्जर से 30 मिनट चार्ज कीजिए।",
+      "साइड वाला बटन 10 सेकंड तक दबाकर रखिए, जब तक स्क्रीन पर लोगो न दिखे।"]},
+    {"item": "smart watch", "symptom": "does not connect or sync with the phone", "source": "SW-07 manual, page 15", "steps": [
+      "फ़ोन का ब्लूटूथ बंद करके दोबारा चालू कीजिए, और घड़ी को फ़ोन के पास रखिए।",
+      "फ़ोन की ब्लूटूथ लिस्ट से घड़ी को हटाइए, और उसे दोबारा जोड़िए।"]},
+    {"item": "trimmer", "symptom": "does not run, or runs very weakly", "source": "TR-05 manual, page 5", "steps": [
+      "ट्रिमर को 1 घंटा चार्ज कीजिए, और फिर चालू करके देखिए।",
+      "ट्रिमर बंद करके ब्लेड निकालिए, साथ आए ब्रश से बाल साफ़ कीजिए, और ब्लेड वापस लगाइए।"]},
+    {"item": "wifi router", "symptom": "internet does not work, keeps dropping, or is slow", "source": "RT-12 manual, page 10", "steps": [
+      "राउटर का प्लग निकालिए, 30 सेकंड रुकिए, और दोबारा लगाइए। फिर 2 मिनट बाद इंटरनेट देखिए।",
+      "राउटर के पीछे नीले पोर्ट वाली तार निकालकर दोबारा कसकर लगाइए, और हरी लाइट आने तक रुकिए।"]},
+    {"item": "water purifier", "symptom": "water comes slowly, or does not come", "source": "WP-08 manual, page 14", "steps": [
+      "मशीन तक आने वाले पानी का नल पूरा खोलिए, और देखिए कि पाइप कहीं मुड़ा तो नहीं है।",
+      "मशीन का स्विच बंद करके 1 मिनट बाद चालू कीजिए, और टंकी भरने तक रुकिए।"]},
+    {"item": "air fryer", "symptom": "does not start or does not heat", "source": "AF-04 manual, page 7", "steps": [
+      "टोकरी को पूरा अंदर धकेलिए, जब तक क्लिक की आवाज़ न आए, और फिर चालू कीजिए।",
+      "प्लग निकालकर किसी दूसरे सॉकेट में लगाइए, और फिर चालू कीजिए।"]},
+    {"item": "speaker", "symptom": "does not connect to the phone over Bluetooth", "source": "SP-20 manual, page 4", "steps": [
+      "स्पीकर का ब्लूटूथ बटन 5 सेकंड दबाकर रखिए, जब तक नीली लाइट न झपके। फिर फ़ोन से जोड़िए।",
+      "फ़ोन की ब्लूटूथ लिस्ट से स्पीकर को हटाइए, और उसे दोबारा जोड़िए।"]}
+  ]
+}

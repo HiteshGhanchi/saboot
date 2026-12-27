@@ -392,7 +392,7 @@ class PhoneCall(A.Session):
 
     def patience(self):
         """A caller who went to take a photo gets two minutes, not for ever: a phone line costs money."""
-        return A.QUIET * (8 if self.c and self.c.case["stage"] == "photo" else 1)
+        return A.QUIET * (8 if self.c and self.c.case["stage"] in ("photo", "fixing") else 1)
 
     async def nobody_speaks(self, times):
         if self.c:

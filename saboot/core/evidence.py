@@ -3,7 +3,7 @@ import json
 from datetime import date
 
 from .numbers import day, rupees
-from .policy import in_words
+from .policy import in_words, warranty_until
 
 
 def _d(iso):
@@ -30,6 +30,13 @@ def record(db, order, id_):
             return f"promise about {p['about']}: due {_d(p['due_on'])}, checked {_d(p['check_on'])}, basis {p['basis']}, owner {p['owner']}"
         h = db.one("SELECT * FROM heard_values WHERE id=?", n)
         return f"amount heard from the customer: {rupees(int(h['value']))[1]} ({h['state']})"
+    if kind == "G" and n.isdigit():
+        s = db.one("SELECT s.*,g.symptom FROM guide_steps s JOIN guides g ON g.id=s.guide_id WHERE s.id=?", int(n))
+        return f"approved step for “{s['symptom']}” from {s['source']}: {s['text']}"
+    if id_ == "product":
+        came = db.one("SELECT event_at FROM shipment_events WHERE order_id=? AND event='delivered'", order["id"])
+        until = came and warranty_until(order, came["event_at"])
+        return f"product {order['sku']}, {order['model']}: {order['stock']} in stock" + (f", expected again {_d(order['restock_on'])}" if order["restock_on"] else "") + (f"; warranty {order['warranty_months']} months from delivery, until {_d(until.isoformat())}, does not cover {order['excludes']}" if until else "; no warranty on record")
     if kind == "K" and n.isdigit():
         a = db.one("SELECT * FROM answers WHERE id=?", int(n))
         return f"answer approved by {a['approved_by']} to “{a['question']}”: {a['text']} Source: {a['source']}"

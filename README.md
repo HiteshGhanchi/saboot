@@ -76,9 +76,20 @@ Ask to return the jeans and Saboot says "एक मिनट, मैं आप�
 | Today | 5 Jan, **2 days late** | 5 Jan |
 | Result | **Not possible** | **Possible** |
 
-The demo database holds 3 customers and 14 orders ([saboot/sim/seed.py](saboot/sim/seed.py)). The rules are in [saboot/sim/policy.json](saboot/sim/policy.json): a window for each kind of product, and whether it allows a refund, only a replacement, or no return for a change of mind. They are our demo shop's own rules, shaped like the public return policies of large Indian shops. They are not any real shop's policy.
+The demo database holds 4 customers and 18 orders ([saboot/sim/seed.py](saboot/sim/seed.py)), and for 11 products the model, warranty, stock and help steps ([saboot/sim/company.json](saboot/sim/company.json)). The rules are in [saboot/sim/policy.json](saboot/sim/policy.json): a window for each kind of product, and whether it allows a refund, only a replacement, or no return for a change of mind. They are our demo shop's own rules, shaped like the public return policies of large Indian shops. They are not any real shop's policy.
 
 With the real model, Saboot gave the right answer on 36 of 36 new sentences about these rules: [evals/POLICY.md](evals/POLICY.md).
+
+## When a product does not work
+
+Most support calls are not about money. Say "मेरा वाईफ़ाई बार बार कट रहा है" and Saboot:
+
+1. **Finds the fault** in the shop's help guides. The model only picks which guide fits. It cannot write a step of its own.
+2. **Gives one step at a time**, word for word from the product's manual, and asks if it works now.
+3. **Decides what comes next**, if nothing helped. Inside the return window: a new one if it is in stock, or a pickup and money back where the policy allows. After it: a free repair if the warranty is still on. Otherwise a person.
+4. **Asks for a clear yes** before booking anything, as always.
+
+Smoke, shock or burning stops the steps at once and goes to a person. The customer can also refuse the steps. The products and manuals are fictional. With the real model, 39 of 39 sentences are understood correctly: [evals/FIXES.md](evals/FIXES.md). The first run got 38. Our safety check had heard "fire" inside "purifier" (फायर in प्यूरीफायर), and that is now a test.
 
 ## How it gets better over time
 
@@ -87,6 +98,8 @@ With the real model, Saboot gave the right answer on 36 of 36 new sentences abou
 3. **Future AGI's `conversation_hallucination` eval compares the two.** If the answer says more than the source, it cannot be approved.
 4. A person approves it. The next caller gets that answer, and the record behind it.
 5. If the answer keeps failing to help, it is paused by itself.
+
+It also counts which help steps fix products. After 3 tries, the step that works more often is said first, and the team sees the counts in the console.
 
 In the video, the team writes "2 years" where the warranty card says 1. The eval fails it, the corrected answer passes, and the next call uses it. The code is in [saboot/core/learn.py](saboot/core/learn.py) and [saboot/agent/judge.py](saboot/agent/judge.py). Try it in the console under **Teach Saboot**. It needs the Future AGI keys, and each check uses about 1 credit.
 

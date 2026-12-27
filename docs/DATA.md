@@ -55,12 +55,15 @@ support_turn            AGENT      in: the customer's words   out: our reply
 |---|---|
 | `customers` | C-102, Rohan, Delhi, with us since 2025 |
 | `orders` | SB-10470, jeans, ₹1,199, C-102, `category: fashion`, `policy_version: 4` |
+| `products` | wifi router, RT-12, warranty 12 months, 11 in stock. The smart watch has no warranty entered yet |
+| `guides`, `guide_steps` | wifi router, "keeps dropping": unplug, wait 30 seconds, plug in. Source: RT-12 manual, page 10 |
+| `tries` | case K-7, that step, worked: no |
 | `facts` | F: delivered, 2026-12-24 |
 | `decisions` | D: refuse, rule R-6, and every check behind it: last day 3 Jan, today 5 Jan |
 | `gaps` | "इस घड़ी पर warranty कितनी है", case K-3, open |
 | `answers` | the taught answer, its source, who wrote it, what the eval said, who approved it, how often it helped |
 
-Return windows live in `saboot/sim/policy.json`. An order keeps the version it was bought under.
+Return windows live in `saboot/sim/policy.json`, products and manuals in `saboot/sim/company.json`. An order keeps the version it was bought under.
 
 ## Rules
 

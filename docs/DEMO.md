@@ -21,6 +21,8 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 
 Step 4 uses about 2 Future AGI credits.
 
+**If there is time**, sign in as **Kabir**, wifi router: "वाईफ़ाई बार बार कट रहा है". It gives a step from the manual. Say it did not help, twice, and it finds the warranty and offers a free repair.
+
 ## The video, 3 min
 
 The narrator speaks English and the calls are in Hinglish, all with English captions. There is no music.

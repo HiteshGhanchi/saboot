@@ -3,8 +3,11 @@
 The numbers live in saboot/sim/policy.json: one line per kind of product, so the shop changes a file and not code.
 An order keeps the version it was bought under."""
 import json
+from calendar import monthrange
 from datetime import date, datetime, timedelta
 from pathlib import Path
+
+from .numbers import day_year
 
 LEGAL_FLOOR = {"damaged", "wrong_item", "missing_item", "not_as_described", "late", "not_received"}  # never refused automatically
 NEEDS_PHOTO = {"damaged", "wrong_item", "not_as_described"}
@@ -22,6 +25,16 @@ def last_day(order, delivered_at):
     return datetime.fromisoformat(delivered_at).date() + timedelta(terms(order)["days"])
 
 
+def warranty_until(order, delivered_at):
+    """The last day of the warranty, or None when nobody has entered the warranty card."""
+    n = order.get("warranty_months")
+    if not n or not delivered_at:
+        return None
+    d = date.fromisoformat(delivered_at[:10])
+    y, m = divmod(d.year * 12 + d.month - 1 + n, 12)
+    return date(y, m + 1, min(d.day, monthrange(y, m + 1)[1]))
+
+
 def in_words(order):
     t = terms(order)
     return (f"policy v{order['policy_version']}, {t['label'].lower()}: {t['days']} days from delivery; faulty or wrong items get a {' or a '.join(t['faulty'])}; "
@@ -32,20 +45,52 @@ def checks(order, reason, delivered_at, today, x):
     """What was looked at, in order, for the screen, the trace and the team. Every line is a real comparison."""
     t, out = terms(order), [dict(what="Order found", value=f"{order['id']}, {order['item']}", ok=True)]
     if delivered_at and t:
-        until, fault = last_day(order, delivered_at), reason in LEGAL_FLOOR
+        until, fault = last_day(order, delivered_at), reason in LEGAL_FLOOR | {"not_working"}
         out += [dict(what="Delivered", value=delivered_at[:10], ok=True), dict(what="Policy", value=f"{t['label']}: {t['days']} days", ok=True),
                 dict(what="Last day to ask", value=until.isoformat(), ok=today <= until), dict(what="Today", value=today.isoformat(), ok=today <= until, note=f"{(today - until).days} day{'s' * ((today - until).days > 1)} late" if today > until else "")]
-        if fault:
+        if reason == "not_working" and order.get("sku"):
+            w = warranty_until(order, delivered_at)
+            out.append(dict(what="Warranty until", value=day_year(w)[1] if w else "not on record", ok=bool(w) and today <= w))
+            if today <= until:
+                out.append(dict(what="New one in stock", value=str(order["stock"]), ok=order["stock"] > 0))
+        if reason == "not_working" and today > until:
+            pass  # the return rules no longer apply, the warranty does
+        elif fault:
             out.append(dict(what="If it is faulty", value=" or ".join(t["faulty"]), ok=True))
         else:
             out.append(dict(what="Return if you don't like it", value="allowed" if t["change_of_mind"] else "not allowed", ok=t["change_of_mind"]))
     return [*out, dict(what="Result", value={"offer": "Possible", "refuse": "Not possible", "person": "A person decides"}[x["outcome"]], ok=x["outcome"] == "offer")]
 
 
-def decide(order, reason, delivered_at, today: date, shipped=False, can_photo=True):
+def decide(order, reason, delivered_at, today: date, shipped=False, can_photo=True, prefer=None):
     """→ dict(outcome, rule, options, must_say, needs, checks). outcome: offer | person | refuse"""
-    x = _decide(order, reason, delivered_at, today, shipped, can_photo)
+    x = _not_working(order, delivered_at, today, prefer) if reason == "not_working" else _decide(order, reason, delivered_at, today, shipped, can_photo)
+    if order.get("stock") == 0 and any(o["kind"] == "replacement" for o in x["options"]):  # never promise a new one that is not there
+        left = [o for o in x["options"] if o["kind"] != "replacement"]
+        x |= dict(options=left, must_say=[o["kind"] for o in left]) if left else dict(outcome="person", rule="R-17 no new one in stock", options=[], must_say=[], needs=[])
     return x | dict(checks=checks(order, reason, delivered_at, today, x))
+
+
+def _not_working(order, delivered_at, today, prefer):
+    """The approved steps did not help. In the return window: a new one, or money after the item is checked. Later: the warranty."""
+    t, until = terms(order), warranty_until(order, delivered_at)
+    days = (today - date.fromisoformat(delivered_at[:10])).days if delivered_at else None
+    out = dict(outcome="person", rule="R-0 no rule matches", options=[], must_say=[], needs=[], inputs=dict(reason="not_working", days=days, paise=order["paise"], prefer=prefer))
+    offer = lambda kind, rule, **more: out | dict(outcome="offer", rule=rule, options=[{"kind": kind, **more}], must_say=[kind])
+    if not t or days is None:
+        return out
+    if order["flagged"]:
+        return out | dict(rule="R-4 needs a person")
+    if days <= t["days"]:
+        if order["paise"] > LIMIT_PAISE:
+            return out | dict(rule="R-3 above the automatic limit")
+        money = "refund" in t["faulty"] and order["payment"] != "COD"
+        if "replacement" in t["faulty"] and (order.get("stock") or 0) > 0 and not (money and prefer == "refund"):
+            return offer("replacement", "R-14 not working, inside the return window", item=order["item"])
+        return offer("pickup", "R-14 not working, inside the return window") if money else out | dict(rule="R-17 no new one in stock")
+    if until is None:
+        return out | dict(rule="R-18 no warranty on record")
+    return offer("repair", "R-15 free repair under warranty") if today <= until else out | dict(rule="R-16 warranty is over")
 
 
 def _decide(order, reason, delivered_at, today, shipped, can_photo):

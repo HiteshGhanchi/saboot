@@ -6,6 +6,10 @@ from datetime import datetime
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS customers(id TEXT PRIMARY KEY, name TEXT, city TEXT, since TEXT);
+CREATE TABLE IF NOT EXISTS products(item TEXT PRIMARY KEY, sku TEXT, model TEXT, warranty_months INTEGER, stock INTEGER, restock_on TEXT, excludes TEXT);
+CREATE TABLE IF NOT EXISTS guides(id INTEGER PRIMARY KEY, item TEXT, symptom TEXT);
+CREATE TABLE IF NOT EXISTS guide_steps(id INTEGER PRIMARY KEY, guide_id INTEGER, text TEXT, source TEXT);
+CREATE TABLE IF NOT EXISTS tries(id INTEGER PRIMARY KEY, case_id INTEGER, step_id INTEGER, worked INTEGER, at TEXT);
 CREATE TABLE IF NOT EXISTS gaps(id INTEGER PRIMARY KEY, case_id INTEGER, question TEXT, state TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS answers(id INTEGER PRIMARY KEY, category TEXT, question TEXT, text TEXT, source TEXT, written_by TEXT, gap_id INTEGER, state TEXT,
   eval_passed INTEGER, eval_reason TEXT, eval_by TEXT, approved_by TEXT, used INTEGER DEFAULT 0, failed INTEGER DEFAULT 0, at TEXT);

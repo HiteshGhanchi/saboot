@@ -1,4 +1,9 @@
 {
+  "3": {
+    "from": "2025-04-01",
+    "electronics": {"label": "Electronics",             "say": "इलेक्ट्रॉनिक्स",            "days": 7,  "faulty": ["replacement"],           "change_of_mind": false},
+    "kitchen":     {"label": "Kitchen and appliances",  "say": "किचन के सामान",            "days": 7,  "faulty": ["refund", "replacement"], "change_of_mind": false}
+  },
   "4": {
     "from": "2026-12-01",
     "fashion":     {"label": "Clothes, shoes and bags", "say": "कपड़ों, जूतों और बैग",      "days": 10, "faulty": ["refund", "replacement"], "change_of_mind": true},

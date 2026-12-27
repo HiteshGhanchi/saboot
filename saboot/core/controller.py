@@ -4,8 +4,9 @@ from datetime import date, timedelta
 
 from . import hearing, policy
 from .dates import add_working
+from .guides import OUTCOMES, Guides
 from .learn import Learned, spoken
-from .numbers import day, digits, number, rupees
+from .numbers import day, day_year, digits, number, rupees
 from .refunds import BANK_DAYS, Promises, Refunds
 from .speech import P, render
 
@@ -20,17 +21,28 @@ class Controller:
 
     def __init__(self, db, gateway, case_id=None, order_id=None):
         self.db, self.refunds, self.promises = db, Refunds(db, gateway), Promises(db)
-        self.learned = Learned(db)
+        self.learned, self.guides = Learned(db), Guides(db)
         if case_id is None:
             case_id = db.add("cases", order_id=order_id, stage="open", opened_at=db.now())
         self.id = case_id
-        self.order = db.one("SELECT o.* FROM orders o JOIN cases c ON c.order_id=o.id WHERE c.id=?", case_id)
+        self.load_order()
         if not db.one("SELECT 1 FROM facts WHERE case_id=?", case_id):
             self.fact("paid", self.order["paise"], "payment record", "recorded")
             for e in db.all("SELECT * FROM shipment_events WHERE order_id=? ORDER BY event_at", self.order["id"]):
                 self.fact(e["event"], e["event_at"], e["reported_by"], "reported")
 
     # ---- small helpers -------------------------------------------------
+    def load_order(self):
+        """The order and what the shop knows about the product: warranty and stock."""
+        self.order = self.db.one("SELECT o.*,p.sku,p.model,p.warranty_months,p.stock,p.restock_on,p.excludes FROM orders o JOIN cases c ON c.order_id=o.id LEFT JOIN products p ON p.item=o.item WHERE c.id=?", self.id)
+
+    def topics(self):
+        """What the model may recognise on this turn besides its usual form: approved answers, faults we have steps for, and how a step went."""
+        stage, out = self.case["stage"], self.learned.topics(self.order["category"])
+        if stage == "fixing":
+            return out | OUTCOMES
+        return out | (self.guides.topics(self.order["item"]) if stage in ("open", "photo") and self.get("delivered") else {})
+
     @property
     def case(self):
         c = self.db.one("SELECT * FROM cases WHERE id=?", self.id)
@@ -109,10 +121,18 @@ class Controller:
         stage, due = self.case["stage"], add_working(self.db.today(), BANK_DAYS)
         to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
         s = dict(item=(self.order["item_say"], ""), amount=self.amount(), to=to, due=day(due), asked=("कल", ""), **self.window())
+        if stage == "fixing":
+            return self.likely_fix(s)
         names = {"open": [*self.verdicts(), "SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"] + ["CONSENT.pickup"] * self.phone, "options": ["CONSENT.refund", "CONSENT.replacement"],
                  "consent": ["ACTION.pending", "ACTION.cancel", "ACTION.replacement", "ASK.change", "ASK.unclear", "WAIT.hold"], "sent": ["ANSWER.date_no", "ANSWER.date"]}.get(stage, [])
         phone = self.phone
         return [render(n, s, ["not said yet"], k, phone)[0] for n in names for k in range(len(P[n]))]
+
+    def likely_fix(self, s):
+        c = self.case["data"]
+        rest = [x for x in self.guides.steps(c["guide"]) if x["id"] not in {t["id"] for t in self.guides.of_case(self.id)} | {c["step"]}]
+        lines = [("GUIDE.fixed", s), ("ASK.try", s), *([("GUIDE.next", s | dict(step=(spoken(rest[0]["text"]), "")))] if rest else [("GUIDE.failed", s)])]
+        return [render(n, x, ["not said yet"], 0, self.phone)[0] for n, x in lines]
 
     def verdicts(self):
         """The dates are known before the customer speaks, so only the lines that can be true for this order are prepared."""
@@ -125,7 +145,7 @@ class Controller:
     def verdict(x):
         """The line that says what the policy check found."""
         rule = x["rule"].split()[0]
-        return {"R-6": "RULE.refuse", "R-12": "RULE.not_returnable", "R-11": "RULE.too_late", "R-7": "RULE.possible"}.get(rule, "RULE.in_time")
+        return {"R-6": "RULE.refuse", "R-12": "RULE.not_returnable", "R-11": "RULE.too_late", "R-7": "RULE.possible", "R-15": "RULE.warranty"}.get(rule, "RULE.in_time")
 
     def photo(self):
         f = self.fact("photo", "received", "order page camera", "supporting")
@@ -176,6 +196,8 @@ class Controller:
         c = self.case
         if c["stage"] == "consent":
             return self.ask_consent(c["data"]["choice"])
+        if c["stage"] == "fixing":
+            return self.say("ASK.fixed")
         if c["stage"] == "read_back":
             h = self.pending_value(); p = int(h["value"])
             return self.say("READ_BACK", [f"H{h['id']}"], amount=rupees(p), spelled=(digits(p // 100), " ".join(str(p // 100))))
@@ -185,7 +207,7 @@ class Controller:
         """Nobody has spoken for a while. After two tries the call ends and the case stays as it is."""
         if times > 2:
             return [self.say("CLOSE.silence")]
-        return [self.nudge() if self.case["stage"] in ("consent", "read_back") else self.say("ASK.there")]
+        return [self.nudge() if self.case["stage"] in ("consent", "read_back", "fixing") else self.say("ASK.there")]
 
     def _rest(self, text, m, second):
         c = self.case
@@ -215,9 +237,19 @@ class Controller:
             m = {**m, "asks_to_confirm": "refund_arrival_date"}  # "will it show by tomorrow" is not "has it come"
         if a and a["kind"] == "refund" and w & FUTURE and not w & PARCEL and "delivery" in m["intent"] + m["asks_to_confirm"]:
             m = {**m, "intent": "refund_status", "asks_to_confirm": "refund_arrival_date"}  # nothing else is on its way, so "will it come" means the money
-        if a and a["kind"] in ("replacement", "pickup") and w & FUTURE and ("delivery" in m["intent"] + m["asks_to_confirm"] or hearing.date(text, self.db.today(), future=True)):
+        if a and a["kind"] in ("replacement", "pickup", "repair") and w & FUTURE and ("delivery" in m["intent"] + m["asks_to_confirm"] or hearing.date(text, self.db.today(), future=True)):
             now = self.status(a)  # they mean the new item or the pickup, not the parcel that already came
             return [now[0], self.say("ANSWER.no_new_date", [f"A{a['id']}"]), *now[1:]] if a["kind"] == "replacement" else now
+        if c["stage"] == "fixing":
+            tried = self.fixing(m)
+            if tried:
+                return tried
+        guide = self.guides.find(m["asks_to_confirm"], self.order["item"])
+        if m["asks_to_confirm"] in OUTCOMES or guide:
+            m = {**m, "asks_to_confirm": "nothing"}
+        if guide and c["stage"] in ("open", "photo") and self.get("delivered"):
+            self.put(wants=m["wants"], avoid=m["does_not_want"])
+            return self.help(guide)
         if m["asks_to_confirm"][:1] == "k":  # a question the team has answered and approved
             m = {**m, "intent": "answer_to_agent", "asks_to_confirm": m["asks_to_confirm"] if self.learned.answer(m["asks_to_confirm"], self.order["category"]) else "other"}
         if m["intent"] == "policy_question" and m["asks_to_confirm"] in ("nothing", "other"):
@@ -241,6 +273,8 @@ class Controller:
             return self.status(self.action()) if m["intent"] in ("refund_status", "delivery_status") else [self.say("CLOSE")]
         if c["stage"] == "consent":
             return self.consent_reply(text, m, second, answers)
+        if c["stage"] == "fixing" and m["problem"] not in ("damaged", "wrong_item", "missing_item"):  # anything else: the same step again
+            return [*answers, self.say("ASK.fixed")] if answers else self.step(self.db.one("SELECT * FROM guide_steps WHERE id=?", c["data"]["step"]), "GUIDE.step")
 
         v = hearing.values(text)
         if v and set(hearing.words(text)) & SHORT_PAID and m["asks_to_confirm"] == "nothing":
@@ -248,7 +282,7 @@ class Controller:
         if m["problem"] == "not_as_described" and c["stage"] == "open" and not c["data"].get("asked_taste") and hearing.may_be_taste(text):
             self.put(asked_taste=True)
             return [*answers, self.say("ASK.problem")]
-        if m["problem"] != "none" and c["stage"] in ("open", "photo") and m["problem"] != c["data"].get("reason"):
+        if m["problem"] != "none" and c["stage"] in ("open", "photo", "fixing") and m["problem"] != c["data"].get("reason"):
             return [*answers, *self.decide(m["problem"], m, text)]
         if c["stage"] == "options":
             return [*answers, *self.choose(m, text)]
@@ -312,6 +346,59 @@ class Controller:
         self.put(lost=n)
         return [self.say("REPEAT")] if n < 3 else [self.person("not understood three times", ["turns"])]
 
+    # ---- not working: the steps from the manual first -------------------
+    def help(self, guide):
+        """Danger has already been ruled out. The customer can refuse the steps at any time, and nothing is lost by trying them."""
+        s = self.guides.next(self.id, guide["id"])
+        if not s:
+            return self.not_working()
+        self.fact("reason", "not_working", "customer", "stated")
+        self.fact("symptom", guide["symptom"], "customer", "stated")
+        self.put("fixing", guide=guide["id"], reason=None)
+        return [self.say("CHECKING.guide"), self.say("GUIDE.first", [f"G{s['id']}"]), *self.step(s, "GUIDE.step")]
+
+    def step(self, s, phrase):
+        self.put("fixing", step=s["id"])
+        return [self.say(phrase, [f"G{s['id']}"], step=(spoken(s["text"]), s["text"])), self.say("ASK.try")]
+
+    def fixing(self, m):
+        """What came of the step. None when they said something else."""
+        c, q = self.case["data"], m["asks_to_confirm"]
+        if q == "fix_wait":
+            return [self.say("WAIT.fix")]
+        if q == "fix_worked" or q == "nothing" and m["consent"] == "yes":
+            self.guides.tried(self.id, c["step"], True)
+            f = self.fact("fixed", "works after the step", "customer", "stated")
+            self.put("open", reason=None)
+            return [self.say("GUIDE.fixed", [f"G{c['step']}", f"F{f}"])]
+        for k, at in (("wants", ("refund", "replacement")), ("does_not_want", ("refund", "replacement"))):
+            if m[k] in at:
+                self.put(**{"wants" if k == "wants" else "avoid": m[k]})
+        if q == "fix_skip" or q == "nothing" and m["wants"] in ("refund", "replacement"):
+            return self.not_working()
+        if q != "fix_failed" and not (q == "nothing" and m["consent"] == "no"):
+            return None
+        self.guides.tried(self.id, c["step"], False)
+        s = self.guides.next(self.id, c["guide"])
+        return self.step(s, "GUIDE.next") if s else [self.say("GUIDE.failed", [f"G{x['id']}" for x in self.guides.of_case(self.id)]), *self.not_working()]
+
+    def not_working(self, prefer=None):
+        """The steps did not help, or the customer does not want them: return window first, then the warranty."""
+        c, came = self.case["data"], self.get("delivered")
+        prefer = prefer or (c.get("wants") if c.get("wants") in ("refund", "replacement") else {"replacement": "refund", "refund": "replacement"}.get(c.get("avoid")))
+        self.load_order()
+        x = self.look(dict(order=self.order["id"], item=self.order["item"], category=self.order["category"], reason="not_working", delivered=came["value"], today=self.db.today().isoformat()),
+                      lambda: policy.decide(self.order, "not_working", came["value"], self.db.today(), prefer=prefer))
+        d = self.record(x); ev = [f"D{d}", f"F{came['id']}", "product"]
+        self.put("open", reason="not_working")
+        rule = x["rule"].split()[0]
+        if x["outcome"] == "person":
+            why = {"R-16": "RULE.warranty_over", "R-17": "FACT.no_stock"}.get(rule)
+            return [*([self.say("CHECKING")] if why else []), self.say(why, ev, **self.window()) if why else self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
+        kind = x["options"][0]["kind"]
+        only = [self.only(self.decision())] if kind == "replacement" and "refund" not in policy.terms(self.order)["faulty"] else []
+        return [self.say("CHECKING"), self.say(self.verdict(x), ev, **self.window()), *only, self.ask_consent(kind)]
+
     # ---- deciding ------------------------------------------------------
     def decide(self, reason, m, text):
         f = self.fact("reason", reason, "customer", "stated")
@@ -352,7 +439,12 @@ class Controller:
         if not t:
             return {}
         out = dict(kind=(t["say"], t["say"]), days=(number(t["days"]), str(t["days"])), today=day(self.db.today()))
-        return out | (dict(date=day(date.fromisoformat(delivered["value"][:10])), until=day(policy.last_day(self.order, delivered["value"]))) if delivered else {})
+        if not delivered:
+            return out
+        w = policy.warranty_until(self.order, delivered["value"])
+        if w:
+            out |= dict(months=(number(self.order["warranty_months"]), str(self.order["warranty_months"])), wuntil=day_year(w))
+        return out | dict(date=day(date.fromisoformat(delivered["value"][:10])), until=day(policy.last_day(self.order, delivered["value"])))
 
     def no_photo(self):
         """The caller cannot send a photo: offer a pickup, where the item is checked."""
@@ -394,7 +486,11 @@ class Controller:
 
     def consent_reply(self, text, m, second, answers):
         kind = self.case["data"]["choice"]
-        both = len(self.decision()["options"]) > 1
+        d = self.decision(); both = len(d["options"]) > 1
+        if d["inputs"]["reason"] == "not_working" and kind != "repair":  # one offer at a time here, so a different wish is worked out afresh
+            want = m["wants"] if m["wants"] in ("refund", "replacement") else {"replacement": "refund", "refund": "replacement"}.get(m["does_not_want"])
+            if want and want != ("refund" if kind == "pickup" else kind):
+                return self.not_working(want)
         other = m["wants"] if both and m["wants"] in ("refund", "replacement") and m["wants"] != kind else None
         if other or (both and m["does_not_want"] == kind):
             return [*answers, self.ask_consent(other or {"refund": "replacement", "replacement": "refund"}[kind])]
@@ -433,9 +529,9 @@ class Controller:
     def go(self, method, said):
         """Consent is tied to one decision. The decision is worked out again before any money moves."""
         d, kind = self.decision(), self.case["data"]["choice"]
-        delivered = self.get("delivered")
+        delivered = self.get("delivered"); self.load_order()
         shipped = self.db.one("SELECT 1 FROM shipment_events WHERE order_id=? AND event='shipped'", self.order["id"])
-        now = policy.decide(self.order, d["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(shipped), not d["inputs"].get("no_photo"))
+        now = policy.decide(self.order, d["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(shipped), not d["inputs"].get("no_photo"), d["inputs"].get("prefer"))
         option = next((o for o in now["options"] if o["kind"] == kind), None)
         if now["options"] != d["options"] or not option:
             return [self.say("REVIEW", [f"D{d['id']}"]), self.person("the decision changed before sending", [f"D{d['id']}"])]
@@ -453,7 +549,10 @@ class Controller:
                 self.promises.refund(a)
         elif kind == "pickup":
             self.promises.other(self.id, "pickup", "pickup slot from the courier", 2, "returns team")
+        elif kind == "repair":
+            self.promises.other(self.id, "repair", "visit slot from the service team", 2, "service team")
         elif kind == "replacement":
+            self.db.c.execute("UPDATE products SET stock=MAX(stock-1,0) WHERE item=?", (self.order["item"],))
             self.promises.person(self.id, "confirm the replacement dispatch date")
         return self.status(a)
 
@@ -461,9 +560,9 @@ class Controller:
         ev = [f"A{a['id']}"]
         if a["kind"] == "cancel":
             return [self.say("ACTION.cancel", ev)]
-        if a["kind"] == "pickup":
-            p = self.db.one("SELECT * FROM promises WHERE case_id=? AND about='pickup'", self.id)
-            return [self.say("ACTION.pickup", [*ev, f"P{p['id']}"], due=day(date.fromisoformat(p["due_on"])))]
+        if a["kind"] in ("pickup", "repair"):
+            p = self.db.one("SELECT * FROM promises WHERE case_id=? AND about=?", self.id, a["kind"])
+            return [self.say(f"ACTION.{a['kind']}", [*ev, f"P{p['id']}"], due=day(date.fromisoformat(p["due_on"])))]
         if a["kind"] == "replacement":
             return [self.say("ACTION.replacement", ev), self.handover_line(ev)]
         cancelled = self.db.one("SELECT 1 FROM orders WHERE id=? AND status='cancelled'", self.order["id"])
@@ -532,6 +631,10 @@ class Controller:
         if about == "earlier_promise":
             self.fact("earlier_promise", text, "customer", "stated")
             return [self.say("NO_CLAIM.promise")]
+        came = self.get("delivered")
+        w = hearing.about_warranty(text) and came and policy.warranty_until(self.order, came["value"])
+        if w:
+            return [self.say("FACT.warranty" if today <= w else "FACT.warranty_over", ["product", f"F{came['id']}"], **self.window())]
         self.learned.gap(self.id, text)
         return [self.say("DONT_KNOW")]
 

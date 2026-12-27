@@ -112,6 +112,22 @@ Meera's sneakers follow the same rule, but her last day is 7 January. So Saboot 
 4. The action is saved with a unique key before anything is sent, so money cannot move twice.
 5. Any date Saboot gives becomes a row in `promises`, with an owner and a day to check it.
 
+## When a product does not work
+
+Kabir's wifi router, order SB-10398, came on 20 October. He says *"मेरा वाईफ़ाई बार बार कट रहा है"*.
+
+| Step | Record used | What happens |
+|---|---|---|
+| 1. Which fault? | `guides`: wifi router, "internet does not work, keeps dropping, or is slow" | The model sets one field of the form to this guide's key. Only guides for his product are offered to it |
+| 2. First step | `guide_steps`: "राउटर का प्लग निकालिए, 30 सेकंड रुकिए…", RT-12 manual, page 10 | Said word for word, then "is it working now?" |
+| 3. "कुछ नहीं हुआ" | `tries`: this case, this step, worked = 0 | The next step |
+| 4. Still not working | `products`: warranty 12 months. `orders`: policy version 3, 7 days | Return window closed on 27 Oct. Warranty runs to 20 Oct 2027. Rule R-15: free repair |
+| 5. "हाँ, कर दो" | `consents`, `actions`: repair. `promises`: service team, visit time by 7 Jan | Booked only now |
+
+If the same thing happens inside the return window, step 4 gives a new one when `products.stock` is above zero, or a pickup where the policy allows money. No stock, no warranty card or an expired warranty goes to a person. The rules are R-14 to R-18 in [policy.py](../saboot/core/policy.py).
+
+**Order of steps.** `tries` counts what worked. After 3 tries a step can move ahead of one that fixes less often. Nobody rewrites the step itself.
+
 ## The return policy
 
 It is one file, [policy.json](../saboot/sim/policy.json), with one line for each kind of product:

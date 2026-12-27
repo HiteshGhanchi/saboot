@@ -58,7 +58,7 @@ def test_asking_about_the_rules_gives_the_date_for_this_order():
 
 def test_a_warranty_question_is_not_answered_with_the_return_rules():
     """Found with the real model: it calls "warranty कितनी है" a policy question and says nothing more."""
-    for text, about, want in (("इस पर warranty कितनी है?", "nothing", "DONT_KNOW"), ("ट्रिमर को पानी में धो सकते हैं", "nothing", "DONT_KNOW"), ("return कितने दिन में कर सकते हैं", "other", "RULE.returns"), ("वापसी का क्या rule है", "nothing", "RULE.returns"), ("return का courier free है क्या", "other", "DONT_KNOW")):
+    for text, about, want in (("इस पर warranty कितनी है?", "nothing", "FACT.warranty"), ("ट्रिमर को पानी में धो सकते हैं", "nothing", "DONT_KNOW"), ("return कितने दिन में कर सकते हैं", "other", "RULE.returns"), ("वापसी का क्या rule है", "nothing", "RULE.returns"), ("return का courier free है क्या", "other", "DONT_KNOW")):
         c = Call(); c.say(text, intent="policy_question", asks_to_confirm=about); assert c.last[0] == want, text
 
 
@@ -70,6 +70,11 @@ def test_every_order_belongs_to_a_customer_and_a_known_kind():
 Q, TEXT, SOURCE = "केटल पर वारंटी कितने साल की है?", "केटल पर 1 साल की कंपनी वारंटी है।", "Warranty card, page 2: kettle, 1 year company warranty from the date of delivery."
 
 
+def unknown():
+    """A shop where nobody has entered the kettle's warranty card yet, so the question is a real gap."""
+    c = Call(); c.db.c.execute("UPDATE products SET warranty_months=NULL WHERE item='kettle'"); c.c.load_order(); return c
+
+
 def learn(c, ok=1):
     id_, wrong = c.c.learned.draft("kitchen", Q, TEXT, SOURCE, "Ravi", c.db.one("SELECT id FROM gaps")["id"]); assert not wrong
     if ok is not None: c.c.learned.checked(id_, ok, "every claim is in the source", "test")
@@ -77,7 +82,7 @@ def learn(c, ok=1):
 
 
 def test_from_not_knowing_to_knowing():
-    c = Call(); c.say(Q, asks_to_confirm="other"); assert c.last == ["DONT_KNOW"]; c.say(Q, asks_to_confirm="other"); assert len(c.db.all("SELECT * FROM gaps")) == 1
+    c = unknown(); c.say(Q, asks_to_confirm="other"); assert c.last == ["DONT_KNOW"]; c.say(Q, asks_to_confirm="other"); assert len(c.db.all("SELECT * FROM gaps")) == 1
     id_ = learn(c, None); L = c.c.learned
     assert not L.approve(id_, "Ravi") and not L.topics("kitchen")          # no eval, no approval
     L.checked(id_, False, "not in the source", "test"); assert not L.approve(id_, "Ravi")
@@ -89,7 +94,7 @@ def test_from_not_knowing_to_knowing():
 
 
 def test_an_answer_that_does_not_help_is_taken_back():
-    c = Call(); c.say(Q, asks_to_confirm="other"); id_ = learn(c); c.c.learned.approve(id_, "Ravi")
+    c = unknown(); c.say(Q, asks_to_confirm="other"); id_ = learn(c); c.c.learned.approve(id_, "Ravi")
     for _ in range(2):
         c.c = type(c.c)(c.db, c.gw, order_id="SB-10482"); c.say(Q, asks_to_confirm=f"k{id_}"); assert c.last == ["KNOWN"]
         c.say("किसी इंसान से बात कराओ", intent="talk_to_human"); assert c.last == ["HANDOVER"]
@@ -98,7 +103,7 @@ def test_an_answer_that_does_not_help_is_taken_back():
 
 
 def test_the_known_answer_does_not_lose_an_open_question():
-    c = Call(); c.say(Q, asks_to_confirm="other"); id_ = learn(c); c.c.learned.approve(id_, "Ravi"); c.asked()
+    c = unknown(); c.say(Q, asks_to_confirm="other"); id_ = learn(c); c.c.learned.approve(id_, "Ravi"); c.asked()
     c.say(Q, asks_to_confirm=f"k{id_}", consent="unclear"); assert c.last == ["KNOWN", "CONSENT.refund"] and not c.actions()
 
 

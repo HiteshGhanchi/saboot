@@ -15,7 +15,7 @@ SAID = {}
 
 class Fake:
     order = A.mind.order
-    def ask(self, line, text): return ({**BASE, **SAID[text]}, "fake", 1, []) if text in SAID else (None, "none", 1, ["both down"])
+    def ask(self, line, text, topics=None): return ({**BASE, **SAID[text]}, "fake", 1, []) if text in SAID else (None, "none", 1, ["both down"])
 
 
 @pytest.fixture

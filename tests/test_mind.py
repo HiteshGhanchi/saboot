@@ -42,3 +42,15 @@ def test_groq_takes_over_when_nvidia_is_out_of_requests(monkeypatch):
     assert [s[:2] for s in seen] == [("integrate.api.nvidia.com", "Bearer NVIDIA_API_KEY"), ("api.groq.com", "Bearer GROQ_API_KEY")]
     assert label == "gpt-oss-120b" and seen[1][2]["reasoning_effort"] == "low" and "rate limit" in skipped[0]
     m.ask("बताइए", "हाँ"); assert len(seen) == 3  # NVIDIA is left alone until its wait is over
+
+
+def test_a_busy_service_gets_two_quick_tries_before_the_backup(monkeypatch):
+    monkeypatch.setattr(M, "secret", lambda name: name); monkeypatch.setattr(M.time, "sleep", lambda s: None)
+    monkeypatch.delenv("SABOOT_LLM", raising=False)
+    for refusals, tries in ((2, 3), (3, 3)):
+        seen = []
+        def answer(r):
+            seen.append(r.url.host)
+            return httpx.Response(429) if len(seen) <= refusals else httpx.Response(200, json={"choices": [{"message": {"content": FORM}}]})
+        m = M.Mind(client=httpx.Client(transport=httpx.MockTransport(answer))); move, *_ = m.ask("बताइए", "केटल टूटा आया है")
+        assert move and seen.count(seen[0]) == tries and len(seen) == refusals + 1
