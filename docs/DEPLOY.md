@@ -37,40 +37,31 @@ Open http://localhost:8080. Copy `.env.example` to `.env` and fill it in first.
 
 ## Put it on Cloud Run
 
-You need a Google Cloud project with billing on, and the `gcloud` program. Run these from the project folder.
+You need a Google Cloud project with billing on. Nothing to install: open [Cloud Shell](https://shell.cloud.google.com), Google's terminal in the browser, and run:
 
-**1. Store the keys.** Do this once for each of `GROQ_API_KEY`, `DEEPGRAM_API_KEY`, `FI_API_KEY` and `FI_SECRET_KEY`. Notepad opens; paste the key, save and close.
-
-```powershell
-notepad key.txt
+```bash
+gcloud config set project YOUR_PROJECT_ID
 ```
 
-```powershell
-gcloud secrets create GROQ_API_KEY --data-file=key.txt
+```bash
+git clone https://github.com/HiteshGhanchi/saboot && cd saboot && bash deploy/cloudrun.sh
 ```
 
-```powershell
-Remove-Item key.txt
-```
+[The script](../deploy/cloudrun.sh) asks for each key once, stores it in Google's Secret Manager, builds the container and prints the live link. Run it again to update.
 
-Save the file without an empty line at the end, or the key will not work. Then let the service read the secrets: in the Google Cloud console, give the service account Cloud Run uses the role *Secret Manager Secret Accessor*.
+`NVIDIA_API_KEY` is only for a hackathon demo with the made-up shop. Press Enter to skip it for anything else.
 
-**2. Deploy.**
-
-```powershell
-gcloud run deploy saboot --source . --region asia-south1 --allow-unauthenticated --cpu 2 --memory 2Gi --cpu-boost --min-instances 0 --max-instances 1 --concurrency 40 --timeout 3600 --set-secrets "GROQ_API_KEY=GROQ_API_KEY:latest,DEEPGRAM_API_KEY=DEEPGRAM_API_KEY:latest,FI_API_KEY=FI_API_KEY:latest,FI_SECRET_KEY=FI_SECRET_KEY:latest"
-```
-
-**Tested on a laptop, not on Cloud Run yet:** the image is 914 MB, starts in about 8 seconds and used about 360 MB of memory when limited to 2 processors and 2 GB. Two spoken calls worked from end to end, with the first sound 1.9 to 3.5 seconds after the customer stopped. The daily model limit was used up, so those calls were handed to a person.
+**Tested on a laptop on 27 December 2026, with 2 processors and 2 GB:** the image is 915 MB and used about 360 MB of memory. Two spoken calls at the same time gave the right answers, with the first sound 3.4 to 4.3 seconds after the customer stopped.
 
 **Why these settings**
 
 - `--max-instances 1`: visitors' demo shops live in one server's memory. Two servers would not see each other's calls. This is the main limit of this version.
 - `SABOOT_THREADS=1` (already in the image): with six threads on two processors, the voice took 4.8 seconds for a line that now takes 0.5.
 - `--timeout 3600`: the default ends calls after 5 minutes.
-- `--min-instances 0`: costs nothing while idle, but the first visitor waits for it to start. Set it to 1 on judging day.
+- `--no-cpu-throttling`: keeps the processor on between requests, so the voice can load and traces are sent.
+- `--min-instances 0`: it stops when nobody has used it for a while, so it costs nothing then, but the next visitor waits for it to start. Set it to 1 on judging day.
 
-**3. Check it.** Open the link, start a call and say "मेरा केटल टूटा है". Then find the trace in Future AGI.
+**Check it.** Open the link, start a call and say "मेरा केटल टूटा है". Then find the trace in Future AGI.
 
 **To take it down:** `gcloud run services delete saboot --region asia-south1`
 
