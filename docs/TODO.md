@@ -6,7 +6,7 @@ Updated 27 December 2026. Times are Indian time.
 |---|---|---|
 | 31 Dec | Watch both videos once with sound. They are in [docs/video](video) and linked from the README | You |
 | 3 Jan | Talk to it yourself (below), and call it from your phone ([PHONE.md](PHONE.md)) | You |
-| 6 Jan | Submit. The text is in [SUBMISSION.md](SUBMISSION.md) | You |
+| Done | Submitted on 27 December. It can be edited until the deadline. The text is in [SUBMISSION.md](SUBMISSION.md) | |
 | **7 Jan, 11:59 PM** | Submissions close | |
 | 9 to 10 Jan | Round 1: walk a mentor through it | You |
 | 16 Jan | Final round | |

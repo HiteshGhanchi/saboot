@@ -1,6 +1,6 @@
 # Saboot
 
-A Hinglish customer support voice agent that only says what it can prove. It handles order tracking, late and missing parcels, damaged or wrong items, returns, cancellations, refunds, replacements, payment problems, invoices, address changes, policy questions, and handover to a person.
+A Hinglish customer support voice agent that only says what it can prove. It fixes products that do not work step by step, or gets them replaced or repaired. It also handles order tracking, late and missing parcels, damaged or wrong items, returns, cancellations, refunds, replacements, payment problems, invoices, address changes, policy questions, and handover to a person.
 
 **The language model never writes a sentence the customer hears.** It fills in a small form about what the customer said. Plain code decides what happens, and every claim must point to a record.
 
