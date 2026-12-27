@@ -14,7 +14,9 @@ For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do:
 
 **[▶ Watch the video with sound, 3 min](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)** or [one call uncut, 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4).
 
-**See it:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. Press **Call support**: the jeans, sneakers and smart watch calls play with sound. The replies come from the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
+**Talk to it:** https://saboot.3-111-115-131.sslip.io/shop. Pick an order, press **Call support**, allow the microphone and speak in Hinglish. Each visitor gets their own demo shop. It runs on one small AWS server for the hackathon.
+
+**Or just watch and listen:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. Press **Call support**: the jeans, sneakers and smart watch calls play with sound. The replies come from the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
 
 ## Run it (Windows)
 

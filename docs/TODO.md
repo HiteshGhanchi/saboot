@@ -23,7 +23,7 @@ Updated 27 December 2026. Times are Indian time.
 | Return rules | 36 of 36 new sentences right with the real model ([POLICY.md](../evals/POLICY.md)) |
 | Teaching new answers | Done and filmed: a wrong answer stopped by Future AGI, the right one used on the next call |
 | Comparison: the model speaking freely against Saboot | Run. Both do well, so do not claim Saboot is more truthful |
-| Container for the cloud | Built and tested on a laptop, **not deployed** |
+| Live link | On one small AWS server: https://saboot.3-111-115-131.sslip.io. Tested with spoken calls from a computer voice |
 
 **To run the evals again:** `.venv\Scripts\python evals/ready.py`. It costs 1 of the 2,000 free credits for each new eval, and finished ones are not paid for twice. `evals/daily.py` plays the calls again without using credits.
 
@@ -46,9 +46,12 @@ Start it, open http://localhost:8000/shop, pick the **kettle** and press Call su
 - [ ] "कल तक आ जाएगा ना?" gets a no, and 14 January
 - [ ] In http://localhost:8000/console the case is there, and a reply from you reaches the customer
 
-## Optional: a public link
+## The live link
 
-Not required. Follow [DEPLOY.md](DEPLOY.md). It needs an AWS or Google Cloud account and a small paid Groq balance, because the free limit runs out after about 12 calls.
+- [ ] Before 9 January: make one call on it, and check that Nemotron answered
+- [ ] After the final: delete the server with `bash deploy/ec2.sh delete`, and take the link out of the README. It costs about $0.72 a day until then
+
+How it was set up: [DEPLOY.md](DEPLOY.md). It uses free model services. If both reach their limit, callers go to a person.
 
 ## Known limits, in case judges ask
 

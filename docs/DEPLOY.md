@@ -57,7 +57,9 @@ A new AWS account may not have CloudShell yet. Then install the [AWS CLI](https:
 
 **To take it down, and stop paying:** `bash deploy/ec2.sh delete`
 
-**Tested on a laptop on 27 December 2026** with 2 processors and 1.5 GB, behind Caddy with https: a two-turn spoken call gave the right answers and used about 420 MB of memory. The AWS steps themselves need an account and are checked when it is deployed.
+**Tested on a laptop on 27 December 2026** with 2 processors and 1.5 GB, behind Caddy with https: a two-turn spoken call gave the right answers and used about 420 MB of memory. 
+
+**Deployed the same day** at https://saboot.3-111-115-131.sslip.io, in about 4 minutes. Three spoken calls over the internet gave the right answers, two of them at the same time, with the first sound 2.8 to 4.3 seconds after the customer stopped. The customer was a computer voice.
 
 ## Or on Google Cloud Run
 
