@@ -146,7 +146,7 @@ It is one file, [policy.json](../saboot/sim/policy.json), with one line for each
 - **A broken or wrong item is never refused by the machine.** If it is reported late, a person decides.
 - **A refund or replacement above ₹2,000 goes to a person.** So does anything the rules do not cover.
 
-These are our demo shop's own rules, shaped like the public policies of large Indian shops. They are not Amazon's or any real shop's. On 36 new sentences about them, the real model and this code gave the right answer 36 times and never a wrong yes: [POLICY.md](../evals/POLICY.md).
+These are our demo shop's own rules, shaped like the public policies of large Indian shops. They are not Amazon's or any real shop's. On 36 sentences about them, the real model and this code gave the right answer 35 times and never a wrong yes: [POLICY.md](../evals/POLICY.md).
 
 ## How it gets better
 

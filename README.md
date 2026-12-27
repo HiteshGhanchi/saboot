@@ -78,7 +78,7 @@ Ask to return the jeans and Saboot says "एक मिनट, मैं आप�
 
 The demo database holds 4 customers and 18 orders ([saboot/sim/seed.py](saboot/sim/seed.py)), and for 11 products the model, warranty, stock and help steps ([saboot/sim/company.json](saboot/sim/company.json)). The rules are in [saboot/sim/policy.json](saboot/sim/policy.json): a window for each kind of product, and whether it allows a refund, only a replacement, or no return for a change of mind. They are our demo shop's own rules, shaped like the public return policies of large Indian shops. They are not any real shop's policy.
 
-With the real model, Saboot gave the right answer on 36 of 36 new sentences about these rules: [evals/POLICY.md](evals/POLICY.md).
+With the real model, Saboot gave the right answer on 35 of 36 sentences about these rules, and never a wrong yes: [evals/POLICY.md](evals/POLICY.md). The miss: a vague "ईयरबड्स ख़राब हैं" got the steps for "no sound".
 
 ## When a product does not work
 

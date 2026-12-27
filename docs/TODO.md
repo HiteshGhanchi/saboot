@@ -21,10 +21,10 @@ Updated 27 December 2026. Times are Indian time.
 | Phone calls | Code done and tested with an imitation of the phone companies. **No call from a real phone yet** |
 | Tracing and hosted evals | Working with Future AGI. Four evals of the comparison have no answer yet because of its rate limit |
 | 20 test calls | 20 of 20 with the real model, played again on 27 December with the new return rules. The Future AGI scores in RESULTS.md are from the run before that |
-| Return rules | 36 of 36 new sentences right with the real model ([POLICY.md](../evals/POLICY.md)) |
+| Return rules | 35 of 36 sentences right with the real model, and never a wrong yes ([POLICY.md](../evals/POLICY.md)) |
 | Teaching new answers | Done and filmed: a wrong answer stopped by Future AGI, the right one used on the next call |
 | Comparison: the model speaking freely against Saboot | Run. Both do well, so do not claim Saboot is more truthful |
-| Live link | On one small AWS server: https://saboot.3-111-115-131.sslip.io. Tested with spoken calls from a computer voice |
+| Live link | On one small AWS server: https://saboot.3-111-115-131.sslip.io. Tested with spoken calls from a computer voice, the last two on 27 December with the help steps |
 
 **To run the evals again:** `.venv\Scripts\python evals/ready.py`. It costs 1 of the 2,000 free credits for each new eval, and finished ones are not paid for twice. `evals/daily.py` plays the calls again without using credits.
 
