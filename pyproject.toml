@@ -13,6 +13,7 @@ include = ["saboot*"]
 
 [tool.setuptools.package-data]
 "saboot.api" = ["*.html", "static/*"]
+"saboot.sim" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

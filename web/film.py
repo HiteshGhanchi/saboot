@@ -3,7 +3,8 @@
 A computer voice plays the customer into the page's microphone. Everything else is the real thing: the page, listening, the model,
 the decision and the voice. Nothing is cut or sped up here. Needs Chrome, and the server running with voice on.
 
-SABOOT_AT=127.0.0.1:8000 python web/film.py call|console OUT_FOLDER
+SABOOT_AT=127.0.0.1:8000 python web/film.py OUT_FOLDER late intime ask teach again kettle
+teach asks Future AGI for two verdicts, which uses about 2 credits.
 web/tell.py turns the scenes into the video."""
 import asyncio, base64, contextlib, io, json, os, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
@@ -13,7 +14,22 @@ from live_call import voice
 
 URL, PORT = os.environ.get("SABOOT_AT", "127.0.0.1:8000"), int(os.environ.get("FILM_PORT", 9333))
 CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
-LINES = ["हेलो, मेरा केटल टूटा हुआ आया है।", "PHOTO", "मुझे पैसे वापस चाहिए।", "हाँ, भेज दो।", "कल तक आ जाएगा ना?", "मुझे किसी इंसान से बात करनी है।"]
+# customer, order, what they say
+CALLS = {
+    "late": ("C-102", "SB-10470", ["ये जींस मुझे पसंद नहीं आई, वापस करनी है।", "दो दिन ही तो लेट हूँ, कर दो ना।"]),
+    "intime": ("C-103", "SB-10479", ["मेरे जूते टाइट हैं, वापस करने हैं।", "हाँ, कर दो।"]),
+    "ask": ("C-102", "SB-10484", ["इस घड़ी पर वारंटी कितनी है?"]),
+    "again": ("C-102", "SB-10484", ["मेरी घड़ी की गारंटी कितने साल की है?"]),
+    "kettle": ("C-101", "SB-10482", ["हेलो, मेरा केटल टूटा हुआ आया है।", "PHOTO", "मुझे पैसे वापस चाहिए।", "हाँ, भेज दो।", "कल तक आ जाएगा ना?"]),
+}
+SOURCE = "Warranty card, page 2: smart watch, 1 year company warranty from the date of delivery."
+DRAFTS = ["घड़ी पर 2 साल की कंपनी वारंटी है।", "घड़ी पर डिलीवरी के दिन से 1 साल की कंपनी वारंटी है।"]  # the first is wrong on purpose. It gets past the number check because of "page 2"
+
+# A pointer, so a viewer can see what is pressed
+HAND = """(()=>{const h=document.createElement("div");h.id="hand";h.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 2l14 11-6.500.800L16 21l-3 1.300-3.300-7L5 19z" fill="#fff" stroke="#0f0724" stroke-width="1.500"/></svg>';
+Object.assign(h.style,{position:"fixed",left:"760px",top:"820px",zIndex:99999,pointerEvents:"none",transition:"left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),scale .12s"});document.body.append(h);
+window.__press=async find=>{let e=find();const z=+document.documentElement.style.zoom||1;let r=e.getBoundingClientRect();if(r.bottom>innerHeight-40||r.top<0){e.scrollIntoView({block:"center",behavior:"smooth"});await new Promise(r=>setTimeout(r,700));r=e.getBoundingClientRect()}h.style.left=(r.left+r.width/2)/z+"px";h.style.top=(r.top+r.height/2)/z+"px";await new Promise(r=>setTimeout(r,800));h.style.scale=.8;await new Promise(r=>setTimeout(r,130));h.style.scale=1;find().click()};
+window.__type=async(e,t)=>{e.focus();e.value="";const n=Math.max(1,Math.ceil(t.length/45));for(let i=0;i<t.length;i+=n){e.value=t.slice(0,i+n);await new Promise(r=>setTimeout(r,28))}}})()"""
 
 # The page's microphone becomes a line we can play clips into, and every sound the page plays is noted with its time.
 HOOK = """(()=>{const log=window.__sounds=[];let mc,md;
@@ -52,11 +68,11 @@ class Page:
 
     async def until(self, code, limit=30):
         end = time.time() + limit
-        while not await self.js(code):
+        while not await self.js(f"!!({code})"):
             if time.time() > end: raise TimeoutError(code)
             await asyncio.sleep(.1)
 
-    async def film(self): await self.do("Page.startScreencast", format="jpeg", quality=92, maxWidth=2400, maxHeight=1350)
+    async def film(self, still=False): await self.do("Page.startScreencast", format="jpeg", quality=92, maxWidth=2400, maxHeight=1350, everyNthFrame=1 if still else 2)
 
     async def glide(self, to, seconds, box="document.scrollingElement"):
         """Scrolls smoothly, the way a hand would."""
@@ -79,30 +95,44 @@ async def chrome(out, port, w, h):
         finally: app.terminate(); app.wait(10)
 
 
-async def shoot(scene, out, lines=LINES):
+async def teach(p, mark):
+    """A person writes a wrong answer, Future AGI stops it, they correct it, it passes, they approve it."""
+    btn = lambda t: f"[...document.querySelectorAll('#d button')].find(b=>b.textContent=='{t}')"; field = lambda i: f"document.querySelectorAll('#d form input,#d form textarea,#d form select')[{i}]"
+    await p.js("localStorage.staff='Ravi';__press(()=>$('teach'))"); await p.until(btn("Answer it")); await asyncio.sleep(1.2); mark("gap")
+    for n, draft in enumerate(DRAFTS):
+        if n: await p.js("window.scrollTo({top:0,behavior:'smooth'})"); await asyncio.sleep(.6)
+        await p.js(f"__press(()=>{btn('Answer it')})"); mark(f"write {n}")
+        for i, t in ((0, "घड़ी पर वारंटी कितने साल की है?"), (1, draft), (2, SOURCE)): await p.js(f"__type({field(i)},{json.dumps(t)})")
+        await p.js(f"{field(4)}.value='Ravi'"); await asyncio.sleep(.7); await p.js(f"__press(()=>{btn('Save as draft')})"); await p.until(btn("Check with Future AGI")); await asyncio.sleep(1.2)
+        mark(f"check {n}"); await p.js(f"__press(()=>{btn('Check with Future AGI')})"); await p.until("!" + btn("Working"), 90); await asyncio.sleep(.4)
+        mark(f"verdict {n}: " + await p.js("document.querySelector('#d .steps').parentElement.textContent")); await asyncio.sleep(3)
+    await p.until(btn("Approve"), 3); await p.js(f"__press(()=>{btn('Approve')})"); await p.until(btn("Take it back")); mark("approved"); await asyncio.sleep(3)
+
+
+async def shoot(scene, out):
+    who, order, lines = CALLS.get(scene, (0, 0, []))
     out.mkdir(parents=True, exist_ok=True); marks = []; mark = lambda what: (marks.append((time.time(), what)), print(f"{time.time() - marks[0][0]:6.1f}  {what}", flush=True))
-    clips = {t: base64.b64encode(wav(t)).decode() for t in lines if t != "PHOTO"} if scene == "call" else {}
+    clips = {t: base64.b64encode(wav(t)).decode() for t in lines if t != "PHOTO"}
     async with chrome(out, PORT, 2400, 1350) as p:  # the page at 1600 by 900, drawn 1.5 times larger so the video can move in close
-        await p.do("Page.addScriptToEvaluateOnNewDocument", source=HOOK + ";addEventListener('DOMContentLoaded',()=>document.documentElement.style.zoom=1.5)")
+        await p.do("Page.addScriptToEvaluateOnNewDocument", source=HOOK + ";addEventListener('DOMContentLoaded',()=>{document.documentElement.style.zoom=1.5;" + HAND + "})")
         go = lambda path: p.do("Page.navigate", url=f"http://{URL}{path}")
         case, sounds = None, []
-        if scene == "call":
-            await go("/shop"); await p.until("document.querySelectorAll('#orders button').length>0"); await p.film(); mark("shop"); await asyncio.sleep(1)
-            await p.js("[...document.querySelectorAll('#orders button')].find(b=>b.textContent.includes('SB-10482')).click()"); await asyncio.sleep(.7)
-            await p.js("$('call').click()"); mark("call")
+        if scene in CALLS:
+            await go("/shop"); await p.until("document.querySelectorAll('#orders button').length>0"); await p.js(f"$('me').value='{who}';$('me').onchange({{target:$('me')}})"); await asyncio.sleep(.6); await p.film(); mark("shop"); await asyncio.sleep(1)
+            await p.js(f"__press(()=>[...document.querySelectorAll('#orders button')].find(b=>b.textContent.includes('{order}')))"); await asyncio.sleep(1.2)
+            await p.js("__press(()=>$('call'))"); mark("call")
             quiet = "document.querySelectorAll('.a').length>%d&&!now&&!queue.length&&gone==0&&$('state').textContent=='Listening'"
             await p.until(quiet % 0)
             for t in lines:
                 await asyncio.sleep(.4); said = await p.js("document.querySelectorAll('.a').length"); mark(t)
-                if t == "PHOTO": await p.js("$('sample').click()")
+                if t == "PHOTO": await p.js("__press(()=>$('sample'))")
                 else: await asyncio.sleep(await p.js(f"__say('{clips[t]}')"))
                 await p.until(quiet % said, 40)
                 mark("  -> " + " | ".join(await p.js(f"[...document.querySelectorAll('.a')].slice({said}).map(e=>e.firstChild.textContent)")))
                 print("       ", (await p.js("$('behind').textContent")).replace("\n", " · ")[:400], flush=True)
-            await asyncio.sleep(1.5); case = await p.js("cs.case_id"); sounds = await p.js("window.__sounds")
-        if scene == "console":
-            await go("/console"); await p.until("document.querySelectorAll('#list button').length>0"); await p.js("document.querySelector('#list button').click()"); await asyncio.sleep(1)
-            await p.film(); mark("console"); await asyncio.sleep(6); await p.glide("700", 3); await asyncio.sleep(4)
+            await asyncio.sleep(2.5); case = await p.js("cs.case_id"); sounds = await p.js("window.__sounds")
+        if scene == "teach":
+            await go("/console"); await p.until("document.querySelectorAll('#list button').length>0"); await asyncio.sleep(.5); await p.film(still=True); mark("console"); await asyncio.sleep(1); await teach(p, mark)
         mark("end"); await p.do("Page.stopScreencast")
         (out / "take.json").write_text(json.dumps(dict(case=case, marks=marks, shots=p.shots, sounds=sounds, errors=p.errors), ensure_ascii=False), encoding="utf-8")
         print(len(p.shots), "pictures,", len(sounds), "sounds, errors:", p.errors, flush=True)
@@ -112,4 +142,5 @@ def wav(text):
     b = io.BytesIO(); import numpy as np; sf.write(b, np.frombuffer(voice(text), "<i2"), 16000, format="WAV"); return b.getvalue()
 
 
-if __name__ == "__main__": asyncio.run(shoot(sys.argv[1], Path(sys.argv[2])))
+if __name__ == "__main__":
+    for s in sys.argv[2:]: asyncio.run(shoot(s, Path(sys.argv[1]) / s))

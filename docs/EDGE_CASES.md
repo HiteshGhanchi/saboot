@@ -1,6 +1,6 @@
 # How Saboot could fail, and what we decided
 
-_25 Dec 2026. This attacks version 1 of the plan. The resulting design is in [ARCHITECTURE.md](ARCHITECTURE.md)._
+_25 Dec 2026. This attacks version 1 of the plan. The resulting design is in [DESIGN.md](DESIGN.md)._
 
 ## The result that changed the design
 
@@ -81,7 +81,7 @@ A husband and wife call at the same time. Or a staff member refunds from the das
 ### 14. "Kal" means both yesterday and tomorrow
 So does "parso", for two days either way. "Dhaai sau" is 250. "Refund **nahi** chahiye, replacement chahiye" becomes the opposite if one word is missed.
 
-**Decision:** code converts Hindi numbers and dates and uses verb tense for "kal". If still unclear, the agent asks with a calendar date. Every amount or date that affects a decision is read back and needs a clear "haan, sahi hai". A corrected value is read back again. See [Hearing an amount or a date](ARCHITECTURE.md#hearing-an-amount-or-a-date).
+**Decision:** code converts Hindi numbers and dates and uses verb tense for "kal". If still unclear, the agent asks with a calendar date. Every amount or date that affects a decision is read back and needs a clear "haan, sahi hai". A corrected value is read back again. See [Hearing an amount or a date](DESIGN.md#hearing-an-amount-or-a-date).
 
 ### 15. The law is stricter than the shop
 Version 1's example refunded damaged goods only within 7 days. The E-Commerce Rules, 2020 say sellers shall not refuse a refund for defective goods. A shop policy that says otherwise should not be enforced by a machine.

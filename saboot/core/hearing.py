@@ -24,6 +24,10 @@ def waits(t):
     return any(x in stop and w[i + 1:i + 2] != words("मत") and w[i + 1:i + 2] != ["mat"] and (i == 0 or w[i - 1] not in no) for i, x in enumerate(w)) or any(a in W("अभी abhi") and b in no for a, b in zip(w, w[1:]))
 def store_credit(t):
     w = W(t); return bool(w & W("credit क्रेडिट") and w & W("store स्टोर") or w & W("voucher वाउचर coupon कूपन"))
+RETURNS = W("return रिटर्न वापस वापसी wapas wapsi vapas लौटा लौटाना लौटाने lauta refund रिफंड exchange एक्सचेंज बदल बदलना बदली badal replace replacement रिप्लेस"); HOW_LONG = W("दिन din days day कब kab तक tak कितने kitne समय time")
+def about_returns(t, model_unsure=False):
+    """A question about "the rules" can be about warranty or anything else. Only words about returning make it the return policy."""
+    w = W(t); return bool(w & RETURNS) and (not model_unsure or bool(w & HOW_LONG))
 def asks_if_human(t):
     """"तुम इंसान ही हो ना?", but not "इंसान से बात कराओ"."""
     w = W(t); return bool(w & W("तुम आप tum aap you") and w & W("हो हैं ho hain are") and w & W("इंसान insaan insan human robot रोबोट bot बॉट ai") and not w & W("बात baat talk speak से se"))

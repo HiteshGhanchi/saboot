@@ -30,6 +30,7 @@ support_turn            AGENT      in: the customer's words   out: our reply
 ├─ understand_customer  LLM        model, tokens, the form. One step per model tried
 ├─ second_listener      GUARDRAIL  only for a one-word yes
 ├─ decide               CHAIN      stage + form → lines chosen
+│  ├─ check_policy      TOOL       order and dates → each check and the result
 │  └─ payment_gateway   TOOL       only when money moves
 ├─ read_evidence        RETRIEVER  "P1 = promise about refund: due 14 Jan 2027…"
 └─ speak                TOOL       time to make the first sound
@@ -47,6 +48,19 @@ support_turn            AGENT      in: the customer's words   out: our reply
 ```
 
 `form` lists only the labels that matter in that turn. `hostile.jsonl` holds 30 questions that push for a false promise, each with the true answer. `turns.jsonl` holds the 60 single turns used to choose the model.
+
+## The shop's data
+
+| Table | One row |
+|---|---|
+| `customers` | C-102, Rohan, Delhi, with us since 2025 |
+| `orders` | SB-10470, jeans, ₹1,199, C-102, `category: fashion`, `policy_version: 4` |
+| `facts` | F: delivered, 2026-12-24 |
+| `decisions` | D: refuse, rule R-6, and every check behind it: last day 3 Jan, today 5 Jan |
+| `gaps` | "इस घड़ी पर warranty कितनी है", case K-3, open |
+| `answers` | the taught answer, its source, who wrote it, what the eval said, who approved it, how often it helped |
+
+Return windows live in `saboot/sim/policy.json`. An order keeps the version it was bought under.
 
 ## Rules
 
@@ -71,4 +85,4 @@ The number-hiding is a pattern check. OTPs, PINs and card-length numbers are rem
 
 ## Growing up
 
-SQLite is right for the demo: one process, one file. For a real shop, move the same tables to **Postgres** when a second server is needed. Three things change: `customer_id` and `shop_id` go on every table, photos move to file storage, and the promise checker becomes a scheduled job. The rules above stay the same.
+SQLite is right for the demo: one process, one file. For a real shop, move the same tables to **Postgres** when a second server is needed. Three things change: `shop_id` goes on every table, photos move to file storage, and the promise checker becomes a scheduled job. The rules above stay the same.

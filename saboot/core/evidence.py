@@ -3,7 +3,7 @@ import json
 from datetime import date
 
 from .numbers import day, rupees
-from .policy import VERSIONS
+from .policy import in_words
 
 
 def _d(iso):
@@ -21,7 +21,7 @@ def record(db, order, id_):
         if kind == "D":
             d = db.one("SELECT * FROM decisions WHERE id=?", n)
             opts = ", ".join(o["kind"] + (" of " + rupees(o["paise"])[1] if o.get("paise") else "") for o in json.loads(d["options"]))
-            return f"decision: {d['outcome']} under rule {d['rule']}; allowed: {opts or 'nothing automatic'}; change-of-mind returns within {VERSIONS[d['policy_version']]['return_days']} days"
+            return f"decision: {d['outcome']} under rule {d['rule']}; allowed: {opts or 'nothing automatic'}; {in_words(order)}" + "; checked: " + ", ".join(f"{c['what'].lower()} {c['value']}" for c in json.loads(d['checks'] or '[]'))
         if kind == "A":
             a = db.one("SELECT * FROM actions WHERE id=?", n)
             return f"{a['kind']}{' of ' + rupees(a['paise'])[1] if a['paise'] else ''}: {a['state']}" + (f", gateway reference {a['gateway_ref']}" if a["gateway_ref"] else "") + (f", bank reference {a['bank_ref']}" if a["bank_ref"] else "")
@@ -30,13 +30,16 @@ def record(db, order, id_):
             return f"promise about {p['about']}: due {_d(p['due_on'])}, checked {_d(p['check_on'])}, basis {p['basis']}, owner {p['owner']}"
         h = db.one("SELECT * FROM heard_values WHERE id=?", n)
         return f"amount heard from the customer: {rupees(int(h['value']))[1]} ({h['state']})"
+    if kind == "K" and n.isdigit():
+        a = db.one("SELECT * FROM answers WHERE id=?", int(n))
+        return f"answer approved by {a['approved_by']} to “{a['question']}”: {a['text']} Source: {a['source']}"
     if id_.startswith("PAY-"):
         p = db.one("SELECT * FROM payments WHERE id=?", id_)
         return f"payment {id_}: {rupees(p['paise'])[1]}, {p['state']}"
     if id_ == "orders.eta":
         return f"estimated delivery: {_d(order['eta'])}"
     if id_.startswith("policy v"):
-        return f"{id_}: change-of-mind returns within {VERSIONS[order['policy_version']]['return_days']} days of delivery; damaged or wrong items get a refund or a replacement"
+        return in_words(order)
     if id_.startswith("gateway:"):
         return id_ + f"; today is {_d(db.now())}"
     return {"system": "the language model could not be reached", "customer request": "the customer asked for this", "orders.payment": "this order is cash on delivery", "actions: none": "no refund or replacement has been requested for this order"}.get(id_, id_)

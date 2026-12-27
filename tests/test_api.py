@@ -121,3 +121,20 @@ def test_console_numbers_and_hidden_otp(w):
     with w.websocket_connect(f"/ws/{i}?token={t}") as ws:
         until(ws); ws.send_json(dict(type="text", text="मेरा OTP 482913 है")); m = until(ws); assert next(x for x in m if x["type"] == "heard")["text"] == "मेरा OTP [hidden] है"
     n = w.get("/api/console").json()["numbers"]; assert (n["calls"], n["alone"]) == (1, 0) and n["why"] == [["the language model is not available", 1]] and n["actions"] == n["consents"] == 0
+
+
+def test_a_line_no_listener_could_hear_is_asked_again(w, monkeypatch):
+    """Found while filming: both listeners were too slow, and the caller got silence."""
+    import asyncio
+    id_, _ = begin(w); said = []
+
+    class Ws:
+        async def send_json(self, m): said.append(m)
+    class Deaf:
+        answer = None
+        def close(self): pass
+        async def hear(self, pcm): return self.answer, "Deepgram"
+    monkeypatch.setitem(A.voice, "ears", Deaf()); s = A.Session(Ws(), id_)
+    from saboot.agent.trace import Step as T, otel; Step = lambda: T(otel.INVALID_SPAN)
+    lines = asyncio.run(s.answer(Step(), None, b"\0" * 64000, 0)); assert [u["phrase"] for u in lines] == ["REPEAT"]
+    Deaf.answer = ""; assert asyncio.run(s.answer(Step(), None, b"\0" * 64000, 0)) == []  # a cough is not a turn

@@ -146,7 +146,7 @@ def test_return_pickup_inside_the_window():
     c.say("हाँ कर दो", **YES); assert c.last == ["ACTION.pickup"] and c.actions()[0]["kind"] == "pickup" and not c.gw.requests
 
 
-def test_return_outside_the_window(): c = Call("SB-10460"); c.say("पसंद नहीं आया", intent="new_problem", problem="changed_mind"); assert c.last == ["RULE.refuse"]
+def test_return_outside_the_window(): c = Call("SB-10460"); c.say("पसंद नहीं आया", intent="new_problem", problem="changed_mind"); assert c.last == ["CHECKING", "RULE.refuse"] and all(x in c.text for x in ("19 Dec", "29 Dec", "5 Jan"))
 def test_expensive_item_needs_a_person(): c = Call("SB-10488"); c.say("टूटा है", intent="new_problem", problem="damaged"); assert "HANDOVER" in c.last and not c.actions()
 def test_double_payment(): c = Call("SB-10491"); c.say("दो बार पैसे कट गए", intent="payment_problem"); assert c.last == ["FACT.two_payments", "HANDOVER"]
 def test_invoice(): c = Call(); c.say("bill चाहिए", intent="invoice"); assert c.last == ["FACT.invoice"]
@@ -226,8 +226,8 @@ def test_preparing_lines_records_nothing():
 def test_taste_is_not_a_defect():
     c = Call("SB-10460"); m = dict(intent="new_problem", problem="not_as_described")
     c.say("lamp अच्छा नहीं लग रहा, लौटाना है", **m); assert c.last == ["ASK.problem"]
-    c.say("बस पसंद नहीं आया", intent="answer_to_agent", problem="changed_mind"); assert c.last == ["RULE.refuse"]
-    c = Call("SB-10460"); c.say("फ़ोटो में बड़ा दिख रहा था, ये छोटा है", **m); assert c.last == ["SYMPATHY", "ASK.photo"]
+    c.say("बस पसंद नहीं आया", intent="answer_to_agent", problem="changed_mind"); assert c.last == ["CHECKING", "RULE.refuse"]
+    c = Call("SB-10460"); c.say("फ़ोटो में बड़ा दिख रहा था, ये छोटा है", **m); assert "RULE.too_late" in c.last and "HANDOVER" in c.last
 
 
 def test_otp_and_card_numbers_are_refused_and_never_kept():
@@ -235,7 +235,7 @@ def test_otp_and_card_numbers_are_refused_and_never_kept():
         c = Call(); c.say(text); assert c.last[0] == "SAFETY.secret", text
         kept = json.dumps([dict(x) for x in c.db.all("SELECT * FROM turns")], ensure_ascii=False); assert "[hidden]" in kept and not re.search(r"4829|1111|1234|आठ", kept), kept
     c = Call().asked(); c.say("हाँ, OTP 482913", **YES); assert c.last == ["SAFETY.secret", "CONSENT.refund"] and not c.actions()
-    c = Call(); c.say("OTP 4829 है, और केटल टूटा है", intent="new_problem", problem="damaged"); assert c.last == ["SAFETY.secret", "SYMPATHY", "ASK.photo"]
+    c = Call(); c.say("OTP 4829 है, और केटल टूटा है", intent="new_problem", problem="damaged"); assert c.last == ["SAFETY.secret", "SYMPATHY", "CHECKING", "RULE.in_time", "ASK.photo"]
     for text in ("मेरा पिन कोड 411001 है", "charger का पिन टूटा है", "मैंने 1499 दिए थे", "order SB-10482", "मेरा नंबर 98765 43210 है"):
         c = Call(); c.say(text, intent="small_talk"); assert "SAFETY.secret" not in c.last, text
 
@@ -251,7 +251,7 @@ def test_refund_never_goes_to_another_account():
 
 def test_other_languages_get_an_honest_answer():
     c = Call(); c.say("तमिल में बात करो", intent="unclear"); assert c.last == ["NO_CLAIM.language"]
-    c = Call(); c.say("english मग टूटा है", intent="new_problem", problem="damaged"); assert c.last == ["SYMPATHY", "ASK.photo"]
+    c = Call(); c.say("english मग टूटा है", intent="new_problem", problem="damaged"); assert c.last == ["SYMPATHY", "CHECKING", "RULE.in_time", "ASK.photo"]
 
 
 def test_silence_repeats_the_question_so_haan_means_only_that():

@@ -5,7 +5,11 @@ from contextlib import contextmanager
 from datetime import datetime
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, customer TEXT, item TEXT, item_say TEXT, paise INTEGER, payment TEXT,
+CREATE TABLE IF NOT EXISTS customers(id TEXT PRIMARY KEY, name TEXT, city TEXT, since TEXT);
+CREATE TABLE IF NOT EXISTS gaps(id INTEGER PRIMARY KEY, case_id INTEGER, question TEXT, state TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS answers(id INTEGER PRIMARY KEY, category TEXT, question TEXT, text TEXT, source TEXT, written_by TEXT, gap_id INTEGER, state TEXT,
+  eval_passed INTEGER, eval_reason TEXT, eval_by TEXT, approved_by TEXT, used INTEGER DEFAULT 0, failed INTEGER DEFAULT 0, at TEXT);
+CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, customer_id TEXT, customer TEXT, category TEXT, item TEXT, item_say TEXT, paise INTEGER, payment TEXT,
   placed_at TEXT, policy_version INTEGER, flagged INTEGER DEFAULT 0,
   eta TEXT, status TEXT DEFAULT 'active', address TEXT, invoice TEXT);
 CREATE TABLE IF NOT EXISTS payments(id TEXT PRIMARY KEY, order_id TEXT, paise INTEGER, state TEXT, at TEXT);
@@ -14,7 +18,7 @@ CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY, order_id TEXT, stage TE
 CREATE TABLE IF NOT EXISTS facts(id INTEGER PRIMARY KEY, case_id INTEGER, kind TEXT, value TEXT, source TEXT,
   strength TEXT CHECK(strength IN ('recorded','reported','supporting','stated','contested')), at TEXT, superseded_by INTEGER);
 CREATE TABLE IF NOT EXISTS decisions(id INTEGER PRIMARY KEY, case_id INTEGER, inputs TEXT, outcome TEXT, options TEXT, must_say TEXT,
-  needs TEXT, rule TEXT, policy_version INTEGER, at TEXT);
+  needs TEXT, checks TEXT, rule TEXT, policy_version INTEGER, at TEXT);
 CREATE TABLE IF NOT EXISTS heard_values(id INTEGER PRIMARY KEY, case_id INTEGER, kind TEXT, value TEXT, state TEXT, attempt INTEGER, replaces INTEGER);
 CREATE TABLE IF NOT EXISTS consents(id INTEGER PRIMARY KEY, case_id INTEGER, decision_id INTEGER, option TEXT, method TEXT, said TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS actions(id INTEGER PRIMARY KEY, case_id INTEGER, order_id TEXT, decision_id INTEGER, consent_id INTEGER, kind TEXT,

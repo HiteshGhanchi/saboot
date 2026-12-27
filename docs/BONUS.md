@@ -2,9 +2,21 @@
 
 The guide gives up to 10 extra points for tracing and evals "used during the build, shown in the demo". It asks for three things.
 
+Future AGI is not only used for testing here. It also decides what Saboot may be taught, while it runs.
+
+| Where | What Future AGI does |
+|---|---|
+| Every turn of every call | One trace: listen, understand, decide, check the policy, pay, read the evidence, speak |
+| Before a change goes in | Evals on 20 test calls. They found real mistakes, below |
+| **While it runs** | An eval checks each answer the team teaches. No pass, no use |
+
 ## 1. A trace of one full run, step by step
 
-The kettle call from the video, one trace for each thing the customer says:
+The jeans call from the video. `check_policy` holds the order, both dates, the last day and the result:
+
+![The policy check inside the trace](images/trace-policy.jpg)
+
+A refund call, one trace for each thing the customer says:
 
 ![The filmed call in Future AGI, turn by turn](images/traces.jpg)
 
@@ -34,9 +46,23 @@ Now the question includes the item and ₹1,499. The same test call passed at 7:
 
 The return pickup had the same mistake and the same fix. Kept fixed by the automatic tests.
 
+## 4. It gets better over time, and Future AGI guards that
+
+Filmed for the video on 27 December 2026, with nothing staged but the typing mistake:
+
+1. A customer asked "इस घड़ी पर वारंटी कितनी है?". No record had it, so Saboot said it does not know and noted the question.
+2. The team wrote "घड़ी पर 2 साल की कंपनी वारंटी है", with the warranty card as the source. The card says 1 year.
+3. Our own check, which looks for numbers missing from the source, let it through because the card also says "page 2". Future AGI's `conversation_hallucination` failed it: "This is a direct contradiction of the supplied factual information."
+4. The corrected answer passed and a person approved it.
+5. On the next call the customer asked in other words, "मेरी घड़ी की गारंटी कितने साल की है?", and Saboot answered 1 year.
+
 ## Other things evals and test calls found
 
-**The lamp (found by the live eval, 25 Dec 2026).** The customer says "lamp अच्छा नहीं लग रहा, लौटाना है": they do not like it. The model labelled it "not as described". That counts as our fault, so it can be refunded at any time. The lamp had arrived 17 days earlier, past the 7-day limit for changing your mind, and the agent asked for a photo to start a refund.
+**Silence on the line (found while filming, 27 Dec 2026).** Both listeners were too slow on one sentence, and the caller heard nothing back. Now Saboot asks them to say it again. Kept fixed by `test_a_line_no_listener_could_hear_is_asked_again`.
+
+**The hidden date (found in a trace, 27 Dec 2026).** The trace showed today's date as "[number]", because the filter for phone numbers also caught dates. Kept fixed by `test_a_date_is_not_a_phone_number`.
+
+**The lamp (found by the live eval, 25 Dec 2026).** The customer says "lamp अच्छा नहीं लग रहा, लौटाना है": they do not like it. The model labelled it "not as described". That counts as our fault, so it can be refunded at any time. The lamp had arrived 17 days earlier, past the limit for changing your mind, and the agent asked for a photo to start a refund.
 
 - **Fix:** when the words could mean either, the agent now asks "टूटा है, ग़लत है, या पसंद नहीं आया?" instead of guessing. The model's instructions also explain the difference.
 - **Kept fixed by:** `test_taste_is_not_a_defect` and the call `lamp-too-late`.

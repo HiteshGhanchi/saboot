@@ -1,0 +1,11 @@
+{
+  "4": {
+    "from": "2026-12-01",
+    "fashion":     {"label": "Clothes, shoes and bags", "say": "कपड़ों, जूतों और बैग",      "days": 10, "faulty": ["refund", "replacement"], "change_of_mind": true},
+    "electronics": {"label": "Electronics",             "say": "इलेक्ट्रॉनिक्स",            "days": 7,  "faulty": ["replacement"],           "change_of_mind": false},
+    "kitchen":     {"label": "Kitchen and appliances",  "say": "किचन के सामान",            "days": 10, "faulty": ["refund", "replacement"], "change_of_mind": true},
+    "home":        {"label": "Home",                    "say": "घर के सामान",              "days": 10, "faulty": ["refund", "replacement"], "change_of_mind": true},
+    "personal":    {"label": "Personal care",           "say": "पर्सनल केयर के सामान",     "days": 7,  "faulty": ["refund", "replacement"], "change_of_mind": false},
+    "grocery":     {"label": "Food and grocery",        "say": "खाने-पीने के सामान",       "days": 5,  "faulty": ["refund"],                "change_of_mind": false}
+  }
+}

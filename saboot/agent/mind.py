@@ -71,9 +71,9 @@ def host(model):
     return "groq", os.environ.get("SABOOT_LLM_URL", "https://api.groq.com/openai/v1"), "GROQ_API_KEY", {"reasoning_effort": "low" if "gpt-oss" in model else "none"}
 
 
-def valid(m):
+def valid(m, topics=()):
     p = SCHEMA["properties"]
-    return set(m) == set(KEYS) and isinstance(m["d"], bool) and all(m[k] in p[v]["enum"] for k, v in KEYS.items() if k != "d")
+    return set(m) == set(KEYS) and isinstance(m["d"], bool) and all(m[k] in p[v]["enum"] or k == "q" and m[k] in topics for k, v in KEYS.items() if k != "d")
 
 
 class Mind:
@@ -89,25 +89,30 @@ class Mind:
         for a, c, b in SHOTS:
             self.head += [{"role": "user", "content": f"Agent's last line: {a}\nCustomer: {c}"}, {"role": "assistant", "content": json.dumps(b, separators=(",", ":"))}]
 
-    def ask(self, agent_line, text):
-        """→ (move or None, model label, milliseconds, why any model was skipped)"""
+    def ask(self, agent_line, text, topics=None):
+        """→ (move or None, model label, milliseconds, why any model was skipped). topics: questions the team has answered, by key."""
         t, skipped = time.perf_counter(), []
         for model in self.order:
             if self.resting.get(model, 0) > time.time():
                 skipped.append(f"{LABELS[model]}: rate limit")
                 continue
-            m, why = self.ask_one(model, agent_line, text[:500])
+            m, why = self.ask_one(model, agent_line, text[:500], topics or {})
             if m:
                 return m, LABELS[model], round((time.perf_counter() - t) * 1000), skipped
             skipped.append(f"{LABELS[model]}: {why}")
         return None, "none", round((time.perf_counter() - t) * 1000), skipped
 
-    def ask_one(self, model, agent_line, text):
+    def ask_one(self, model, agent_line, text, topics=()):
         """→ (move, "") or (None, why not)"""
         name, base, key, quiet = host(model)
+        head, schema = self.head, self.schema
+        if topics:  # only when there are any, so an ordinary turn stays exactly as it was tested
+            more = "\n\nThe team has also answered the questions below. Each line is key: question → answer. If one of these answers settles what the customer asks, even in other words, set q to its key. If it does not, choose q as before.\n" + "\n".join(f"{k}: {v}" for k, v in topics.items())
+            head = [{"role": "system", "content": head[0]["content"] + more}, *head[1:]]
+            schema = {**schema, "properties": {**schema["properties"], "q": {"type": "string", "enum": [*schema["properties"]["q"]["enum"], *topics]}}}
         body = {"model": model, "temperature": 0, "max_tokens": 300 if "gpt-oss" in model else 120, **quiet,
-                "messages": [*self.head, {"role": "user", "content": f"Agent's last line: {agent_line}\nCustomer: {text}"}],
-                "response_format": {"type": "json_schema", "json_schema": {"name": "move", "strict": True, "schema": self.schema}}}
+                "messages": [*head, {"role": "user", "content": f"Agent's last line: {agent_line}\nCustomer: {text}"}],
+                "response_format": {"type": "json_schema", "json_schema": {"name": "move", "strict": True, "schema": schema}}}
         with trace.step("understand_customer", "LLM", {"agent": agent_line, "customer": text}) as s:
             s.set(gen_ai__request__model=model, gen_ai__provider__name=name, gen_ai__operation__name="chat")
             try:
@@ -121,7 +126,7 @@ class Mind:
                 used = j.get("usage") or {}
                 s.set(gen_ai__usage__input_tokens=used.get("prompt_tokens"), gen_ai__usage__output_tokens=used.get("completion_tokens"))
                 m = json.loads(j["choices"][0]["message"]["content"])
-                if not valid(m):
+                if not valid(m, topics):
                     s.fail("wrong format")
                     return None, "wrong format"
                 m = {KEYS[k]: v for k, v in m.items()}

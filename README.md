@@ -6,15 +6,15 @@ A Hinglish customer support voice agent that only says what it can prove. It han
 
 **Future AGI Hacks, track 4: customer support.** The problem: support agents, human and AI, promise refunds and dates that nobody can prove later. Saboot (Hindi for "proof") only states what a record backs, and gives the customer that record.
 
-**Stack:** Python, FastAPI and SQLite. Open models for listening (Maya), turn-taking (Smart Turn) and voice (Indic Tiny TTS). Nemotron 3.5 Super 120B on NVIDIA's free test service to understand the customer, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram as second listener. Future AGI for traces and evals.
+**Stack:** Python, FastAPI and SQLite. Open models for listening (Maya), turn-taking (Smart Turn) and voice (Indic Tiny TTS). Nemotron 3.5 Super 120B on NVIDIA's free test service to understand the customer, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram as second listener. Future AGI for traces, evals, and the check on everything Saboot is taught.
 
 For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
 
 [![Moments from the demo video. Click to watch it with sound.](docs/images/video.webp)](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)
 
-**[▶ Watch the video with sound, 2 min 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)** or [the same call uncut, 1 min 40 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4).
+**[▶ Watch the video with sound, 3 min](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)** or [one call uncut, 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4).
 
-**See it:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. The recordings are made by the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
+**See it:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. Press **Call support**: the jeans, sneakers and smart watch calls play with sound. The replies come from the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
 
 ## Run it (Windows)
 
@@ -52,13 +52,49 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
 
 `SABOOT_LLM` picks the first model: `gpt-oss`, `qwen` or `nvidia`. The Groq models are the backup. Without it, `nvidia` goes first if its key is set, otherwise `gpt-oss`. `nvidia` uses NVIDIA's free service with an `NVIDIA_API_KEY`, for testing only and never with real customers' data; `SABOOT_NVIDIA_MODEL` picks the model and `python evals/nvidia.py` compares them.
 
+## How it works
+
+1. **Listen.** Speech becomes text.
+2. **Understand.** An AI model fills in a small form, such as "he changed his mind". It has no access to the database and decides nothing.
+3. **Database.** Code reads the order and the courier's dates.
+4. **Policy.** Code compares the dates with the shop's rules and decides.
+5. **Speak.** An approved line is spoken, with the ids of the records behind it. No record, no fact.
+
+One real call followed through every step, with its database rows: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
+
+## How it checks an order
+
+Ask to return the jeans and Saboot says "एक मिनट, मैं आपका ऑर्डर और हमारी पॉलिसी चेक करके बताती हूँ". Then it compares, in code and on screen:
+
+| Check | Jeans, Rohan | Sneakers, Meera |
+|---|---|---|
+| Delivered | 24 Dec | 28 Dec |
+| Policy | Clothes, shoes and bags: 10 days | the same |
+| Last day to ask | 3 Jan | 7 Jan |
+| Today | 5 Jan, **2 days late** | 5 Jan |
+| Result | **Not possible** | **Possible** |
+
+The demo database holds 3 customers and 14 orders ([saboot/sim/seed.py](saboot/sim/seed.py)). The rules are in [saboot/sim/policy.json](saboot/sim/policy.json): a window for each kind of product, and whether it allows a refund, only a replacement, or no return for a change of mind. They are our demo shop's own rules, shaped like the public return policies of large Indian shops. They are not any real shop's policy.
+
+With the real model, Saboot gave the right answer on 36 of 36 new sentences about these rules: [evals/POLICY.md](evals/POLICY.md).
+
+## How it gets better over time
+
+1. A customer asks something no record answers. Saboot says it does not know, and the question goes to the team.
+2. A person writes the answer and pastes where it is written, such as the warranty card.
+3. **Future AGI's `conversation_hallucination` eval compares the two.** If the answer says more than the source, it cannot be approved.
+4. A person approves it. The next caller gets that answer, and the record behind it.
+5. If the answer keeps failing to help, it is paused by itself.
+
+In the video, the team writes "2 years" where the warranty card says 1. The eval fails it, the corrected answer passes, and the next call uses it. The code is in [saboot/core/learn.py](saboot/core/learn.py) and [saboot/agent/judge.py](saboot/agent/judge.py). Try it in the console under **Teach Saboot**. It needs the Future AGI keys, and each check uses about 1 credit.
+
 ## Call it from a phone
 
 Saboot also answers phone calls: from a phone on your Wi-Fi through Asterisk (free, open source), or on a real number through Exotel or Twilio. Setup, costs and what has been tested: [docs/PHONE.md](docs/PHONE.md).
 
 ## Tracing and evals with Future AGI
 
-Every customer turn is one trace, with a step for listening, the model, the decision, the payment gateway and the records the reply rests on. Set `FI_API_KEY` and `FI_SECRET_KEY` (Future AGI, Keys > Add API Key) and restart: traces appear under Observe in the project `saboot-support-agent`. Without keys they are only written to `data/traces.jsonl`.
+Every customer turn is one trace, with a step for listening, the model, the decision, the policy check, the payment gateway and the records the reply rests on. Set `FI_API_KEY` and `FI_SECRET_KEY` (Future AGI, Keys > Add API Key) and restart: traces appear under Observe in the project `saboot-support-agent`. Without keys they are only written to `data/traces.jsonl`.
 
 Evals use Future AGI's Agent Learning Kit, which replaced `ai-evaluation` on 12 December 2026 and needs its own environment:
 
@@ -76,9 +112,9 @@ What each kind of data looks like: [docs/DATA.md](docs/DATA.md). Putting it onli
 
 ### What it looks like
 
-One real call, traced step by step. The customer asks "कल तक आ जाएगा ना?" (it will come by tomorrow, right?), and `read_evidence` shows the record behind the "no":
+One real call, traced step by step. The customer wants to return the jeans, and `check_policy` shows the dates it compared before saying no:
 
-![Trace of one turn in Future AGI, with the two records behind the reply](docs/images/trace-evidence.jpg)
+![Trace of one turn in Future AGI, with the dates the policy check compared](docs/images/trace-policy.jpg)
 
 20 test calls with the live model, scored by Future AGI's evals:
 

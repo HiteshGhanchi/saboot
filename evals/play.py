@@ -17,10 +17,10 @@ class Player:
     the per-minute limit, so that does not look like a wrong answer. It gives up on the daily one."""
     order, form, out = real.order, None, False
 
-    def ask(self, line, text):
+    def ask(self, line, text, topics=None):
         if self.form is not None: return {**NONE, **self.form}, "labels", 0, []
         for _ in range(6):
-            r = real.ask(line, text)
+            r = real.ask(line, text, topics)
             if r[0]: return r
             wait = min(real.resting.values(), default=0) - time.time()
             if wait > 70: break

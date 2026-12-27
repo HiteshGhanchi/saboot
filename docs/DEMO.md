@@ -5,44 +5,51 @@ Judges see three screens, never the code. Everything runs on the real agent. Onl
 | Screen | Address | Its job |
 |---|---|---|
 | Landing | `/` | One sentence and one image: anyone can promise, Saboot proves it |
-| Call | `/shop` | The proof. Talk or type, and watch the record fill up beside the call |
-| Console | `/console` | What the team sees: the case, the evidence and the numbers |
+| Call | `/shop` | The proof. Press Call support and talk, and watch it check the order beside the call |
+| Console | `/console` | What the team sees: the case, the evidence, the numbers, and Teach Saboot |
 
 **The idea behind the picture.** A torn parcel sits on a power line above the city: an order that arrived damaged, a long way from anyone who can fix it. Its label is the order from the demo call. The tag on it is checked. Across the site, outlined words are only claimed and solid words are on record. The call page does the same: what the customer says is marked "claimed" until there is a record.
 
-## The video, 2 min 57 s
+## Show it live, 4 minutes
 
-It is told as a story: a broken promise, then the same problem handled by Saboot.
+1. `/shop`, signed in as **Rohan**, jeans, **Call support**: "ये जींस पसंद नहीं आई, वापस करनी है". It checks, and says no: 2 days late.
+2. Sign in as **Meera**, sneakers: "जूते टाइट हैं, वापस करने हैं". The same policy, but in time. Say "हाँ".
+3. Back to **Rohan**, smart watch: "इस पर वारंटी कितनी है?". It does not know, and notes it.
+4. `/console`, **Teach Saboot**. Write "2 साल" with a source that says 1 year. The eval fails it. Correct it, check, approve.
+5. Call about the watch again. Now it knows.
+6. Open the trace of step 1 in Future AGI and click `check_policy`.
+
+Step 4 uses about 2 Future AGI credits.
+
+## The video, 3 min
+
+The narrator speaks English and the calls are in Hinglish, all with English captions. There is no music.
 
 | Time | What happens |
 |---|---|
-| 0:00 | A kettle arrives broken. A friendly agent promises the money "by tomorrow" |
-| 0:18 | Days pass. "Sorry, there's nothing like that in our records" |
-| 0:34 | No proof, no promise. Saboot is introduced |
-| 0:45 | The same kettle, now a real call: "claimed" in the record, the amount read back, "हाँ", the refund on record |
-| 1:43 | **The key moment.** "कल तक आ जाएगा ना?" gets a no and the real date |
-| 2:01 | Future AGI: the trace of that same answer, and the record behind it |
-| 2:10 | How it works: the AI fills in a form, code reads the record |
-| 2:19 | The mistake an eval caught, then the same test passing |
-| 2:30 | The customer asks for a person, who gets the whole case |
-| 2:40 | The refund is on record. Anyone can promise. Saboot proves it |
+| 0:00 | Saboot: a support agent that never says what it can't prove |
+| 0:07 | **Not possible.** A real call from the website: jeans, 2 days late |
+| 0:37 | **Inside that call:** speech to text, the form the model fills in, the database rows, the policy sum, the line with its records |
+| 1:14 | The policy file, one line for each kind of product |
+| 1:25 | **Possible.** Same policy, another customer. It acts only after her yes |
+| 1:48 | A question it cannot answer goes to the team |
+| 2:02 | **How it improves.** Future AGI's eval stops a wrong answer, passes the right one, and the next call uses it |
+| 2:32 | The trace of the jeans call, down to the dates it compared |
+| 2:38 | The mistake an eval caught, then the same test passing |
+| 2:49 | The same agent on the phone. Anyone can promise. Saboot proves it |
 
-The first agent is made up for the story. The call with Saboot is real but shortened, and the video says so. A second video shows the same call uncut, 1 min 40 s.
+The calls, the database rows, the evals and the trace are real. The team's wrong answer was typed on purpose. The calls are shortened, and the video says so. A second video shows the jeans call uncut.
 
-**To make it again**, with Chrome installed, the server running and the demo reset, film the call and then the console:
+**To make it again**, with Chrome installed, the server running and the demo reset, film the scenes. `teach` uses about 2 Future AGI credits:
 
 ```powershell
-.venv\Scripts\python web/film.py call data/film/call
+.venv\Scripts\python web/film.py data/film late intime ask teach again
 ```
 
-```powershell
-.venv\Scripts\python web/film.py console data/film/console
-```
-
-Then record the voices, work out the timing, draw the pictures and join them. The last step needs `pip install av`:
+Then record the narrator (needs `soundfile`), work out the timing, draw the pictures and join them (needs `av`):
 
 ```powershell
-.venv\Scripts\python web/voices.py data/film/voice
+python web/voices.py data/film/voice
 ```
 
 ```powershell
@@ -54,10 +61,10 @@ Then record the voices, work out the timing, draw the pictures and join them. Th
 ```
 
 ```powershell
-.venv\Scripts\python web/tell.py join data/film data/video/saboot-story.mp4
+python web/tell.py join data/film data/video/saboot-story.mp4
 ```
 
-The words are in `web/story.py` and the scenes in `web/stage.html`. The narrator, the first agent and the customer are AssemblyAI voices, Deepgram finds the time of each word for the captions, and Saboot speaks with its own voice. The music is made by `web/tell.py`, so it needs no licence.
+The words are in `web/story.py` and the scenes in `web/stage.html`. The narrator and the customer are AssemblyAI voices, and Saboot speaks with its own voice. If the calls change, run `web/tell.py sounds` too, so the recorded calls on GitHub Pages match.
 
 ## Rules the screens follow
 

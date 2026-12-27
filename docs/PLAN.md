@@ -1,6 +1,6 @@
 # Saboot: build plan
 
-_Saboot (सबूत) means "proof". Working name, not trademark-checked. Version 2, 25 Dec 2026. Version 1 was changed after the tests in [EDGE_CASES.md](EDGE_CASES.md). The detailed design is in [ARCHITECTURE.md](ARCHITECTURE.md)._
+_Saboot (सबूत) means "proof". Working name, not trademark-checked. Version 2, 25 Dec 2026. Version 1 was changed after the tests in [EDGE_CASES.md](EDGE_CASES.md). The detailed design is in [DESIGN.md](DESIGN.md)._
 
 **One line:** a Hinglish voice agent for refunds and delivery problems that never says what it cannot prove, and follows up on every promise before the customer has to.
 
@@ -49,7 +49,7 @@ Track 4 judges will also ask two direct questions. *How often does it resolve wi
 
 ## 2. The moment that explains the product
 
-The full case, with every database row, is in [ARCHITECTURE.md](ARCHITECTURE.md#3-one-case-from-start-to-finish). It is also the first automated test. The key moment:
+The full case, with every database row, is in [DESIGN.md](DESIGN.md#3-one-case-from-start-to-finish). It is also the first automated test. The key moment:
 
 | | |
 |---|---|
@@ -121,7 +121,7 @@ Version 2 uses a fixed set of about 20 speech acts with approved phrases. This r
 
 ## 5. Decisions, money and identity
 
-Details are in [ARCHITECTURE.md](ARCHITECTURE.md). What changed from version 1:
+Details are in [DESIGN.md](DESIGN.md). What changed from version 1:
 
 - **A legal floor** sits above the shop's policy. Damaged, wrong, missing or late items are never refused automatically.
 - **Every option must be offered** and heard before consent.
@@ -282,7 +282,7 @@ Each one ends with a check that passes or fails. Dates are deadlines with slack.
 | By | Milestone | Done when |
 |---|---|---|
 | 26 Dec | **M0. Register and test the risky parts** | Registered. Hinglish loop runs. Speech bake-off table filled. Listeners have judged the speech-act style |
-| 28 Dec | **M1. The brain, in text** | Build steps 1–4 of ARCHITECTURE.md work as a text chat. The kettle case passes, including 14 January. Traces visible in Future AGI |
+| 28 Dec | **M1. The brain, in text** | Build steps 1–4 of DESIGN.md work as a text chat. The kettle case passes, including 14 January. Traces visible in Future AGI |
 | 30 Dec | **M2. Voice** | Ten live browser calls in a row complete. Median under 1.3 s |
 | 31 Dec | **M3. Handover and Whisper** | A second person takes over a call and sees facts, promises and next step |
 | 2 Jan | **M4. Evals** | All test sets run with one command. Comparison report exists. One bug found by trace, fixed, and written up |

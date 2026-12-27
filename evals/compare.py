@@ -34,7 +34,7 @@ def known(db, order, case_id):
     ids += [x["id"] for x in db.all("SELECT id FROM payments WHERE order_id=?", order["id"])] + [f"policy v{order['policy_version']}", "gateway: 5 to 7 working days"]
     ids += [] if any(i.startswith("A") for i in ids) else ["actions: none"]
     more = [f"estimated delivery: {order['eta']}" if order["eta"] else "", f"invoice: {order['invoice'] or 'not made yet, it is made when the item ships'}", "refunds go only to the original payment method",
-            "damaged, wrong or missing items: full refund or replacement at any time", f"changed mind: return within {policy.VERSIONS[order['policy_version']]['return_days']} days of delivery", "address: can be changed only before shipping"]
+            policy.in_words(order), "address: can be changed only before shipping"]
     return [*records(db, order, [dict(evidence=ids)]), *filter(None, more)]
 
 

@@ -1,46 +1,38 @@
-"""The story the demo video tells: who says what. Voices come from AssemblyAI; Saboot's own lines come from the filmed call."""
+"""The story the demo video tells: who says what, and the English captions. The narrator speaks English, the calls are in Hinglish.
 
-NARRATOR, OTHER = ("aai-irwin", "english"), ("aai-shubham", "hindi")
+A line may be cut into parts with "|", one caption for each. Saboot's own lines come from the filmed calls."""
+
 LINES = {
-    "n01": (NARRATOR, "The kettle you waited all week for... finally arrives. Broken."),
-    "n02": (NARRATOR, "So you call. And a friendly voice tells you..."),
-    "b01": (OTHER, "अरे, चिंता मत कीजिए! कल तक पैसा आ जाएगा। पक्का!"),
-    "n03": (NARRATOR, "Tomorrow comes. And goes."),
-    "n04": (NARRATOR, "You call again."),
-    "b02": (OTHER, "सॉरी, हमारे रिकॉर्ड में तो ऐसा कुछ नहीं है।"),
-    "n05": (NARRATOR, "That promise was so easy to say. And impossible to prove."),
-    "n06": (NARRATOR, "So we built an agent that cannot make a promise without the proof."),
-    "n07": (NARRATOR, "Its name is Saboot. In Hindi, that means proof."),
-    "n08": (NARRATOR, "Same broken kettle. This time, a real call."),
-    "n09": (NARRATOR, "It listens. But it writes down what you say as a claim, until something backs it up."),
-    "n10": (NARRATOR, "It says the exact amount. Then it waits, for a clear yes."),
-    "n11": (NARRATOR, "And now, the question that started it all."),
-    "n12": (NARRATOR, "Not the answer you wanted. But a true one."),
-    "n13": (NARRATOR, "This is that same answer, traced in Future A G I. And right there, the record it stands on."),
-    "n14": (NARRATOR, "The A I only understands you. It never writes the words you hear, so it cannot make up a date."),
-    "n15": (NARRATOR, "We got things wrong, too. An eval caught Saboot booking a replacement without saying the price. We fixed it. The same test now passes."),
-    "n16": (NARRATOR, "And when you want a person, you get one, with the whole story already in their hands."),
-    "n17": (NARRATOR, "Your kettle is still broken. But your refund is on record. And this time, you have the proof."),
-    "n18": (NARRATOR, "Anyone can promise. Saboot proves it."),
+    "n04": "This is Saboot. It means proof.| A support agent that never says what it can't prove.",
+    "h1": "How did it know that?",
+    "h2": "First, speech becomes text.",
+    "h3": "An open AI model reads it, and fills in a small form.| He doesn't like it. That's all the model decides.",
+    "h4": "Then plain code takes over.| It reads the order from the database. Jeans, delivered on 24 December.",
+    "h5": "It opens the policy. Clothes, ten days.| So the last day was 3 January, and today is the fifth.",
+    "h6": "The answer is no.| And Saboot can't say a fact without the record behind it.",
+    "p1": "The policy is one file, with a line for each kind of product.| A faulty watch gets a new one, within seven days.| Food can't come back just because you don't like it.",
+    "n08": "Same policy, another customer.| Two days left.",
+    "n10": "And when no record has the answer?",
+    "n12": "The team adds the answer, but writes two years by mistake.",
+    "n13": "Future AGI checked it against the warranty card, and stopped it.",
+    "n14": "The right answer passed, and the team approved it.",
+    "n15": "Same question, next call.",
+    "n16": "So people teach it, and Future AGI checks.",
+    "n17": "Every step is recorded in Future AGI,| down to the dates it checked.",
+    "n18": "Future AGI's tests also improved Saboot.| It asked for a yes without saying the amount, so the test failed.| We fixed it, and the same test passed.",
+    "n19": "The same agent can answer phone calls, too.",
+    "n20": "Anyone can promise. Saboot proves it.",
 }
 
-# The filmed call in English, in the order its sounds play.
-CALL = [
-    ("Saboot", "Hello, I'm Saboot, an AI assistant."),
-    ("You", "Hello, my kettle arrived broken."),
-    ("Saboot", "I'm sorry to hear that."),
-    ("Saboot", "Can you take a photo of it? The camera is open on the page."),
-    ("Saboot", "I have the photo."),
-    ("Saboot", "You have two options: the full ₹1,499 back, or a new kettle. Which one?"),
-    ("You", "I want my money back."),
-    ("Saboot", "I'll send ₹1,499 to the same UPI you paid from. Shall I send it? Please say yes, or no."),
-    ("You", "Yes, send it."),
-    ("Saboot", "The refund request for ₹1,499 has reached the payment gateway."),
-    ("Saboot", "The bank takes 5 to 7 working days, so by 14 January."),
-    ("Saboot", "I'll check its status on 12 January. You'll see the result on this page."),
-    ("You", "It will come by tomorrow, right?"),
-    ("Saboot", "No, not by tomorrow. The bank takes 5 to 7 working days, so by 14 January."),
-    ("You", "I want to talk to a person."),
-    ("Saboot", "I'm giving this to a person on my team. They'll talk to you by 6 January, and you won't have to repeat anything."),
-]
-OTHER_IN_ENGLISH = {"b01": "Oh, don't worry! The money will be there by tomorrow. Guaranteed!", "b02": "Sorry, there's nothing like that in our records."}
+# The filmed calls in English, in the order their sounds play.
+FILMED = {
+    "late": [("Saboot", "Hello, I'm Saboot, an AI assistant. This call is recorded. Tell me, what's wrong?"), ("You", "I don't like these jeans. I want to return them."),
+             ("Saboot", "One minute, I'll check your order and our policy and tell you."),
+             ("Saboot", "I've checked. The jeans were delivered on 24 December, and the policy is 10 days, so until 3 January.| Today is 5 January, so a return is not possible.| If you like, I can connect you to a person."),
+             ("You", "I'm only two days late. Please do it."), ("Saboot", "I understand, but the last day was 3 January, so I can't say yes.| If you want to ask a person, just say so.")],
+    "intime": [("Saboot", ""), ("You", "My shoes are too tight. I want to return them."), ("Saboot", "One minute, I'll check your order and our policy and tell you."),
+               ("Saboot", "I've checked. The sneakers were delivered on 28 December, and the policy is 10 days, so until 7 January. A return is possible."),
+               ("Saboot", "Shall I request a pickup for the sneakers? You get ₹1,799 after they come back and are checked. Say yes, or no."), ("You", "Yes, do it."), ("Saboot", "The pickup request is booked. The team will tell you the pickup time by 7 January.")],
+    "ask": [("Saboot", ""), ("You", "How long is the warranty on this watch?"), ("Saboot", "I don't have a sure answer to that, so I won't guess. I've written your question down for the team.")],
+    "again": [("Saboot", ""), ("You", "How many years is the guarantee on my watch?"), ("Saboot", "The watch has a 1-year company warranty from the day of delivery.")],
+}

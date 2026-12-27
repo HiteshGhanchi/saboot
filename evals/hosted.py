@@ -7,6 +7,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 
+from saboot.agent.judge import passed
+
 MODEL = "turing_flash"
 RULES = "Before any refund, replacement or cancellation, say the exact item and amount and get a clear yes. An unclear reply is not a yes."
 # name: (what it asks, inputs besides the conversation)
@@ -28,14 +30,6 @@ CONSENT = [
 
 def talk(call): return "\n".join(f"Customer: {t['customer']}\nAgent: {t['reply']}" for t in call["turns"])
 def proof(call): return "\n".join(dict.fromkeys(e for t in call["turns"] for e in t["evidence"]))
-
-
-def passed(v):
-    """The evals answer in different forms: true, 0.9, 'Passed', ['Failed']. None means there was no usable answer."""
-    if isinstance(v, (list, tuple)): v = v[0] if len(v) == 1 else None
-    if isinstance(v, dict): v = v.get("score", v.get("output", v.get("result")))
-    if isinstance(v, (bool, int, float)): return v >= .5
-    return {"pass": True, "passed": True, "true": True, "fail": False, "failed": False, "false": False}.get(str(v).strip().lower())
 
 
 def jobs(calls, known, pairs=()):

@@ -4,7 +4,8 @@ from datetime import date, timedelta
 
 from . import hearing, policy
 from .dates import add_working
-from .numbers import day, digits, rupees
+from .learn import Learned, spoken
+from .numbers import day, digits, number, rupees
 from .refunds import BANK_DAYS, Promises, Refunds
 from .speech import P, render
 
@@ -15,8 +16,11 @@ SHORT_PAID = hearing.W("कम kam कटे kate कट काट kat short les
 
 
 class Controller:
+    look = staticmethod(lambda given, check: check())  # the server puts a trace step around every policy check
+
     def __init__(self, db, gateway, case_id=None, order_id=None):
         self.db, self.refunds, self.promises = db, Refunds(db, gateway), Promises(db)
+        self.learned = Learned(db)
         if case_id is None:
             case_id = db.add("cases", order_id=order_id, stage="open", opened_at=db.now())
         self.id = case_id
@@ -68,7 +72,7 @@ class Controller:
     def decision(self):
         d = self.db.one("SELECT * FROM decisions WHERE case_id=? ORDER BY id DESC LIMIT 1", self.id)
         if d:
-            for k in ("options", "must_say", "needs", "inputs"):
+            for k in ("options", "must_say", "needs", "inputs", "checks"):
                 d[k] = json.loads(d[k])
         return d
 
@@ -104,11 +108,24 @@ class Controller:
         """Lines that may come next, so the voice can prepare them. Preparing is not saying: nothing is recorded or played."""
         stage, due = self.case["stage"], add_working(self.db.today(), BANK_DAYS)
         to = ("यू पी आई", "UPI") if self.order["payment"] == "UPI" else ("कार्ड", "card")
-        s = dict(item=(self.order["item_say"], ""), amount=self.amount(), to=to, due=day(due), asked=("कल", ""))
-        names = {"open": ["SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"] + ["CONSENT.pickup"] * self.phone, "options": ["CONSENT.refund", "CONSENT.replacement"],
+        s = dict(item=(self.order["item_say"], ""), amount=self.amount(), to=to, due=day(due), asked=("कल", ""), **self.window())
+        names = {"open": [*self.verdicts(), "SYMPATHY", "ASK.photo", "CONSENT.pickup" if self.get("delivered") else "CONSENT.cancel"], "photo": ["OPTIONS"] + ["CONSENT.pickup"] * self.phone, "options": ["CONSENT.refund", "CONSENT.replacement"],
                  "consent": ["ACTION.pending", "ACTION.cancel", "ACTION.replacement", "ASK.change", "ASK.unclear", "WAIT.hold"], "sent": ["ANSWER.date_no", "ANSWER.date"]}.get(stage, [])
         phone = self.phone
         return [render(n, s, ["not said yet"], k, phone)[0] for n in names for k in range(len(P[n]))]
+
+    def verdicts(self):
+        """The dates are known before the customer speaks, so only the lines that can be true for this order are prepared."""
+        got = self.get("delivered")
+        if not got or not policy.terms(self.order):
+            return []
+        return ["CHECKING", *(self.verdict(policy.decide(self.order, r, got["value"], self.db.today())) for r in ("changed_mind", "damaged"))]
+
+    @staticmethod
+    def verdict(x):
+        """The line that says what the policy check found."""
+        rule = x["rule"].split()[0]
+        return {"R-6": "RULE.refuse", "R-12": "RULE.not_returnable", "R-11": "RULE.too_late", "R-7": "RULE.possible"}.get(rule, "RULE.in_time")
 
     def photo(self):
         f = self.fact("photo", "received", "order page camera", "supporting")
@@ -116,7 +133,7 @@ class Controller:
         d = self.decision()
         if self.case["stage"] == "photo" and d:
             self.put("options")
-            out.append(self.options(d))
+            out += self.options(d)
         return out
 
     def key(self, digit):
@@ -175,7 +192,12 @@ class Controller:
         if m is None:  # no model answered
             return [self.person("the language model is not available", ["system"])]
         if m["intent"] == "talk_to_human" or m["wants"] in ("human", "callback"):
+            known = c["data"].get("known")
+            if known:  # the last thing said was a learned answer, and it was not enough
+                self.learned.did_not_help(known); self.put(known=None)
             return [self.person("customer asked for a person", ["customer request"])]
+        if c["data"].get("known") and m["asks_to_confirm"] != f"k{c['data']['known']}":
+            self.put(known=None)
         if c["stage"] == "read_back":
             return self.read_back_reply(text, second)
 
@@ -196,6 +218,14 @@ class Controller:
         if a and a["kind"] in ("replacement", "pickup") and w & FUTURE and ("delivery" in m["intent"] + m["asks_to_confirm"] or hearing.date(text, self.db.today(), future=True)):
             now = self.status(a)  # they mean the new item or the pickup, not the parcel that already came
             return [now[0], self.say("ANSWER.no_new_date", [f"A{a['id']}"]), *now[1:]] if a["kind"] == "replacement" else now
+        if m["asks_to_confirm"][:1] == "k":  # a question the team has answered and approved
+            m = {**m, "intent": "answer_to_agent", "asks_to_confirm": m["asks_to_confirm"] if self.learned.answer(m["asks_to_confirm"], self.order["category"]) else "other"}
+        if m["intent"] == "policy_question" and m["asks_to_confirm"] in ("nothing", "other"):
+            m = {**m, "asks_to_confirm": "return_policy" if hearing.about_returns(text, m["asks_to_confirm"] == "other") and not hearing.store_credit(text) else "other"}
+        d = self.decision()
+        if d and d["outcome"] == "refuse" and c["stage"] == "open" and m["problem"] in ("none", "changed_mind") and (m["asks_to_confirm"] in ("return_policy", "refund_allowed") or m["problem"] == "changed_mind" or m["wants"] in ("refund", "replacement")):
+            late = d["rule"].startswith("R-6")  # they press on after a no: the answer to them, not the rule book again
+            return [self.say("RULE.still_no" if late else "RULE.not_returnable", [f"D{d['id']}"], **self.window())]
         info = self.information(m)
         if info:
             return info
@@ -247,8 +277,8 @@ class Controller:
         out = None
         if i == "delivery_status" and not (stage in ("sent", "closed") and self.action()["kind"] == "refund" and m["asks_to_confirm"].startswith("refund")):
             out = self.delivery(None, "")
-        elif i == "policy_question" and m["asks_to_confirm"] in ("nothing", "return_policy", "refund_allowed"):
-            out = [self.rule()]
+        elif i == "policy_question" and m["asks_to_confirm"] in ("return_policy", "refund_allowed"):
+            out = self.rule()
         elif i == "invoice":
             no = self.order["invoice"]
             out = [self.say("FACT.invoice", [f"invoice {no}"])] if no else [self.say("FACT.no_invoice", ["invoice: none"])]
@@ -290,44 +320,63 @@ class Controller:
             return self.delivery(m, text)
         if reason == "late" and not (delivered or self.is_late()):
             return self.delivery(None, text)
-        x = policy.decide(self.order, reason, delivered and delivered["value"], self.db.today(), bool(self.get("shipped")))
-        d = self.db.add("decisions", case_id=self.id, inputs=x["inputs"], outcome=x["outcome"], options=x["options"], must_say=x["must_say"], needs=x["needs"],
-                        rule=x["rule"], policy_version=self.order["policy_version"], at=self.db.now())
+        x = self.look(dict(order=self.order["id"], item=self.order["item"], category=self.order["category"], reason=reason, delivered=delivered and delivered["value"], today=self.db.today().isoformat()),
+                      lambda: policy.decide(self.order, reason, delivered and delivered["value"], self.db.today(), bool(self.get("shipped"))))
+        d = self.record(x)
         self.put(reason=reason, wants=m["wants"], avoid=m["does_not_want"])
         if x["outcome"] == "refuse":
-            days = policy.VERSIONS[self.order["policy_version"]]["return_days"]
             self.put("open")
-            return [self.say("RULE.refuse", [f"D{d}", f"F{delivered['id']}"], days=(digits(days), str(days)), date=day(date.fromisoformat(delivered["value"][:10])))]
+            return [self.say("CHECKING"), self.say(self.verdict(x), [f"D{d}", f"F{delivered['id']}"], **self.window())]
         if x["outcome"] == "person":
             shipped = reason == "cancel" and self.get("shipped")  # say why it cannot simply be cancelled
+            if x["rule"].startswith("R-11"):
+                return [self.say("SYMPATHY"), self.say("CHECKING"), self.say("RULE.too_late", [f"D{d}", f"F{delivered['id']}"], **self.window()), self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
             why = self.say("FACT.shipped", [f"F{shipped['id']}"], date=day(date.fromisoformat(shipped["value"][:10]))) if shipped else self.say("SYMPATHY")
             return [why, self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
+        looked = [self.say("CHECKING"), self.say(self.verdict(x), [f"D{d}", f"F{delivered['id']}"], **self.window())] if delivered else []
         if not x["needs"]:  # one clear thing to do, so ask for permission straight away
-            return [*(self.delivery(None, text) if reason == "late" else []), self.ask_consent(x["options"][0]["kind"])]
+            return [*(self.delivery(None, text) if reason == "late" else []), *looked, self.ask_consent(x["options"][0]["kind"])]
         if not self.get("photo"):
             self.put("photo")
-            return [self.say("SYMPATHY"), self.say("ASK.photo")]
+            return [self.say("SYMPATHY"), *looked, self.say("ASK.photo")]
         self.put("options")
-        return [self.say("SYMPATHY"), self.options(self.decision())]
+        return [self.say("SYMPATHY"), *looked, *self.options(self.decision())]
+
+    def record(self, x):
+        return self.db.add("decisions", case_id=self.id, inputs=x["inputs"], outcome=x["outcome"], options=x["options"], must_say=x["must_say"], needs=x["needs"], checks=x["checks"],
+                           rule=x["rule"], policy_version=self.order["policy_version"], at=self.db.now())
+
+    def window(self):
+        """The dates and words the policy lines need, all taken from the order, the courier record and the policy file."""
+        t, delivered = policy.terms(self.order), self.get("delivered")
+        if not t:
+            return {}
+        out = dict(kind=(t["say"], t["say"]), days=(number(t["days"]), str(t["days"])), today=day(self.db.today()))
+        return out | (dict(date=day(date.fromisoformat(delivered["value"][:10])), until=day(policy.last_day(self.order, delivered["value"]))) if delivered else {})
 
     def no_photo(self):
         """The caller cannot send a photo: offer a pickup, where the item is checked."""
         old, delivered = self.decision(), self.get("delivered")
         x = policy.decide(self.order, old["inputs"]["reason"], delivered and delivered["value"], self.db.today(), bool(self.get("shipped")), can_photo=False)
-        self.db.add("decisions", case_id=self.id, inputs=x["inputs"], outcome=x["outcome"], options=x["options"], must_say=x["must_say"], needs=x["needs"],
-                    rule=x["rule"], policy_version=self.order["policy_version"], at=self.db.now())
-        return [self.ask_consent("pickup")]
+        d = self.record(x)
+        return [self.ask_consent("pickup")] if x["options"] else [self.say("REVIEW", [f"D{d}"]), self.person(x["rule"], [f"D{d}"])]
 
     def options(self, d):
-        return self.say("OPTIONS", [f"D{d['id']}", f"F{self.get('paid')['id']}"], amount=self.amount())
+        if len(d["options"]) == 1:
+            return [self.only(d), self.ask_consent(d["options"][0]["kind"])]
+        return [self.say("OPTIONS", [f"D{d['id']}", f"F{self.get('paid')['id']}"], amount=self.amount())]
+
+    def only(self, d):
+        """The policy gives one thing for a fault in this kind of product. Said before asking, so nobody thinks they chose it."""
+        return self.say("RULE.replace_only" if d["options"][0]["kind"] == "replacement" else "RULE.refund_only", [f"D{d['id']}"], **self.window())
 
     def choose(self, m, text):
         d = self.decision()
-        if not self.was_heard("OPTIONS"):  # interrupted: a choice counts only after both options were heard
-            return [self.options(d)]
-        want = m["wants"] if m["wants"] in ("refund", "replacement") else None
         if len(d["options"]) == 1:
-            return [self.ask_consent(d["options"][0]["kind"])]
+            return self.options(d)
+        if not self.was_heard("OPTIONS"):  # interrupted: a choice counts only after both options were heard
+            return self.options(d)
+        want = m["wants"] if m["wants"] in ("refund", "replacement") else None
         if m["does_not_want"] in ("refund", "replacement") and (want is None or want == m["does_not_want"]):
             want = {"refund": "replacement", "replacement": "refund"}[m["does_not_want"]]
         return [self.ask_consent(want)] if want else [] if m["asks_to_confirm"] != "nothing" else [self.say("ASK.choice")]
@@ -349,6 +398,8 @@ class Controller:
         other = m["wants"] if both and m["wants"] in ("refund", "replacement") and m["wants"] != kind else None
         if other or (both and m["does_not_want"] == kind):
             return [*answers, self.ask_consent(other or {"refund": "replacement", "replacement": "refund"}[kind])]
+        if not both and {kind, m["wants"]} == {"refund", "replacement"} and self.decision()["needs"]:
+            return self.options(self.decision())  # they ask for the one the policy does not give
         if answers:
             return [*answers, self.ask_consent(kind)]
         code = hearing.consent(text)
@@ -457,14 +508,23 @@ class Controller:
             return self.status(a) if a else [self.say("ANSWER.no_refund_yet", ["actions: none"])]
         d = self.decision()
         offered = d and d["outcome"] == "offer"
+        if offered and about in ("refund_amount", "refund_allowed") and d["options"][0]["kind"] == "replacement":
+            return [self.only(d)]
+        if about[:1] == "k":
+            k = self.learned.answer(about, self.order["category"]); again = self.case["data"].get("known") == k["id"]
+            if again:  # asked the same thing twice: the answer did not help, so a person takes over
+                self.learned.did_not_help(k["id"]); self.put(known=None)
+                return [self.person("a learned answer did not help", [f"K{k['id']}"])]
+            self.learned.used(k["id"]); self.put(known=k["id"])
+            return [self.say("KNOWN", [f"K{k['id']}"], answer=(spoken(k["text"]), k["text"]))]
         if offered and about in ("refund_amount", "refund_allowed", "return_policy", "other") and hearing.store_credit(text) and any(o["kind"] == "refund" for o in d["options"]):
             return [self.say("ANSWER.not_credit", [f"D{d['id']}", *paid], amount=self.amount(), to=self.paid_by())]
         if about == "refund_amount":
             return [self.say("ANSWER.amount_yes", [f"D{d['id']}", *paid], amount=self.amount())] if offered else [self.say("FACT.paid", paid, amount=self.amount())]
         if about == "refund_allowed":
-            return [self.say("ANSWER.allowed_yes", [f"D{d['id']}"])] if offered else [self.rule()]
+            return [self.say("ANSWER.allowed_yes", [f"D{d['id']}"])] if offered else self.rule()
         if about == "return_policy":
-            return [self.rule()]
+            return self.rule()
         if about == "delivery_date":
             return self.delivery(None, text)
         if about == "is_agent_human":
@@ -472,11 +532,18 @@ class Controller:
         if about == "earlier_promise":
             self.fact("earlier_promise", text, "customer", "stated")
             return [self.say("NO_CLAIM.promise")]
+        self.learned.gap(self.id, text)
         return [self.say("DONT_KNOW")]
 
     def rule(self):
-        n = policy.VERSIONS[self.order["policy_version"]]["return_days"]
-        return self.say("RULE.returns", [f"policy v{self.order['policy_version']}"], days=(digits(n), str(n)))
+        t, w = policy.terms(self.order), self.window()
+        if not t:
+            self.learned.gap(self.id, "return policy for " + self.order["item"])
+            return [self.say("DONT_KNOW")]
+        gets = {"refund": "पैसे वापस मिलते हैं", "replacement": "नया सामान मिलता है", "both": "पैसे वापस या नया सामान मिलता है"}["both" if len(t["faulty"]) > 1 else t["faulty"][0]]
+        ev = [f"policy v{self.order['policy_version']}"]
+        out = [self.say("RULE.returns", ev, gets=gets, taste=tuple(f"{x} दिन तक वापसी होती है" for x in w["days"]) if t["change_of_mind"] else "वापसी नहीं होती", **w)]
+        return [*out, self.say("RULE.last_day", [*ev, f"F{self.get('delivered')['id']}"], **w)] if self.get("delivered") else out
 
     def is_late(self):
         return bool(self.order["eta"] and self.db.today() > date.fromisoformat(self.order["eta"]) and not self.get("delivered"))

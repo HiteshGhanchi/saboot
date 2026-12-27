@@ -20,12 +20,13 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from ..agent import trace
+from ..agent import judge, trace
 from ..agent.mind import Mind
-from ..core import hearing
+from ..core import hearing, policy
 from ..core.controller import Controller
 from ..core.db import DB
 from ..core.evidence import records
+from ..core.learn import Learned
 from ..core.numbers import rupees
 from ..sim.gateway import Gateway
 from ..sim.seed import START, seed
@@ -198,13 +199,14 @@ def owned(case_id, token):
 
 def order_view(o):
     ev = demo.db.all("SELECT event,event_at FROM shipment_events WHERE order_id=? ORDER BY event_at", o["id"])
-    return dict(id=o["id"], item=o["item"], amount=rupees(o["paise"])[1], payment=o["payment"], placed_at=o["placed_at"], eta=o["eta"], status=o["status"], address=o["address"], events=ev, invoice=o["invoice"])
+    t = policy.terms(o)
+    return dict(id=o["id"], customer=o["customer_id"], category=t["label"] if t else "", item=o["item"], amount=rupees(o["paise"])[1], payment=o["payment"], placed_at=o["placed_at"], eta=o["eta"], status=o["status"], address=o["address"], events=ev, invoice=o["invoice"])
 
 
 @app.get("/api/orders")
 def orders():
     calling = {demo.case(i).order["id"] for i, ws in demo.live.items() if isinstance(ws, phone.Line)}
-    return dict(today=demo.db.today().isoformat(), orders=[order_view(o) | dict(on_phone=o["id"] in calling) for o in demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC, id DESC")])
+    return dict(today=demo.db.today().isoformat(), customers=demo.db.all("SELECT * FROM customers ORDER BY id"), orders=[order_view(o) | dict(on_phone=o["id"] in calling) for o in demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC, id DESC")])
 
 
 @app.get("/api/status")
@@ -234,10 +236,10 @@ def receipt(c):
     words = dict(reason="You told us", photo="Photo", short_paid="Amount you said was short", danger="Safety problem", receipt="Delivery", money="Money", earlier_promise="Earlier promise you mentioned", address="Address")
     told = [dict(id=f["id"], label=words[f["kind"]], value=rupees(int(f["value"]))[1] if f["kind"] == "short_paid" else f["value"].replace("_", " "), strength=f["strength"], at=f["at"]) for f in db.all("SELECT * FROM facts WHERE case_id=? AND superseded_by IS NULL", c.id) if f["kind"] in words]
     checked = [dict(id=f["id"], label=f["kind"].replace("_", " "), value=rupees(int(f["value"]))[1] if f["kind"] == "paid" else f["value"], source=f["source"], strength=f["strength"]) for f in db.all("SELECT * FROM facts WHERE case_id=? AND superseded_by IS NULL", c.id) if f["kind"] in ("paid", "shipped", "out_for_delivery", "delivered")]
-    what = dict(offer="You qualify", refuse="Outside the return rules. You can still ask for a person", person="A person will decide")
+    what = dict(offer="You qualify", refuse="Not possible under the return rules. You can still ask for a person", person="A person will decide")
     owner = {"agent": "Saboot", "support team": "Support team", "support lead": "Support lead", "returns team": "Returns team"}
     return dict(case=f"K-{c.id}", stage=c.case["stage"], told=told, checked=checked,
-                decided=d and dict(result=what[d["outcome"]], rule=d["rule"] if d["outcome"] != "person" else "Sent for review", options=[o["kind"] for o in d["options"]]),
+                checks=d["checks"] if d else [], decided=d and dict(result=what[d["outcome"]], rule=d["rule"] if d["outcome"] != "person" else "Sent for review", options=[o["kind"] for o in d["options"]]),
                 action=a and dict(kind=a["kind"], amount=rupees(a["paise"])[1] if a["paise"] else "", state=a["state"], bank_ref=a["bank_ref"], gateway_ref=a["gateway_ref"]),
                 promises=[dict(id=p["id"], about=p["about"], due_on=p["due_on"], check_on=p["check_on"], state=p["state"], owner=owner.get(p["owner"], "Support team")) for p in db.all("SELECT * FROM promises WHERE case_id=?", c.id)],
                 messages=db.all("SELECT id,promise_id,text,at FROM messages WHERE case_id=? ORDER BY id", c.id), buttons=bool(c.case["data"].get("buttons")), show=c.case["data"].get("show"), order=order_view(demo.db.one("SELECT * FROM orders WHERE id=?", c.order["id"])))
@@ -306,6 +308,8 @@ async def deliver(case_id, lines):
     ws = demo.live.get(case_id)
     if not ws:
         return
+    if any(u["phrase"] == "CHECKING" for u in lines):  # the page shows each check while the line about checking is spoken
+        await ws.send_json(dict(type="checks", checks=demo.case(case_id).decision()["checks"]))
     for n, u in enumerate(lines):
         audio = None
         if voice["on"]:
@@ -340,6 +344,18 @@ def meta(c):
 
 def session(c):
     return f"{demo.run}-K{c.id}"
+
+
+def look(given, check):
+    """The policy check as its own step in the trace: what was compared, and what came out."""
+    with trace.step("check_policy", "TOOL", given) as s:
+        x = check()
+        s.set(tool__name="check_policy", saboot__outcome=x["outcome"], saboot__rule=x["rule"])
+        s.out({c["what"]: c["value"] for c in x["checks"]})
+        return x
+
+
+Controller.look = staticmethod(look)
 
 
 def answered(s, c, lines, stage):
@@ -413,11 +429,15 @@ class Session:
         if pcm is not None:
             with trace.step("listen", "CHAIN", f"[{len(pcm) / 32000:.1f} s of audio]") as x:
                 text, heard_by = heard or await voice["ears"].hear(pcm)
+                missed = text is None
                 text = hearing.hide(hearing.tidy(text or ""))
                 x.set(saboot__listener=heard_by)
                 x.out(text)
             s.set(input__value=text)
             ms["listen"] = round((time.perf_counter() - t0) * 1000)
+            if not text and missed:  # they did speak, but no listener answered in time. Silence would feel like a dead line
+                self.held, self.work = b"", None
+                return act(self.c, "[not heard]", lambda: [self.c.say("REPEAT")])
             if not text:
                 self.held = b""
                 return []
@@ -426,7 +446,8 @@ class Session:
         await self.ws.send_json(dict(type="heard", text=text))
         check = pcm is not None and hearing.one_word(text) and self.c.case["stage"] in ("consent", "read_back")
         t = time.perf_counter()
-        jobs = [asyncio.to_thread(mind.ask, self.c.last_line(), text)]
+        topics = self.c.learned.topics(self.c.order["category"])
+        jobs = [asyncio.to_thread(mind.ask, self.c.last_line(), text, *([topics] if topics else []))]
         if check:
             jobs.append(asyncio.to_thread(self.check, pcm, text))
         (move, model, ms["think"], skipped), *more = await asyncio.gather(*jobs)
@@ -593,7 +614,8 @@ def numbers():
     for i in calls & set(passed):
         why[passed[i]] = why.get(passed[i], 0) + 1
     one = lambda q: db.one(q)["n"]
-    return dict(calls=len(calls), alone=len(calls - set(passed)), why=sorted(why.items(), key=lambda x: -x[1]),
+    return dict(gaps=one("SELECT COUNT(DISTINCT question) n FROM gaps WHERE state='open'"), learned=one("SELECT COUNT(*) n FROM answers WHERE state='approved'"), helped=one("SELECT COALESCE(SUM(used-failed),0) n FROM answers"),
+                calls=len(calls), alone=len(calls - set(passed)), why=sorted(why.items(), key=lambda x: -x[1]),
                 refunds=one("SELECT COUNT(*) n FROM actions WHERE kind='refund' AND state NOT IN ('failed')"), consents=one("SELECT COUNT(*) n FROM consents"), actions=one("SELECT COUNT(*) n FROM actions"),
                 promises={r["state"]: r["n"] for r in db.all("SELECT state,COUNT(*) n FROM promises GROUP BY state")})
 
@@ -643,6 +665,77 @@ async def reply(id_: int, b: Reply, request: Request, x_console_key: str = Heade
         demo.db.c.execute("UPDATE promises SET state='kept' WHERE case_id=? AND about='person' AND state IN ('open','missed')", (id_,))
     if id_ in demo.live:
         await demo.live[id_].send_json(dict(type="receipt", receipt=receipt(c)))
+    return dict(ok=True)
+
+
+# ---- getting better: the team answers what Saboot could not -------------
+class Answer(BaseModel):
+    category: str = "all"
+    question: str
+    answer: str
+    source: str
+    name: str
+    gap: int | None = None
+
+
+class Who(BaseModel):
+    name: str
+
+
+def an_answer(id_):
+    a = demo.db.one("SELECT * FROM answers WHERE id=?", id_)
+    if not a:
+        raise HTTPException(404, "no such answer")
+    return a
+
+
+@app.get("/api/learn")
+def learned(request: Request, x_console_key: str = Header("")):
+    staff(request, x_console_key)
+    gaps = demo.db.all("SELECT g.id,g.question,g.case_id,o.item,o.category FROM gaps g JOIN cases c ON c.id=g.case_id JOIN orders o ON o.id=c.order_id WHERE g.state='open' ORDER BY g.id DESC")
+    return dict(gaps=gaps, answers=demo.db.all("SELECT * FROM answers ORDER BY id DESC"), categories={"all": "All products"} | {k: v["label"] for k, v in policy.VERSIONS[max(policy.VERSIONS)].items() if isinstance(v, dict)})
+
+
+@app.post("/api/learn")
+def write_answer(b: Answer, request: Request, x_console_key: str = Header("")):
+    staff(request, x_console_key)
+    if not b.name.strip():
+        raise HTTPException(400, "a name is needed")
+    id_, wrong = Learned(demo.db).draft(b.category, b.question[:300], b.answer[:400], b.source[:1500], b.name.strip()[:60], b.gap)
+    return dict(id=id_, problems=wrong)
+
+
+checks_today = {"day": "", "used": 0}  # every check uses a Future AGI credit
+
+
+@app.post("/api/learn/{id_}/check")
+async def check_answer(id_: int, request: Request, x_console_key: str = Header("")):
+    staff(request, x_console_key)
+    a, today, shop = an_answer(id_), time.strftime("%Y-%m-%d"), demo.here
+    if checks_today["day"] != today:
+        checks_today.update(day=today, used=0)
+    if checks_today["used"] >= int(os.environ.get("SABOOT_DAILY_CHECKS", 5 if PUBLIC else 50)):
+        raise HTTPException(429, "no more checks today")
+    checks_today["used"] += 1
+    ok, why = await asyncio.to_thread(judge.supported, a["question"], a["text"], a["source"])
+    Learned(shop.db).checked(id_, ok, why, f"Future AGI, {judge.EVAL}")
+    return dict(passed=ok, reason=why)
+
+
+@app.post("/api/learn/{id_}/approve")
+def approve_answer(id_: int, b: Who, request: Request, x_console_key: str = Header("")):
+    staff(request, x_console_key)
+    an_answer(id_)
+    if not Learned(demo.db).approve(id_, b.name[:60]):
+        raise HTTPException(409, "it must pass the Future AGI check first, and needs a name")
+    return dict(ok=True)
+
+
+@app.post("/api/learn/{id_}/pause")
+def pause_answer(id_: int, request: Request, x_console_key: str = Header("")):
+    staff(request, x_console_key)
+    an_answer(id_)
+    demo.db.set("answers", id_, state="paused", eval_passed=None)
     return dict(ok=True)
 
 

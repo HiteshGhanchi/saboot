@@ -23,7 +23,7 @@ _who = contextvars.ContextVar("who", default={})
 where = "off"
 
 NUM = r"(?:शून्य|ज़ीरो|जीरो|zero|एक|ek|one|दो|do|two|तीन|teen|three|चार|char|four|पाँच|पांच|paanch|five|छह|छः|chhe|six|सात|saat|seven|आठ|aath|eight|नौ|nau|nine)"
-MASKS = [(re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[email]"), (re.compile(r"[\w.-]{2,}@[a-zA-Z]{2,}"), "[upi]"), (re.compile(r"(?<![\w-])\+?\d(?:[ -]?\d){7,}(?!\w)"), "[number]"),
+MASKS = [(re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[email]"), (re.compile(r"[\w.-]{2,}@[a-zA-Z]{2,}"), "[upi]"), (re.compile(r"(?<![\w-])(?!20\d\d-[01]\d-[0-3]\d(?![\w-]| \d))\+?\d(?:[ -]?\d){7,}(?!\w)"), "[number]"),
          (re.compile(rf"(?<!\w){NUM}(?:[\s,]+{NUM}){{5,}}(?!\w)", re.I), "[number]")]
 
 

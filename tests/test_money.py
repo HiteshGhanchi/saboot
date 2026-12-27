@@ -101,14 +101,14 @@ def test_promise_with_reference_then_yes(w):
 
 
 def test_legal_floor_is_never_refused():
-    for reason, paise, pay, flag, ver, d in itertools.product([*policy.LEGAL_FLOOR, "none"], [100, 200_000, 200_001], ["UPI", "COD"], [0, 1], [3, 9], [None, "2025-01-01", "2027-01-04"]):
-        x = policy.decide(dict(paise=paise, payment=pay, flagged=flag, policy_version=ver, item="k"), reason, d, date(2027, 1, 5)); assert x["outcome"] != "refuse"
+    for reason, paise, pay, flag, ver, d in itertools.product([*policy.LEGAL_FLOOR, "none"], [100, 200_000, 200_001], ["UPI", "COD"], [0, 1], [4, 9], [None, "2025-01-01", "2027-01-04"]):
+        x = policy.decide(dict(paise=paise, payment=pay, flagged=flag, policy_version=ver, item="k", id="x", category="kitchen"), reason, d, date(2027, 1, 5)); assert x["outcome"] != "refuse"
         if x["outcome"] == "offer":
-            assert not flag and ver == 3
+            assert not flag and ver == 4
             if x["options"][0]["kind"] == "refund": assert paise <= 200_000 and pay != "COD"
             if reason in policy.NEEDS_PHOTO: assert set(x["must_say"]) == {"refund", "replacement"}
 
 
-@pytest.mark.parametrize("d,want", [("2026-12-29", "offer"), ("2026-12-28", "refuse"), (None, "person")])
+@pytest.mark.parametrize("d,want", [("2026-12-26", "offer"), ("2026-12-25", "refuse"), (None, "person")])
 def test_changed_mind_window(d, want):
-    order = dict(paise=100, payment="UPI", flagged=0, policy_version=3, item="k"); assert policy.decide(order, "changed_mind", d, date(2027, 1, 5))["outcome"] == want
+    order = dict(paise=100, payment="UPI", flagged=0, policy_version=4, item="k", id="x", category="kitchen"); assert policy.decide(order, "changed_mind", d, date(2027, 1, 5))["outcome"] == want

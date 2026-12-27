@@ -99,5 +99,5 @@ A computer voice plays the caller, at phone quality and in real time. `twilio` a
 ## Known limits
 
 - **No real phone company has called it yet.** The formats follow their documentation and are tested with our own imitation of them.
-- **Every caller is the demo customer.** A real shop must look up the caller's number. A number can be faked, so it should confirm only what the caller already says until they prove who they are (level T1 in [ARCHITECTURE.md](ARCHITECTURE.md)).
+- **Every caller is the demo customer.** A real shop must look up the caller's number. A number can be faked, so it should confirm only what the caller already says until they prove who they are (level T1 in [DESIGN.md](DESIGN.md)).
 - On a public server each caller gets a private demo shop, so the photo cannot be added from the page there. The pickup path works.

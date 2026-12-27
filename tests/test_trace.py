@@ -37,7 +37,7 @@ def test_private_numbers_are_hidden(t, out): assert trace.mask(t) == out
 
 
 def test_unreachable_tracing_does_not_break_a_call(w, monkeypatch):
-    for k in ("FI_API_KEY", "FI_SECRET_KEY"): monkeypatch.setenv(k, "x")
+    monkeypatch.setattr(trace, "secret", lambda name: "x")
     monkeypatch.setenv("FI_BASE_URL", "http://127.0.0.1:9"); assert "Future AGI" in trace.start()
     id_, t = begin(w)
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws: until(ws); ws.send_json(dict(type="text", text="टूटा है")); assert until(ws)[-1]["receipt"]["stage"] == "photo"
@@ -51,3 +51,10 @@ def test_public_visitors_have_their_own_shops(w, monkeypatch):
         until(ws); ws.send_json(dict(type="text", text="टूटा है")); until(ws); ws.send_json(dict(type="text", text="पैसे वापस")); assert ws.receive_json()["type"] == "limit"
     b.post("/api/demo", json=dict(do="reset")); assert len(a.get("/api/console").json()["cases"]) == 1
     monkeypatch.setattr(A.demo, "KEEP", 2); TestClient(A.app).get("/"); assert len(A.demo.all) == 2
+
+
+def test_a_date_is_not_a_phone_number():
+    """The policy check compares today with the last day, so the trace has to show both."""
+    from saboot.agent.trace import mask
+    assert mask('{"today": "2027-01-05"}') == '{"today": "2027-01-05"}'
+    for number in ("98765 43210", "2027-0105-1234", "2027-01-05-1234", "2027-01-05 1234 5678", "+91 98765-43210"): assert "[number]" in mask(number), number

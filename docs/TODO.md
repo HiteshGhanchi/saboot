@@ -19,7 +19,9 @@ Updated 27 December 2026. Times are Indian time.
 | Voice | Works in spoken calls made with computer voices. Not yet tried with a person's voice |
 | Phone calls | Code done and tested with an imitation of the phone companies. **No call from a real phone yet** |
 | Tracing and hosted evals | Working with Future AGI. Four evals of the comparison have no answer yet because of its rate limit |
-| 20 test calls | 20 of 20 with the real model |
+| 20 test calls | 20 of 20 with the real model, played again on 27 December with the new return rules. The Future AGI scores in RESULTS.md are from the run before that |
+| Return rules | 36 of 36 new sentences right with the real model ([POLICY.md](../evals/POLICY.md)) |
+| Teaching new answers | Done and filmed: a wrong answer stopped by Future AGI, the right one used on the next call |
 | Comparison: the model speaking freely against Saboot | Run. Both do well, so do not claim Saboot is more truthful |
 | Container for the cloud | Built and tested on a laptop, **not deployed** |
 
@@ -29,7 +31,7 @@ Updated 27 December 2026. Times are Indian time.
 
 ## Talk to it yourself
 
-Start it, open http://localhost:8000/shop, pick the **kettle** and press Start call.
+Start it, open http://localhost:8000/shop, pick the **kettle** and press Call support.
 
 ```powershell
 .venv\Scripts\python -m saboot

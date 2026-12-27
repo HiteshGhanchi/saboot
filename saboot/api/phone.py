@@ -285,7 +285,8 @@ class PhoneCall(A.Session):
         self.keys, self.lost, self.jobs = "", 0, set()
 
     def orders(self):
-        """The demo shop has one customer, so every caller is that customer. A real shop would look the number up here."""
+        """The demo has no real phone numbers, so a caller may ask about any of its orders. A real shop looks up the calling number here
+        and returns only that customer's orders."""
         return A.demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC")
 
     async def open(self, order):
