@@ -45,7 +45,9 @@ Sign in to AWS, pick the Mumbai region, open [CloudShell](https://ap-south-1.con
 git clone https://github.com/HiteshGhanchi/saboot && cd saboot && bash deploy/ec2.sh
 ```
 
-[The script](../deploy/ec2.sh) asks for each key once and keeps it encrypted in Parameter Store. Then it starts the server, builds the container on it and prints the live link. Run it again to update.
+A new AWS account may not have CloudShell yet. Then install the [AWS CLI](https://aws.amazon.com/cli/) on your computer, run `aws login`, and run the same script in Git Bash, Linux or macOS.
+
+[The script](../deploy/ec2.sh) takes each key from your environment, or asks for it once, and keeps it encrypted in Parameter Store. Then it starts the server, builds the container on it and prints the live link. Run it again to update.
 
 `NVIDIA_API_KEY` is only for a hackathon demo with the made-up shop. Press Enter to skip it for anything else.
 
