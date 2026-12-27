@@ -48,7 +48,7 @@ Start it, open http://localhost:8000/shop, pick the **kettle** and press Call su
 
 ## Optional: a public link
 
-Not required. Follow [DEPLOY.md](DEPLOY.md). It needs Google Cloud billing and a small paid Groq balance, because the free limit runs out after about 12 calls.
+Not required. Follow [DEPLOY.md](DEPLOY.md). It needs an AWS or Google Cloud account and a small paid Groq balance, because the free limit runs out after about 12 calls.
 
 ## Known limits, in case judges ask
 

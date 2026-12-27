@@ -1,6 +1,6 @@
 # Putting Saboot online
 
-**Choice: one Docker container on Google Cloud Run in Mumbai (`asia-south1`).** It is close to the customers, handles the live call connection for up to 60 minutes, sleeps when nobody calls, and gives an https address, which browsers require before they allow a microphone.
+**Choice: one Docker container on one small AWS server in Mumbai (EC2, `ap-south-1`).** It is close to the customers, always awake, and has an https address, which browsers require for the microphone. The same container also runs on Google Cloud Run, which sleeps when nobody calls.
 
 The hackathon does not ask for a hosted link. It asks for a public repo, setup steps and a video. A link lets judges try it.
 
@@ -35,7 +35,29 @@ docker run --rm -p 8080:8080 --env-file .env saboot
 
 Open http://localhost:8080. Copy `.env.example` to `.env` and fill it in first.
 
-## Put it on Cloud Run
+## Put it on AWS
+
+About $0.72 a day before tax, day and night: a `t3.small` server (2 processors, 2 GB), its disk and its address, at AWS's Mumbai prices in December 2026.
+
+Sign in to AWS, pick the Mumbai region, open [CloudShell](https://ap-south-1.console.aws.amazon.com/cloudshell/home?region=ap-south-1), AWS's terminal in the browser, and run:
+
+```bash
+git clone https://github.com/HiteshGhanchi/saboot && cd saboot && bash deploy/ec2.sh
+```
+
+[The script](../deploy/ec2.sh) asks for each key once and keeps it encrypted in Parameter Store. Then it starts the server, builds the container on it and prints the live link. Run it again to update.
+
+`NVIDIA_API_KEY` is only for a hackathon demo with the made-up shop. Press Enter to skip it for anything else.
+
+- **https without buying a domain:** the link uses [sslip.io](https://sslip.io), a free service whose names point at the address written in them. [Caddy](https://caddyserver.com) gets the certificate and passes calls to Saboot.
+- **Open to the internet:** only ports 80 and 443. There is no SSH. For a terminal, use Connect, then Session Manager, on the server's page.
+- **The server's permissions:** it can read its own keys, and the container cannot use the server's AWS identity.
+
+**To take it down, and stop paying:** `bash deploy/ec2.sh delete`
+
+**Tested on a laptop on 27 December 2026** with 2 processors and 1.5 GB, behind Caddy with https: a two-turn spoken call gave the right answers and used about 420 MB of memory. The AWS steps themselves need an account and are checked when it is deployed.
+
+## Or on Google Cloud Run
 
 You need a Google Cloud project with billing on. Nothing to install: open [Cloud Shell](https://shell.cloud.google.com), Google's terminal in the browser, and run:
 
@@ -51,7 +73,7 @@ git clone https://github.com/HiteshGhanchi/saboot && cd saboot && bash deploy/cl
 
 `NVIDIA_API_KEY` is only for a hackathon demo with the made-up shop. Press Enter to skip it for anything else.
 
-**Tested on a laptop on 27 December 2026, with 2 processors and 2 GB:** the image is 915 MB and used about 360 MB of memory. Two spoken calls at the same time gave the right answers, with the first sound 3.4 to 4.3 seconds after the customer stopped.
+**Tested on a laptop with 2 processors and 2 GB:** the image is 915 MB and used about 360 MB of memory. Two spoken calls at the same time gave the right answers, with the first sound 3.4 to 4.3 seconds after the customer stopped.
 
 **Why these settings**
 
