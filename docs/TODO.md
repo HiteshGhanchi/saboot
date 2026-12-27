@@ -4,7 +4,7 @@ Updated 27 December 2026. Times are Indian time.
 
 | By | What | Who |
 |---|---|---|
-| 31 Dec | Watch both videos once with sound, then upload them to YouTube as unlisted. They are in [docs/video](video), but GitHub may only offer them as downloads | You |
+| 31 Dec | Watch both videos once with sound. They are in [docs/video](video) and linked from the README | You |
 | 3 Jan | Talk to it yourself (below), and call it from your phone ([PHONE.md](PHONE.md)) | You |
 | 6 Jan | Submit. The text is in [SUBMISSION.md](SUBMISSION.md) | You |
 | **7 Jan, 11:59 PM** | Submissions close | |

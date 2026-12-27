@@ -10,9 +10,9 @@ A Hinglish customer support voice agent that only says what it can prove. It han
 
 For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
 
-[![A torn parcel above a city at night, with the word Broken](docs/images/video.jpg)](docs/video/saboot-story.mp4)
+[![Moments from the demo video. Click to watch it with sound.](docs/images/video.webp)](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)
 
-**Watch it:** [the story, 2 min 57 s](docs/video/saboot-story.mp4), and [the same call uncut, 1 min 40 s](docs/video/saboot-call-uncut.mp4). If GitHub does not play it, press the download button on that page.
+**[▶ Watch the video with sound, 2 min 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)** or [the same call uncut, 1 min 40 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4).
 
 **See it:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. The recordings are made by the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
 

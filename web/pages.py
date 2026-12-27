@@ -57,7 +57,7 @@ def swap(t, *pairs):
 def main(out):
     if out.exists(): shutil.rmtree(out) if (out / ".nojekyll").exists() else sys.exit(f"{out} exists and was not made by this script")
     shop, console = record()
-    shutil.copytree(API / "static", out / "static"); (out / ".nojekyll").touch()
+    shutil.copytree(API / "static", out / "static"); shutil.copytree("docs/video", out / "video"); (out / ".nojekyll").touch()
     page = lambda name: (API / f"{name}.html").read_text(encoding="utf-8")
     replay = (ROOT / "web/replay.js").read_text(encoding="utf-8")
     script = lambda rec: "<script>const REC=" + json.dumps(rec, ensure_ascii=False).replace("<", "\\u003c") + ";\n" + replay + "</script>\n<script>"

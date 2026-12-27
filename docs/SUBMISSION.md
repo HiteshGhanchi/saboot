@@ -6,7 +6,7 @@ Everything the [participant guide](https://spaces.geekroom.co.in/images/programs
 |---|---|
 | Public GitHub repo with a clear README | https://github.com/HiteshGhanchi/saboot |
 | Setup steps another team could follow | [README](../README.md#run-it-windows) |
-| A 2 to 3 minute demo video | [The story, 2 min 57 s](https://github.com/HiteshGhanchi/saboot/blob/main/docs/video/saboot-story.mp4) and [the same call uncut, 1 min 40 s](https://github.com/HiteshGhanchi/saboot/blob/main/docs/video/saboot-call-uncut.mp4). A YouTube link plays more easily, so use that if you upload them |
+| A 2 to 3 minute demo video | [The story, 2 min 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4) and [the same call uncut, 1 min 40 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4) |
 | Track, stack and problem | Below |
 | Screenshots of Future AGI traces and evals | [docs/images](images), explained in [BONUS.md](BONUS.md) |
 | One paragraph on hallucination | Below |
