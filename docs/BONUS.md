@@ -1,5 +1,7 @@
 # Future AGI bonus: what to show
 
+The full account, with the raw verdicts: [FUTURE_AGI.md](FUTURE_AGI.md). This page has the screenshots.
+
 The guide gives up to 10 extra points for tracing and evals "used during the build, shown in the demo". It asks for three things.
 
 Future AGI is not only used for testing here. It also decides what Saboot may be taught, while it runs.

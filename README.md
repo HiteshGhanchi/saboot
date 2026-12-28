@@ -8,7 +8,18 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 
 **Stack:** Python, FastAPI and SQLite. Open models for listening (Maya), turn-taking (Smart Turn) and voice (Indic Tiny TTS). Nemotron 3.5 Super 120B on NVIDIA's free test service to understand the customer, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram as second listener. Future AGI for traces, evals, and the check on everything Saboot is taught.
 
-For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
+## For judges
+
+| To check | Look at |
+|---|---|
+| **How Future AGI is used**, in detail | **[docs/FUTURE_AGI.md](docs/FUTURE_AGI.md)**: traces, evals, a live block on wrong answers, and what the evals made us fix |
+| That the scores are real | `python evals/evidence.py` recomputes them from the [234 raw verdicts](evals/evidence/verdicts.jsonl). No keys needed |
+| What the evals caught | [evals/BEFORE_AFTER.md](evals/BEFORE_AFTER.md): 14 failed verdicts, 11 of them pass today |
+| One call through every step | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| How it avoids making things up | [Below](#how-it-avoids-hallucinating) |
+| What is simulated | [Below](#what-is-simulated) |
+
+Everything here was built after 15 December 2026. For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
 
 [![Moments from the demo video. Click to watch it with sound.](docs/images/video.webp)](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)
 
@@ -17,6 +28,18 @@ For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do:
 **Talk to it:** https://saboot.3-111-115-131.sslip.io/shop. Pick an order, press **Call support**, allow the microphone and speak in Hinglish. Each visitor gets their own demo shop. It runs on one small AWS server for the hackathon.
 
 **Or just watch and listen:** https://hiteshghanchi.github.io/saboot/ shows the site with recorded calls. Press **Call support**: the jeans, sneakers and smart watch calls play with sound. The replies come from the real server code, with the model's answers written by hand (`web/pages.py`). To talk to Saboot, run it as below.
+
+## Check it without keys
+
+The install takes a few minutes, the checks take seconds. For Mac or Linux. On Windows, use `.venv\Scripts\python` in place of `.venv/bin/python`.
+
+```bash
+git clone https://github.com/HiteshGhanchi/saboot && cd saboot
+python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
+.venv/bin/python -m pytest -q          # every automatic test
+.venv/bin/python evals/run.py          # 20 whole calls, with the model's answers given
+.venv/bin/python evals/evidence.py     # the Future AGI scores, from the raw verdicts
+```
 
 ## Run it (Windows)
 
@@ -108,6 +131,8 @@ In the video, the team writes "2 years" where the warranty card says 1. The eval
 Saboot also answers phone calls: from a phone on your Wi-Fi through Asterisk (free, open source), or on a real number through Exotel or Twilio. Setup, costs and what has been tested: [docs/PHONE.md](docs/PHONE.md).
 
 ## Tracing and evals with Future AGI
+
+What it does here and what it found: **[docs/FUTURE_AGI.md](docs/FUTURE_AGI.md)**. This part is how to run it.
 
 Every customer turn is one trace, with a step for listening, the model, the decision, the policy check, the payment gateway and the records the reply rests on. Set `FI_API_KEY` and `FI_SECRET_KEY` (Future AGI, Keys > Add API Key) and restart: traces appear under Observe in the project `saboot-support-agent`. Without keys they are only written to `data/traces.jsonl`.
 

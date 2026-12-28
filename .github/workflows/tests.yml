@@ -16,3 +16,4 @@ jobs:
       - run: python -m pytest -q
       - run: python evals/run.py
       - run: python evals/compare.py check
+      - run: python evals/evidence.py
