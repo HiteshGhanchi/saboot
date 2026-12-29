@@ -2,7 +2,9 @@
 import time
 
 import saboot.api.app as A
+from saboot.agent import photo as photos
 from saboot.core.evidence import records
+from saboot.sim.seed import owner
 
 real = A.mind
 NONE = dict(danger=False, intent="answer_to_agent", problem="none", wants="none", does_not_want="none", consent="not_asked", asks_to_confirm="nothing")
@@ -42,12 +44,12 @@ def play(w, case, live):
     """live: ask the real model, except in steps marked given, which only set the scene."""
     me = A.mind
     A.demo.reset()
-    c = w.post("/api/calls", json=dict(order_id=case["order"])).json(); h = {"X-Case-Token": c["token"]}; rows = []
+    w.post("/api/signin", json=dict(customer=owner(case["order"]))); c = w.post("/api/calls", json=dict(order_id=case["order"])).json(); h = {"X-Case-Token": c["token"]}; rows = []
     with w.websocket_connect(f"/ws/{c['case_id']}?token={c['token']}") as ws:
         until(ws)
         for s in case["steps"]:
             if "photo" in s:
-                w.post(f"/api/cases/{c['case_id']}/photo", content=b"\xff\xd8\xff1", headers=h); m = until(ws); said = "[photo added]"
+                w.post(f"/api/cases/{c['case_id']}/photo", content=photos.sample(), headers=h); m = until(ws); said = "[photo added]"
             else:
                 me.form = None if live and not s.get("given") else s["form"]; ws.send_json(dict(type="text", text=s["say"])); m = until(ws); said = s["say"]
                 if me.out: raise DailyLimit

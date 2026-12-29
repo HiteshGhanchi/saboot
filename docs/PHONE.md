@@ -7,6 +7,7 @@ The caller dials, Saboot answers, and they talk. No page is needed.
 | What happens | Record |
 |---|---|
 | The phone company opens a connection to `/phone/<key>` | caller's number, call id |
+| Saboot looks up the number | `+910000000101` → customer `C-101`, Asha. From here only her orders exist for this call |
 | Saboot greets and asks which item it is about | no case yet |
 | "हेलो, मेरा केटल टूटा हुआ आया है" | item *kettle* → order `SB-10482`, case `K-1` opened, `channel: phone` |
 | "kettle का ऑर्डर मिल गया", then it asks for a photo | reason: damaged |
@@ -18,6 +19,7 @@ From the moment the order is known, a phone call runs through the same code as a
 
 ## What is different without a screen
 
+- **Whose orders:** only those of the account the number belongs to. A number on no account gets no order information, and safety warnings still work ([CHECKS.md](CHECKS.md)).
 - **Finding the order:** by the item's name, or the last three digits of the order number, spoken or on the keypad. After three failed tries Saboot says it cannot find the order and ends the call.
 - **Yes and no buttons** become keys 1 and 2. They work only after the question was heard to its end and the keys were explained.
 - **Photo:** the caller can add it on the order page while on the line. The page shows that they are on the phone. Without a photo the item is checked at pickup.
@@ -80,6 +82,14 @@ To stop it: `docker compose --env-file .env -f exchange/compose.yml down`
 
 **Twilio (paid account):** set the number's voice webhook to `https://YOUR-ADDRESS/phone/YOUR-KEY`, method POST.
 
+**To try it with your own phone,** tell the server which demo customer your number stands for. Keep this in the server's settings, never in the code:
+
+```powershell
+$env:SABOOT_CALLERS = "YOUR-NUMBER=C-101"
+```
+
+The calling app from part A signs in with a password, so it stands for `C-101`. `SABOOT_APP_ACCOUNT` changes that.
+
 The key is the only lock on this door. Anyone who has it can use up your listening and model credit, so treat it like a password. `SABOOT_DAILY_TURNS` limits the damage on a public server.
 
 ## Test it without a phone
@@ -99,5 +109,5 @@ A computer voice plays the caller, at phone quality and in real time. `twilio` a
 ## Known limits
 
 - **No real phone company has called it yet.** The formats follow their documentation and are tested with our own imitation of them.
-- **Every caller is the demo customer.** A real shop must look up the caller's number. A number can be faked, so it should confirm only what the caller already says until they prove who they are (level T1 in [DESIGN.md](DESIGN.md)).
+- **A caller's number can be faked.** So a call can never change where money goes or where a parcel goes. Someone who fakes a number could still hear about that customer's orders. A one-time code by SMS would close this, and it is not built.
 - On a public server each caller gets a private demo shop, so the photo cannot be added from the page there. The pickup path works.

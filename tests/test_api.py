@@ -8,9 +8,11 @@ from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
 import saboot.api.app as A
+from saboot.agent import photo as photos
+from saboot.sim.seed import owner
 from test_calls import BASE
 
-SAID = {}
+SAID, JPG = {}, photos.sample()
 
 
 class Fake:
@@ -26,7 +28,7 @@ def w(monkeypatch):
 
 
 def begin(w, order="SB-10482"):
-    r = w.post("/api/calls", json=dict(order_id=order)).json(); return r["case_id"], r["token"]
+    assert w.post("/api/signin", json=dict(customer=owner(order))).status_code == 200; r = w.post("/api/calls", json=dict(order_id=order)).json(); return r["case_id"], r["token"]
 
 
 def until(ws, kind="receipt"):
@@ -41,7 +43,7 @@ def test_full_refund_over_the_wire(w):
     id_, t = begin(w); h = {"X-Case-Token": t}
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
         until(ws); ws.send_json(dict(type="text", text="टूटा है")); assert until(ws)[-1]["receipt"]["stage"] == "photo"
-        assert w.post(f"/api/cases/{id_}/photo", content=b"\xff\xd8\xff123", headers=h).status_code == 200; assert until(ws)[-1]["receipt"]["stage"] == "options"
+        assert w.post(f"/api/cases/{id_}/photo", content=JPG, headers=h).status_code == 200; assert until(ws)[-1]["receipt"]["stage"] == "options"
         ws.send_json(dict(type="text", text="पैसे वापस")); until(ws)
         ws.send_json(dict(type="text", text="हाँ भेज दो")); r = until(ws)[-1]["receipt"]
     assert r["action"]["state"] == "pending" and r["action"]["bank_ref"] is None and r["promises"][0]["due_on"] == "2027-01-14"
@@ -62,7 +64,7 @@ def test_other_customers_are_kept_out(w):
 
 
 def test_bad_input(w):
-    id_, t = begin(w); h = {"X-Case-Token": t}
+    id_, t = begin(w); h = {"X-Case-Token": t}; assert w.post(f"/api/cases/{id_}/photo", content=JPG, headers=h).status_code == 409; A.demo.case(id_).put("photo")
     assert w.post(f"/api/cases/{id_}/photo", content=b"<script>", headers=h).status_code == 400 and w.post(f"/api/cases/{id_}/photo", content=b"\xff\xd8\xff" + b"0" * 6_100_000, headers=h).status_code == 413
     assert w.post("/api/calls", json=dict(order_id="x")).status_code == 404 and w.post("/api/demo", json=dict(do="rm")).status_code == 400
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
@@ -95,7 +97,7 @@ def test_pages_and_address(w):
 def test_lost_gateway_reply_can_be_shown_from_the_console(w):
     id_, t = begin(w); h = {"X-Case-Token": t}; w.post("/api/demo", json=dict(do="gateway", value="timeout_after"))
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
-        until(ws); ws.send_json(dict(type="text", text="टूटा है")); until(ws); w.post(f"/api/cases/{id_}/photo", content=b"\xff\xd8\xff1", headers=h); until(ws)
+        until(ws); ws.send_json(dict(type="text", text="टूटा है")); until(ws); w.post(f"/api/cases/{id_}/photo", content=JPG, headers=h); until(ws)
         for x in ("पैसे वापस", "हाँ भेज दो"): ws.send_json(dict(type="text", text=x)); r = until(ws)[-1]["receipt"]
     assert r["action"]["state"] == "unknown" and w.get("/api/console").json()["gateway"] == "timeout_after"
     w.post("/api/demo", json=dict(do="gateway", value="ok")); w.post("/api/demo", json=dict(do="retry")); assert w.get(f"/api/cases/{id_}", headers=h).json()["action"]["state"] == "pending" and len(A.demo.gw.requests) == 1

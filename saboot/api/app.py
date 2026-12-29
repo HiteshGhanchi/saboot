@@ -12,7 +12,7 @@ import threading
 import time
 from collections import OrderedDict
 from contextlib import asynccontextmanager
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect
@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from ..agent import judge, trace
+from ..agent import judge, photo as photos, trace
 from ..agent.mind import Mind
 from ..core import hearing, policy
 from ..core.controller import Controller
@@ -52,7 +52,7 @@ class Demo:
             for x in ("", "-wal", "-shm"):
                 Path(str(self.path) + x).unlink(missing_ok=True)
         self.db, self.gw, self.photos = DB(str(self.path or ":memory:"), self.clock), trace.Gateway(Gateway()), {}
-        self.run, self.turns = secrets.token_hex(3), 0
+        self.run, self.turns, self.signed_in = secrets.token_hex(3), 0, {}  # signed_in: what the browser keeps → customer
         seed(self.db)
 
     def clock(self):
@@ -207,10 +207,35 @@ def order_view(o):
                 model=p.get("model"), sku=p.get("sku"), warranty=until and until.isoformat())
 
 
+class SignIn(BaseModel):
+    customer: str
+
+
+def me(request):
+    """The signed-in customer, or None. The browser only holds a random key, so it cannot name an account it did not sign in to."""
+    return demo.signed_in.get(request.cookies.get("account", ""))
+
+
+@app.post("/api/signin")
+def sign_in(b: SignIn, r: Response):
+    """The demo signs in without a password, because its customers are made up. A real shop's own login takes this place."""
+    if not demo.db.one("SELECT 1 FROM customers WHERE id=?", b.customer):
+        raise HTTPException(404, "no such customer")
+    key = secrets.token_urlsafe(24)
+    demo.signed_in[key] = b.customer
+    while len(demo.signed_in) > 500:
+        demo.signed_in.pop(next(iter(demo.signed_in)))
+    r.set_cookie("account", key, httponly=True, samesite="lax")
+    return dict(ok=True)
+
+
 @app.get("/api/orders")
-def orders():
+def orders(request: Request):
+    """Only the orders of the signed-in account."""
+    who = me(request)
     calling = {demo.case(i).order["id"] for i, ws in demo.live.items() if isinstance(ws, phone.Line)}
-    return dict(today=demo.db.today().isoformat(), customers=demo.db.all("SELECT * FROM customers ORDER BY id"), orders=[order_view(o) | dict(on_phone=o["id"] in calling) for o in demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC, id DESC")])
+    return dict(today=demo.db.today().isoformat(), me=who, customers=demo.db.all("SELECT id,name,city,since FROM customers ORDER BY id"),
+                orders=[order_view(o) | dict(on_phone=o["id"] in calling) for o in demo.db.all("SELECT * FROM orders WHERE customer_id=? ORDER BY placed_at DESC, id DESC", who)])
 
 
 @app.get("/api/status")
@@ -224,13 +249,15 @@ class Start(BaseModel):
 
 
 @app.post("/api/calls")
-def start(b: Start):
-    if not demo.db.one("SELECT 1 FROM orders WHERE id=?", b.order_id):
-        raise HTTPException(404, "no such order")
+def start(b: Start, request: Request):
+    if not demo.db.one("SELECT 1 FROM orders WHERE id=? AND customer_id=?", b.order_id, me(request)):
+        raise HTTPException(404, "no such order on this account")
     old = demo.db.one("SELECT id FROM cases WHERE order_id=? AND stage!='closed' ORDER BY id DESC", b.order_id)
     c = Controller(demo.db, demo.gw, case_id=old["id"]) if old else Controller(demo.db, demo.gw, order_id=b.order_id)
     if not c.case["data"].get("token"):
         c.put(token=secrets.token_urlsafe(18))
+    if not c.get("caller"):
+        c.fact("caller", "signed in to the account", "order page", "recorded")
     return dict(case_id=c.id, token=c.case["data"]["token"])
 
 
@@ -256,17 +283,42 @@ def get_case(id_: int, x_case_token: str = Header("")):
 
 
 @app.post("/api/cases/{id_}/photo")
-async def photo(id_: int, r: Request, x_case_token: str = Header("")):
+async def photo(id_: int, r: Request, x_case_token: str = Header(""), sample: str = ""):
+    """sample: the demo page's two stand-ins. "ok" skips the check, which only makes sense while no real money moves. "ai" is checked like any photo."""
     c, b = owned(id_, x_case_token), bytearray()
+    if c.case["stage"] != "photo":
+        raise HTTPException(409, "no photo is needed right now")
     async for part in r.stream():
         b += part
         if len(b) > 6_000_000:
             raise HTTPException(413, "the photo is too large")
-    if not (b[:3] == b"\xff\xd8\xff" or b[:8] == b"\x89PNG\r\n\x1a\n"):
-        raise HTTPException(400, "a JPEG or PNG photo is needed")
-    demo.photos[id_] = bytes(b)
-    await deliver(id_, act(c, "[photo added]", c.photo))
+    b, code = photos.sample(sample == "ai") if sample in ("ok", "ai") else bytes(b), c.case["data"].get("photo_code")
+    try:
+        await asyncio.to_thread(photos.read, b)
+    except photos.NotAPhoto:
+        raise HTTPException(400, "a JPEG or PNG photo is needed") from None
+    if sample != "ok":
+        if not demo.spend():
+            raise HTTPException(429, "the limit for today is reached")
+        if photos.on:
+            await deliver(id_, [c.say("WAIT.photo")])
+    with trace.turn(session(c), c.order["customer"], "[photo added]", ["page"], **meta(c)) as s:
+        with trace.step("decide", "CHAIN", {"stage": "photo", "customer": "[photo added]"}) as d:
+            x = dict(doubts=[], notes=["the demo's sample photo, not checked"], code=code) if sample == "ok" else await asyncio.to_thread(check_photo, c, b, code)
+            lines = c.photo(x)  # nothing if the call moved on while the photo was being checked
+            d.out([dict(phrase=u["phrase"], evidence=u["evidence"]) for u in lines])
+        answered(s, c, lines, "photo")
+    if not lines:
+        raise HTTPException(409, "no photo is needed right now")
+    demo.photos[id_] = b
+    await deliver(id_, lines)
     return dict(ok=True)
+
+
+def check_photo(c, b, code):
+    got = c.get("delivered")
+    others = [p["print"] for p in demo.db.all("SELECT print FROM photos WHERE order_id!=? AND print IS NOT NULL", c.order["id"])]
+    return photos.check(b, c.order["item"], c.case["data"].get("reason"), got and date.fromisoformat(got["value"][:10]), demo.clock(), others, code)
 
 
 class Address(BaseModel):
@@ -635,6 +687,7 @@ def detail(id_: int, request: Request, x_console_key: str = Header("")):
     facts = [{**x, "value": rupees(int(x["value"]))[1]} if x["kind"] in ("paid", "short_paid") else x for x in db.all("SELECT * FROM facts WHERE case_id=? ORDER BY id", id_)]
     brief = [f"{c.order['item'].capitalize()}, {rupees(c.order['paise'])[1]}, paid by {c.order['payment']}.",
              f"Customer says: {f['reason'].replace('_', ' ')}." if "reason" in f else f"Customer's last words: “{last['text']}”" if last else "The customer has not said anything yet.",
+             *([f"Photo: {f['photo_check']}."] if "photo_check" in f else []),
              *(f"{'Worked' if t['worked'] else 'Did not work'}: {t['text']} ({t['source']})" for t in c.guides.of_case(id_)),
              f"{a['kind'].capitalize()} is {a['state']}." if a else (f"Rule: {d['rule']}." if d else "Nothing has been decided.")]
     return dict(brief=brief, case=dict(id=id_, stage=c.case["stage"], owner=c.case["owner"], order=c.order["id"], live=id_ in demo.live), facts=facts, decision=d, action=a,

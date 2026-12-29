@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from datetime import datetime
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS customers(id TEXT PRIMARY KEY, name TEXT, city TEXT, since TEXT);
+CREATE TABLE IF NOT EXISTS customers(id TEXT PRIMARY KEY, name TEXT, city TEXT, since TEXT, phone TEXT);
 CREATE TABLE IF NOT EXISTS products(item TEXT PRIMARY KEY, sku TEXT, model TEXT, warranty_months INTEGER, stock INTEGER, restock_on TEXT, excludes TEXT);
 CREATE TABLE IF NOT EXISTS guides(id INTEGER PRIMARY KEY, item TEXT, symptom TEXT);
 CREATE TABLE IF NOT EXISTS guide_steps(id INTEGER PRIMARY KEY, guide_id INTEGER, text TEXT, source TEXT);
@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS promises(id INTEGER PRIMARY KEY, case_id INTEGER, act
 CREATE TABLE IF NOT EXISTS turns(id INTEGER PRIMARY KEY, case_id INTEGER, text TEXT, second_text TEXT, move TEXT, model TEXT, ms TEXT, trace TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS utterances(id INTEGER PRIMARY KEY, case_id INTEGER, act TEXT, phrase TEXT, evidence TEXT, say TEXT, show TEXT, heard INTEGER DEFAULT 0, at TEXT);
 CREATE TABLE IF NOT EXISTS gateway_events(event_id TEXT PRIMARY KEY, payload TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS photos(id INTEGER PRIMARY KEY, case_id INTEGER, order_id TEXT, print TEXT, doubts TEXT, notes TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, case_id INTEGER, promise_id INTEGER, text TEXT, at TEXT);
 """
 

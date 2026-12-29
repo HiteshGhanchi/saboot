@@ -1,5 +1,6 @@
 """Runs one case. The model only says what it understood; this file decides what happens and what is said."""
 import json
+import secrets
 from datetime import date, timedelta
 
 from . import hearing, policy
@@ -147,7 +148,20 @@ class Controller:
         rule = x["rule"].split()[0]
         return {"R-6": "RULE.refuse", "R-12": "RULE.not_returnable", "R-11": "RULE.too_late", "R-7": "RULE.possible", "R-15": "RULE.warranty"}.get(rule, "RULE.in_time")
 
-    def photo(self):
+    def photo(self, check=None):
+        """check: what agent/photo.py found. Only a photo without a doubt is proof. The first doubt asks for a new one, the second goes to a person."""
+        c, x = self.case, check or {}
+        if c["stage"] != "photo" or x.get("code") != c["data"].get("photo_code"):  # not asked for, or checked before the code was given out
+            return []
+        doubts, notes = x.get("doubts", []), x.get("notes", [])
+        self.db.add("photos", case_id=self.id, order_id=self.order["id"], print=x.get("print"), doubts=doubts, notes=notes, at=self.db.now())
+        if doubts or notes:
+            i = self.fact("photo_check", "; ".join([*doubts, *notes]), "photo check", "contested" if doubts else "supporting")
+        if doubts and x.get("code"):
+            return [self.say("REVIEW", [f"F{i}"]), self.person("the photo could not be confirmed", [f"F{i}"])]
+        if doubts:
+            self.put(photo_code=str(secrets.randbelow(900) + 100))
+            return [self.ask_photo()]
         f = self.fact("photo", "received", "order page camera", "supporting")
         out = [self.say("FACT.photo", [f"F{f}"])]
         d = self.decision()
@@ -155,6 +169,12 @@ class Controller:
             self.put("options")
             out += self.options(d)
         return out
+
+    def ask_photo(self, again=False):
+        code = self.case["data"].get("photo_code")
+        if code:
+            return self.say("ASK.photo_code", code=(" ".join(number(int(d)) for d in code), code))
+        return self.say("ASK.photo_again" if again else "ASK.photo")
 
     def key(self, digit):
         """Phone keypad. It counts as an answer only after the question was heard to its end and the keys were explained."""
@@ -289,7 +309,7 @@ class Controller:
         if c["stage"] == "photo":
             if self.phone and set(hearing.words(text)) & NO_PHOTO and not answers:
                 return self.no_photo()
-            return [*answers, self.say("ASK.photo_again")]
+            return [*answers, self.ask_photo(again=True)]
         if answers:
             return answers
         if m["intent"] == "not_received":
@@ -425,7 +445,7 @@ class Controller:
             return [*(self.delivery(None, text) if reason == "late" else []), *looked, self.ask_consent(x["options"][0]["kind"])]
         if not self.get("photo"):
             self.put("photo")
-            return [self.say("SYMPATHY"), *looked, self.say("ASK.photo")]
+            return [self.say("SYMPATHY"), *looked, self.ask_photo()]
         self.put("options")
         return [self.say("SYMPATHY"), *looked, *self.options(self.decision())]
 

@@ -6,6 +6,7 @@ from pathlib import Path
 import httpx, numpy as np, soundfile as sf, websockets
 sys.path.insert(0, "."); sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
 from saboot.agent.mind_keys import secret
+from saboot.sim.seed import owner
 
 CALLS = {"otp": ("SB-10482", ["मेरा ओटीपी चार आठ दो नौ एक तीन है।"]),
     
@@ -34,7 +35,7 @@ def voice(text):
 async def call(name):
     order, lines = CALLS[name]
     clips = {t: await asyncio.to_thread(voice, t) for t in lines if t != "PHOTO"}
-    c = H.post(f"{URL}/api/calls", json={"order_id": order}).json()
+    H.post(f"{URL}/api/signin", json={"customer": owner(order)}); c = H.post(f"{URL}/api/calls", json={"order_id": order}).json()
     rng = np.random.default_rng(1); waits = []; mic = asyncio.Queue(); stop = False; log = []
     async with websockets.connect(f"{URL.replace('http', 'ws', 1)}/ws/{c['case_id']}?token={c['token']}", max_size=None, additional_headers={"Cookie": "; ".join(f"{k}={v}" for k, v in H.cookies.items())}) as ws:
         async def microphone():
@@ -59,7 +60,7 @@ async def call(name):
         await answer()
         for t in lines:
             if t == "PHOTO":
-                log.append("[photo]"); await asyncio.to_thread(lambda: H.post(f"{URL}/api/cases/{c['case_id']}/photo", content=b"\xff\xd8\xff0", headers={"X-Case-Token": c["token"]})); await answer(); continue
+                log.append("[photo]"); await asyncio.to_thread(lambda: H.post(f"{URL}/api/cases/{c['case_id']}/photo?sample=ok", headers={"X-Case-Token": c["token"]})); await answer(); continue
             log.append("Customer: " + t); idle.clear(); mic.put_nowait(clips[t]); await asyncio.sleep(.05); idle.clear(); await idle.wait()
             try: await answer(loop.time())
             except asyncio.TimeoutError: log.append("  NO ANSWER"); break

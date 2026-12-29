@@ -34,19 +34,23 @@ TAUGHT = [  # what Future AGI's eval said about these two answers on 27 December
 def record():
     from fastapi.testclient import TestClient
     from play import A, Player, until
+    from saboot.agent import photo as photos
+    from saboot.sim.seed import CUSTOMERS, owner
     A.mind = me = Player()
     cases = {c["order"]: c for c in HEARD}
     for line in (ROOT / "evals/data/calls.jsonl").read_text(encoding="utf-8").splitlines():
         c = json.loads(line); cases.setdefault(c["order"], c)  # the first call written for each order
     with TestClient(A.app) as w:
         A.demo.reset()
-        orders, calls = w.get("/api/orders").json(), []
+        calls, orders = [], None
+        for who in [c[0] for c in CUSTOMERS]:  # every account signs in once, because each sees only its own orders
+            w.post("/api/signin", json=dict(customer=who)); mine = w.get("/api/orders").json(); orders = orders or mine | dict(orders=[]); orders["orders"] += mine["orders"]
         for case in cases.values():
-            c = w.post("/api/calls", json=dict(order_id=case["order"])).json(); steps = []
+            w.post("/api/signin", json=dict(customer=owner(case["order"]))); c = w.post("/api/calls", json=dict(order_id=case["order"])).json(); steps = []
             with w.websocket_connect(f"/ws/{c['case_id']}?token={c['token']}") as ws:
                 hello = until(ws)
                 for s in case["steps"]:
-                    if "photo" in s: w.post(f"/api/cases/{c['case_id']}/photo", content=b"\xff\xd8\xff1", headers={"X-Case-Token": c["token"]})
+                    if "photo" in s: w.post(f"/api/cases/{c['case_id']}/photo", content=photos.sample(), headers={"X-Case-Token": c["token"]})
                     else: me.form = s["form"]; ws.send_json(dict(type="text", text=s["say"]))
                     messages = until(ws)
                     for m in messages:
@@ -70,7 +74,7 @@ def record():
         d["case"]["live"] = False
         for t in d["turns"]: t.update(model="recording", ms={}, trace=None)
     orders["orders"] = sorted((o for o in orders["orders"] if o["id"] in cases), key=lambda o: list(cases).index(o["id"]))
-    first = [o["customer"] for o in orders["orders"]]; orders["customers"].sort(key=lambda c: first.index(c["id"]) if c["id"] in first else 99)
+    first = [o["customer"] for o in orders["orders"]]; orders["customers"].sort(key=lambda c: first.index(c["id"]) if c["id"] in first else 99); orders["customers"] = [c for c in orders["customers"] if c["id"] in first]; orders["me"] = first[0]
     return dict(orders=orders, calls=calls), dict(console=console, cases=details, learn=learn)
 
 

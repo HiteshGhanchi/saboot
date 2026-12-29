@@ -58,7 +58,7 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
    ```powershell
    $env:GROQ_API_KEY = Read-Host "Groq key"
    ```
-3. Download the voice and turn-taking models, about 100 MB:
+3. Download the voice, turn-taking and photo-check models, about 330 MB:
 
    ```powershell
    .venv\Scripts\python deploy/get_models.py
@@ -127,6 +127,13 @@ Smoke, shock or burning stops the steps at once and goes to a person. The custom
 It also counts which help steps fix products. After 3 tries, the step that works more often is said first, and the team sees the counts in the console.
 
 In the video, the team writes "2 years" where the warranty card says 1. The eval fails it, the corrected answer passes, and the next call uses it. The code is in [saboot/core/learn.py](saboot/core/learn.py) and [saboot/agent/judge.py](saboot/agent/judge.py). Try it in the console under **Teach Saboot**. It needs the Future AGI keys, and each check uses about 1 credit.
+
+## Who is calling, and is the photo real?
+
+- **Orders are private.** On the page you see only the signed-in account's orders. On the phone, Saboot looks up the calling number. A stranger hears nothing, not even that an order exists.
+- **A photo is checked before it counts:** hidden AI marks, its date, whether it was used before, an AI-picture detector, and whether it shows the right item with damage. After a doubt Saboot asks for a new photo with a code written on paper. After a second one a person decides. It never accuses the customer.
+
+How each check works, what we measured and what still gets through: **[docs/CHECKS.md](docs/CHECKS.md)**
 
 ## Call it from a phone
 

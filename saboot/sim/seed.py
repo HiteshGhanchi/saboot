@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 START = datetime(2027, 1, 5, 11, 0)
-CUSTOMERS = [("C-101", "Asha", "Pune", "2023"), ("C-102", "Rohan", "Delhi", "2025"), ("C-103", "Meera", "Kochi", "2021"), ("C-104", "Kabir", "Jaipur", "2025")]  # all made up
+CUSTOMERS = [("C-101", "Asha", "Pune", "2023", "+910000000101"), ("C-102", "Rohan", "Delhi", "2025", "+910000000102"), ("C-103", "Meera", "Kochi", "2021", "+910000000103"), ("C-104", "Kabir", "Jaipur", "2025", "+910000000104")]  # all made up. No real Indian mobile number starts with 0
 #      id          customer category  item     spoken        paise   pay    placed        eta           flagged  events                                                     payments invoice
 ORDERS = [
     ("SB-10482", "C-101", "kitchen", "kettle", "केटल", 149900, "UPI", "2026-12-30", "2027-01-03", 0, dict(shipped="2026-12-31T18:00", delivered="2027-01-02T14:10"), 1, "INV-482"),
@@ -27,6 +27,11 @@ ORDERS = [
     ("SB-10215", "C-104", "kitchen", "water purifier", "वॉटर प्यूरीफ़ायर", 899900, "card", "2025-11-04", "2025-11-11", 0, dict(shipped="2025-11-05T09:00", delivered="2025-11-10T15:20"), 1, "INV-215"),
 ]
 
+def owner(order):
+    """The customer an order belongs to, for the scripts that play a customer."""
+    return next(o[1] for o in ORDERS if o[0] == order)
+
+
 # What callers call each item, for a phone call where nobody has picked an order on a page. Common mishearings are listed
 # too ("kettle" comes out as "cable"): the search is only among the caller's own orders, and the item is said back.
 NAMES = {"kettle": "केटल केतली कैटल kettle ketli केबल cable", "headphones": "हेडफ़ोन हेडफोन्स ईयरफ़ोन headphone headphones earphone", "backpack": "बैग बैकपैक bag backpack", "shirt": "शर्ट कमीज़ shirt",
@@ -46,8 +51,8 @@ def seed(db):
         for text in g["steps"]:
             db.add("guide_steps", guide_id=i, text=text, source=g["source"])
     cities = {c[0]: c[2] for c in CUSTOMERS}
-    for id_, name, city, since in CUSTOMERS:
-        db.add("customers", id=id_, name=name, city=city, since=since)
+    for id_, name, city, since, phone in CUSTOMERS:
+        db.add("customers", id=id_, name=name, city=city, since=since, phone=phone)
     for id_, who, category, item, say, paise, pay, placed, eta, flag, events, pays, inv in ORDERS:
         db.add("orders", id=id_, customer_id=who, customer=who, category=category, item=item, item_say=say, paise=paise, payment=pay, placed_at=placed, policy_version=3 if placed < OLD_POLICY else 4, flagged=flag, eta=eta, address=f"12, Demo Street, {cities[who]}", invoice=inv)
         for e, at in events.items():

@@ -373,7 +373,7 @@ A nightly report lists promises kept, late and unconfirmed. **Promises kept on t
 | **T2** | Call started from the signed-in order page | Order details, options, consent up to ₹2,000 |
 | **T3** | T2 plus a tap on the page | Larger amounts after approval, payout link |
 
-The hackathon build uses T0, T2 and T3 with browser calls. The phone line is built, but it treats every caller as the one demo customer, so T1 is still to do ([PHONE.md](PHONE.md)). Nothing upgrades trust by voice, and a changed payout destination always needs T3.
+The build signs in on the page (T2, with a demo sign-in) and looks up the number on the phone. It tells a matching number about that account's orders, which is more than T1 above allows. The limits: [CHECKS.md](CHECKS.md). Nothing upgrades trust by voice, and a changed payout destination always needs T3.
 
 ---
 

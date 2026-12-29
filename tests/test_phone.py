@@ -15,7 +15,7 @@ import pytest
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from test_api import A, Fake, SAID
+from test_api import A, Fake, JPG, SAID
 from saboot.api import phone
 
 KEY = "k" * 20
@@ -59,9 +59,9 @@ def w(monkeypatch):
 
 class Caller:
     """The phone company's side of the line."""
-    def __init__(self, ws, twilio):
+    def __init__(self, ws, twilio, number="+910000000101"):
         self.ws, self.tw = ws, twilio; sid = "streamSid" if twilio else "stream_sid"
-        ws.send_json(dict(event="connected")); ws.send_json({"event": "start", sid: "S1", "start": {"from": "0", "media_format": {"sample_rate": "8000"}}})
+        ws.send_json(dict(event="connected")); ws.send_json({"event": "start", sid: "S1", "start": {"from": number, "media_format": {"sample_rate": "8000"}}})
         self.sid, self.heard, self.bytes = sid, [], 0
 
     def until(self, phrase, echo=True):
@@ -91,8 +91,8 @@ def test_a_refund_by_phone(w, twilio):
     with ring(w) as ws:
         c = Caller(ws, twilio); c.until("free"); c.say("मेरा केटल टूटा है"); assert "FACT.order" in c.until("ASK.photo")
         case = A.demo.db.one("SELECT * FROM cases"); t = json.loads(case["data"])["token"] if isinstance(case["data"], str) else case["data"]["token"]
-        assert [o["id"] for o in w.get("/api/orders").json()["orders"] if o["on_phone"]] == ["SB-10482"]
-        assert w.post(f"/api/cases/{case['id']}/photo", content=b"\xff\xd8\xff1", headers={"X-Case-Token": t}).status_code == 200; c.until("OPTIONS")
+        w.post("/api/signin", json=dict(customer="C-101")); assert [o["id"] for o in w.get("/api/orders").json()["orders"] if o["on_phone"]] == ["SB-10482"]
+        assert w.post(f"/api/cases/{case['id']}/photo", content=JPG, headers={"X-Case-Token": t}).status_code == 200; c.until("OPTIONS")
         c.say("पैसे वापस"); c.until("CONSENT.refund"); assert not actions(); time.sleep(.1)
         c.say("हाँ भेज दो"); c.until("PROMISE.refund"); assert actions() == [dict(kind="refund", state="pending")] and c.bytes
 
@@ -176,7 +176,7 @@ def test_a_call_from_asterisk(monkeypatch, w):
 def test_on_a_public_server_every_caller_has_a_private_shop(w, monkeypatch):
     monkeypatch.setattr(A, "PUBLIC", True); monkeypatch.setattr(A.demo, "all", type(A.demo.all)())
     with ring(w) as ws:
-        ws.send_json(dict(event="start", streamSid="S1", start={}))
+        ws.send_json(dict(event="start", streamSid="S1", start=dict(customParameters={"from": "0000000101"})))
         for d in "482": ws.send_json(dict(event="dtmf", streamSid="S1", dtmf=dict(digit=d)))
         while ws.receive_json()["event"] != "clear": pass
         time.sleep(.5); shop = list(A.demo.all.values())[-1][0]

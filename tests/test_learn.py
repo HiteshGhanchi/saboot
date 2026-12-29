@@ -117,7 +117,7 @@ def test_the_model_can_only_pick_an_offered_topic():
 
 
 def test_learning_over_the_wire(w, monkeypatch):  # noqa: F811
-    case = w.post("/api/calls", json=dict(order_id="SB-10482")).json()["case_id"]; A.demo.case(case).learned.gap(case, Q)
+    w.post("/api/signin", json=dict(customer="C-101")); case = w.post("/api/calls", json=dict(order_id="SB-10482")).json()["case_id"]; A.demo.case(case).learned.gap(case, Q)
     g = w.get("/api/learn").json()["gaps"][0]; assert g["question"] == Q and g["category"] == "kitchen"
     new = lambda **k: w.post("/api/learn", json=dict(category="kitchen", question=Q, answer=TEXT, source=SOURCE, name="Ravi", gap=g["id"]) | k).json()
     assert new(answer="केटल पर 5 साल की वारंटी है।")["problems"]; id_ = new()["id"]

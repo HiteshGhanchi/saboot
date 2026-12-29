@@ -7,7 +7,7 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 
 import saboot.api.app as A
 from saboot.agent import trace
-from test_api import SAID, begin, until, w  # noqa: F401
+from test_api import JPG, SAID, begin, until, w  # noqa: F401
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def test_one_turn_is_one_trace_with_its_evidence(w, spans):
     id_, t = begin(w); SAID["कल आएगा?"] = dict(asks_to_confirm="refund_arrival_date")
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
         until(ws); ws.send_json(dict(type="text", text="टूटा है")); until(ws)
-        w.post(f"/api/cases/{id_}/photo", content=b"\xff\xd8\xff1", headers={"X-Case-Token": t}); until(ws)
+        w.post(f"/api/cases/{id_}/photo", content=JPG, headers={"X-Case-Token": t}); until(ws)
         for x in ("पैसे वापस", "हाँ भेज दो", "कल आएगा?"): ws.send_json(dict(type="text", text=x)); until(ws)
     S = spans.get_finished_spans(); roots = [s for s in S if s.name == "support_turn"]
     assert len(roots) == 5 and len({s.context.trace_id for s in roots}) == 5 and len({s.attributes["session.id"] for s in S}) == 1

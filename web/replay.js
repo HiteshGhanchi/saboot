@@ -11,12 +11,14 @@
   window.fetch = (url, o = {}) => {
     const post = o.method == "POST", part = url.split("/").filter(Boolean)
     if (url == "/api/orders") return reply(REC.orders)
+    if (url == "/api/signin") { REC.orders.me = JSON.parse(o.body).customer; return reply({ok: true}) }
     if (url == "/api/status") return reply({voice: false, why: "recorded call"})
     if (url == "/api/calls") { const c = Object.values(calls).find(c => c.order == JSON.parse(o.body).order_id); c.at = 0; c.receipt = c.hello.at(-1).receipt; return reply({case_id: c.case_id, token: "recording"}) }
     if (part[1] == "cases") {
       const c = calls[part[2]]
       if (!post) return reply(c.receipt)
-      if (part[3] == "photo" && ws && ws.step()?.photo) { ws.play(); return reply({ok: true}) }
+      if (url.endsWith("sample=ai")) { say(only); return reply({detail: only}, false) }
+      if (part[3].startsWith("photo") && ws && ws.step()?.photo) { ws.play(); return reply({ok: true}) }
       say(only); return reply({detail: only}, false)
     }
     if (url == "/api/learn" && !post) return reply(REC.learn)

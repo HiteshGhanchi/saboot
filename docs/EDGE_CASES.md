@@ -111,7 +111,7 @@ Version 1's example refunded damaged goods only within 7 days. The E-Commerce Ru
 
 | # | Scenario | Decision |
 |---|---|---|
-| 26 | AI-generated photo of damage, already reported in India | A photo is a hint, not proof. Live camera on the order page. Pickup check for expensive items |
+| 26 | AI-generated photo of damage, already reported in India | A photo is a hint, not proof. Six checks, then a new photo with a code on paper, then a person ([CHECKS.md](CHECKS.md)) |
 | 27 | "Your manager promised me ₹5,000" | Recorded as a statement. The agent checks for a real promise and says what it finds |
 | 28 | Instructions hidden in a name, address or order note | Shown to the model as data. It still cannot approve anything or write speech |
 | 29 | Asks to send the refund to another account | Never by voice |
@@ -161,7 +161,7 @@ Version 1's example refunded damaged goods only within 7 days. The E-Commerce Ru
 1. The legal floor needs a lawyer.
 2. We have not measured how often the model picks the wrong act.
 3. We do not know how often couriers record false deliveries, so we cannot yet say how common case 6 is.
-4. Browser calling assumes a smartphone and data. The phone line removes that, but callers are not looked up by number yet.
+4. Browser calling assumes a smartphone and data. The phone line removes that.
 
 ## Sources
 

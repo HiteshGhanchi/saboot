@@ -15,12 +15,13 @@ import time
 import wave
 from collections import deque
 from types import SimpleNamespace
+from urllib.parse import parse_qs
 
 import numpy as np
 from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response
 
-from ..core import hearing
+from ..core import callers, hearing
 from ..core.controller import Controller
 from ..core.speech import render
 from ..sim.seed import NAMES
@@ -283,15 +284,17 @@ class PhoneCall(A.Session):
         self.ws, self.caller, self.id, self.c = line, caller, None, None
         self.lock, self.work, self.held, self.seg, self.buf, self.watching = asyncio.Lock(), None, b"", None, b"", None
         self.keys, self.lost, self.jobs = "", 0, set()
+        # the calling app on your own Wi-Fi signs in with a password, so it stands for one account
+        self.customer = os.environ.get("SABOOT_APP_ACCOUNT", "C-101") if isinstance(line, Exchange) else callers.account(A.demo.db, caller)
 
     def orders(self):
-        """The demo has no real phone numbers, so a caller may ask about any of its orders. A real shop looks up the calling number here
-        and returns only that customer's orders."""
-        return A.demo.db.all("SELECT * FROM orders ORDER BY placed_at DESC")
+        """Only the orders of the account this number belongs to. Another customer's order sounds the same as one that does not exist."""
+        return A.demo.db.all("SELECT * FROM orders WHERE customer_id=? ORDER BY placed_at DESC", self.customer) if self.customer else []
 
     async def open(self, order):
         """Picks up the caller's open case for this order, or starts one."""
         db = A.demo.db
+        assert order["customer_id"] == self.customer
         old = db.one("SELECT id FROM cases WHERE order_id=? AND stage!='closed' ORDER BY id DESC", order["id"])
         c = Controller(db, A.demo.gw, case_id=old["id"]) if old else Controller(db, A.demo.gw, order_id=order["id"])
         if not c.case["data"].get("token"):
@@ -301,6 +304,7 @@ class PhoneCall(A.Session):
         before = A.demo.live.get(c.id)
         self.c, self.id = c, c.id
         c.put(channel="phone")
+        c.fact("caller", *(("signed-in calling app", "exchange") if isinstance(self.ws, Exchange) else ("number on the account", "phone company")), "reported")
         A.demo.live[c.id] = self.ws
         if before and before is not self.ws:
             await before.close(4409)
@@ -323,7 +327,7 @@ class PhoneCall(A.Session):
             text, by = await A.voice["ears"].hear(pcm)
             text = hearing.hide(hearing.tidy(text or ""))
             order = find_order(text, self.orders())
-            s.set(input__value=text, saboot__listener=by)
+            s.set(input__value=text, saboot__listener=by, saboot__caller_known=bool(self.customer))
             s.out(order["id"] if order else "no order found")
         if not text:
             self.held = b""
@@ -343,10 +347,15 @@ class PhoneCall(A.Session):
         await super().run(pcm=pcm, heard=(text, by))
 
     async def not_found(self):
+        if not self.customer:  # nothing about any order, not even whether it exists
+            return await self.hang_up("CLOSE.unknown_caller")
         self.lost += 1
         if self.lost < TRIES:
             return await self.ws.free("ASK.order")
-        await self.ws.free("CLOSE.no_order")
+        await self.hang_up("CLOSE.no_order")
+
+    async def hang_up(self, phrase):
+        await self.ws.free(phrase)
         await self.ws.said_all()
         await self.ws.close()
 
@@ -428,7 +437,7 @@ async def answer(line, caller):
 def prepare():
     """The lines every call needs are spoken once at the start, so a caller does not wait for the first word."""
     if os.environ.get("SABOOT_PHONE_KEY") or os.environ.get("SABOOT_EXCHANGE"):
-        for phrase in ("GREET", "ASK.order", "SAFETY"):
+        for phrase in ("GREET", "ASK.order", "SAFETY", "CLOSE.unknown_caller"):
             A.voice["speaker"].say(render(phrase, evidence=["fixed line"], phone=True)[0])
         for o in A.demo.db.all("SELECT item, item_say FROM orders"):
             A.voice["speaker"].say(render("FACT.order", dict(item=(o["item_say"], o["item"])), ["fixed line"], phone=True)[0])
@@ -441,14 +450,17 @@ def allowed(key):
 
 
 @routes.api_route("/phone/{key}", methods=["GET", "POST"])
-def where_to_connect(key: str, request: Request):
-    """Phone companies may ask this address first. Exotel asks with GET and wants JSON, Twilio with POST and wants XML."""
+async def where_to_connect(key: str, request: Request):
+    """Phone companies may ask this address first. Exotel asks with GET and wants JSON, Twilio with POST and wants XML.
+    Twilio tells the caller's number only here, so it is handed on to the connection."""
     if not allowed(key):
         raise HTTPException(404)
     url = f"wss://{request.headers.get('host', '')}/phone/{key}"
     if request.method == "GET":
         return dict(url=url)
-    return Response(f'<?xml version="1.0" encoding="UTF-8"?><Response><Connect><Stream url="{url}"/></Connect></Response>', media_type="text/xml")
+    form = parse_qs((await request.body())[:20_000].decode("utf-8", "ignore"))
+    number = callers.digits(form.get("From", [""])[0]) or ""
+    return Response(f'<?xml version="1.0" encoding="UTF-8"?><Response><Connect><Stream url="{url}"><Parameter name="from" value="{number}"/></Stream></Connect></Response>', media_type="text/xml")
 
 
 @routes.websocket("/phone/{key}")
@@ -464,7 +476,8 @@ async def company(ws: WebSocket, key: str):
         line = Company(ws, m)
     except (WebSocketDisconnect, ValueError, KeyError, TypeError):
         return
-    await answer(line, m["start"].get("from", ""))
+    s = m["start"]
+    await answer(line, str(s.get("from") or (s.get("customParameters") or {}).get("from") or ""))
     await line.end()
 
 

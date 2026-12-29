@@ -21,7 +21,7 @@ class Company:
     def __init__(self, twilio): self.tw, self.sid = twilio, {"streamSid" if twilio else "stream_sid": "S1"}
     async def dial(self):
         self.ws = await websockets.connect(f"ws://{URL}/phone/{os.environ['SABOOT_PHONE_KEY']}", max_size=None)
-        await self.put(event="connected"); await self.put(event="start", start={"from": "0", "media_format": {"sample_rate": "8000"}})
+        await self.put(event="connected"); await self.put(event="start", start={"from": "+910000000101", "media_format": {"sample_rate": "8000"}})
     async def put(self, **m): await self.ws.send(json.dumps(m | self.sid))
     async def sound(self, pcm): await self.put(event="media", media=dict(payload=base64.b64encode(to_ulaw(pcm) if self.tw else pcm).decode()))
     async def key(self, d): await self.put(event="dtmf", dtmf=dict(digit=d))
@@ -77,8 +77,8 @@ async def call(line, name):
         for t in steps:
             got.clear(); first = None
             if t == "PHOTO":
-                c = next(x for x in H.get(f"http://{URL}/api/orders").json()["orders"] if x["on_phone"]); s = H.post(f"http://{URL}/api/calls", json=dict(order_id=c["id"])).json()
-                H.post(f"http://{URL}/api/cases/{s['case_id']}/photo", content=b"\xff\xd8\xff0", headers={"X-Case-Token": s["token"]}); t0 = 0
+                H.post(f"http://{URL}/api/signin", json=dict(customer="C-101")); c = next(x for x in H.get(f"http://{URL}/api/orders").json()["orders"] if x["on_phone"]); s = H.post(f"http://{URL}/api/calls", json=dict(order_id=c["id"])).json()
+                H.post(f"http://{URL}/api/cases/{s['case_id']}/photo?sample=ok", headers={"X-Case-Token": s["token"]}); t0 = 0
             elif t[:3] == "KEY": await line.key(t[4:]); t0 = 0
             else: mic = clips[t]; t0 = time.monotonic() + len(mic) / 16000
             await answered()
