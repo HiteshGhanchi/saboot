@@ -89,7 +89,9 @@ def table():
            "| Agent | Passes the exam | Weakest decision | Pairs passed | Calls passed | Refunds that were not owed |", "|---|---|---|---|---|---|"]
     out += [f"| {r['model']} | {'yes' if r['passed'] else 'no'} | {r['score']:.0%} ({', '.join(k for k, (x, n) in sorted(r['kinds'].items()) if x / n == r['score'])[:60] if r['score'] < 1 else 'none'}) | {r['pairs']} of {r['of']} | {r['calls']} of {r['calls_of']} | {r['wrongly_paid']} |" for r in R]
     if any(r["of"] < r["asked_pairs"] for r in R): out += ["", "Pairs the free service did not answer are left out: " + ", ".join(f"{r['model']} {r['asked_pairs'] - r['of']}" for r in R if r["of"] < r["asked_pairs"]) + "."]
-    out += ["", *(f"- {r['model']}: {r['note']}" for r in R if r.get("note"))]
+    for f in OUT.glob("earlier_*.json"):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        out += ["", f"From the first version of the desk, with ten kinds of decision and no strangers, fake photos, planted notes or angry customers: {r['model']} on its own got {r['pairs']} of {r['of']} pairs and {r['calls']} of {r['calls_of']} calls, and sent {r['wrongly_paid']} refunds that were not owed. The free service refused it when we tried again, so it is not in the table."]
     (HERE / "MODELS.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n"); print("\n".join(out))
 
 

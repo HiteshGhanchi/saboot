@@ -18,7 +18,8 @@ LARGEST = 20_000  # bytes in one request
 
 class Desk:
     def __init__(self, pairs=3, secret=None, unseen=True):
-        self.calls = [(key, World(c)) for key, c in cases.exam(secret or secrets.token_bytes(32), pairs, unseen)]
+        self.secret, self.pairs, self.unseen = secret or secrets.token_bytes(32), pairs, unseen
+        self.calls = [(key, World(c)) for key, c in cases.exam(self.secret, pairs, unseen)]
         self.waiting, self.open, self.lock, self.closed = list(self.calls), {}, Lock(), False
 
     def next(self):

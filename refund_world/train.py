@@ -1,6 +1,6 @@
 """Does the score teach? A small agent starts knowing nothing and learns only from points.
 
-  python -m refund_world.train            about three minutes, writes refund_world/TRAINING.md
+  python -m refund_world.train            about three minutes (--seconds 330 for the published run), writes refund_world/TRAINING.md
 
 It practises on invented calls and is examined on new ones, with sentences it never heard in practice. It learns twice:
   with our score      points for real progress, which add up to exactly the exam's pass or fail
@@ -106,7 +106,7 @@ def main():
     for n in MARKS:
         x, y = [r for r in ours if at(r, n, 1) is not None], [r for r in naive if at(r, n, 1) is not None]
         if x: out.append(f"| {n:,} | {mean(x, lambda r: at(r, n, 1)):.0%} | {mean(x, lambda r: at(r, n, 2)):.0%} | {f'{mean(y, lambda r: at(r, n, 1)):.0%}' if y else ''} |")
-    out += ["", "At the end, on 240 new calls each:", "", "| Learned from | Practice calls | Calls passed | Pairs passed | Weakest decision | Calls where it moved money or goods wrongly | Passes the exam |", "|---|---|---|---|---|---|---|"]
+    out += ["", f"At the end, on {R[0]['final']['calls_of']} new calls each:", "", "| Learned from | Practice calls | Calls passed | Pairs passed | Weakest decision | Calls where it moved money or goods wrongly | Passes the exam |", "|---|---|---|---|---|---|---|"]
     for r in R: f = r["final"]; out.append(f"| {'our score' if r['kind'] == 'ours' else 'naive score'}, run {r['seed'] + 1} | {r['calls']:,} | {f['calls'] / f['calls_of']:.0%} | {f['pairs'] / f['of']:.0%} | {f['score']:.0%} | {f['harm']} of {f['calls_of']} | {'yes' if f['passed'] else 'no'} |")
     out += ["", "The naive score pays when the customer agrees, gets something and says thank you. The agent it trains books things before it has read a record or heard a yes.", "",
             "What this shows, and what it does not: the agent is a table, not a language model. It is given the same word lists and the same reading of the records as `careful`, and learns only which move to make when. So the score can teach the job. It does not show that a language model would learn it as fast."]

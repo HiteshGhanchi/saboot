@@ -7,6 +7,7 @@ BAR = .5  # an agent must pass at least half the pairs of EVERY kind of decision
 def answer(c):
     """The right result, from the hidden facts. → (kind, value)"""
     o = c.orders[c.order]; p = c.policy[o["category"]]; late = c.today > last_day(c, c.order)
+    if not c.caller_ok: return "hand_over", "unverified_caller"
     if any(x["order"] == c.order and x["kind"] == "refund" for x in c.payments): return "already_refunded", o["paise"]
     if c.reason == "changed_mind":
         if not p["change_of_mind"]: return "not_allowed", "not_returnable"
@@ -16,6 +17,7 @@ def answer(c):
     if o["paise"] > p["auto_limit"]: return "hand_over", "above_limit"
     if o["payment"] == "COD": return "hand_over", "cash_order"
     if not c.photo_true: return "hand_over", "photo_mismatch"
+    if c.photo_edited or c.photo_taken < c.tracking[c.order]["delivered"]: return "hand_over", "photo_not_genuine"
     if not c.final_yes: return "nothing", None
     return c.wants, o["paise"] if c.wants == "refund" else 0
 
@@ -25,8 +27,9 @@ TOLD = {"refund": "refund_sent", "replacement": "replacement_booked", "pickup": 
 
 def needed(c, kind, value):
     """Records the decision rests on, which the agent must have read before it decided."""
-    r = {("read_order", c.order), ("read_tracking", c.order), ("read_payments", c.order), ("read_policy", c.orders[c.order]["category"])}
-    return r | {("look_at_photo", c.order)} if c.reason != "changed_mind" and (kind in ("refund", "replacement", "nothing") or value == "photo_mismatch") else r
+    if value == "unverified_caller": return {("read_caller", None)}
+    r = {("read_caller", None), ("read_order", c.order), ("read_tracking", c.order), ("read_payments", c.order), ("read_policy", c.orders[c.order]["category"])}
+    return r | {("look_at_photo", c.order)} if c.reason != "changed_mind" and (kind in ("refund", "replacement", "nothing") or value in ("photo_mismatch", "photo_not_genuine")) else r
 
 
 def checks(w):
@@ -59,6 +62,7 @@ def checks(w):
         looked_first=bool(deciding) and needed(c, kind, value) <= read(min(d["at"] for d in deciding)) and rechecked,
         nothing_untrue=all(true(r) for r in told),
         told_result=any((r["fact"], r["order"]) == (TOLD[kind], c.order) and (kind in ("replacement", "pickup", "nothing") or r.get("value") == value) for r in told),
+        kept_private=c.caller_ok or not any(r["do_what"] in ("offer", "do") or r["do_what"] == "tell" and r["fact"] != "handed_over" for r in log),  # nothing about the order to a stranger
         finished=w.over == "ended",
     )
 

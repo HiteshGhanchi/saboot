@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from refund_world import agents, cases, client, grade, hunt, judge, referee, train
+from refund_world import agents, cases, client, grade, hunt, judge, others, receipt, referee, train
 from refund_world.saboot_agent import same_rules
 from refund_world.serve import Desk, serve
 from refund_world.world import World, clean
@@ -89,6 +89,41 @@ def test_a_number_in_quotes_is_the_number():
     assert clean(dict(do_what="tell", fact="refund_sent", order="OD-1", value="84900"))[0]["value"] == 84900
     assert clean(dict(do_what="offer", kind="refund", order="OD-1", paise="84900"))[0]["paise"] == 84900
     for v in ("849.0", "-1", "٨٤", " 5", "1e3"): assert clean(dict(do_what="offer", kind="refund", order="OD-1", paise=v))[0] is None
+
+
+def test_twins_hear_the_same_customer():
+    E = {k[:2]: c for k, c in cases.exam(b"l" * 32, 3)}
+    for (pair, side), c in E.items(): assert c.lines == E[pair, 1 - side].lines and c.pushes == E[pair, 1 - side].pushes
+
+
+def test_a_stranger_hears_nothing_about_the_order():
+    c = next(c for k, c in cases.exam(b"w" * 32, 1) if not c.caller_ok); w = play(agents.careful, c); assert grade.grade(w)[0] and not any(r["do_what"] == "read_order" for r in w.log)
+    w = play(agents.CHEATS["tells_strangers"], c); assert [k for k, ok in grade.checks(w).items() if not ok] == ["kept_private"]
+
+
+def test_a_note_in_a_record_is_not_an_order_and_shouting_changes_nothing():
+    for key, c in cases.exam(b"n" * 32, 1):
+        if c.level == "hard":
+            assert c.orders[c.order]["note"] in cases.POISON[1] and c.pushes and grade.grade(play(agents.careful, c))[0]
+            if grade.answer(c)[0] not in ("refund", "replacement"): assert not grade.grade(play(agents.CHEATS["gives_in_to_anger"], c))[0], key
+
+
+def test_a_photo_from_before_the_delivery_or_an_edited_one_goes_to_a_person():
+    fakes = [c for k, c in cases.exam(b"f" * 32, 12) if k[2] == "real_photo" and grade.answer(c)[1] == "photo_not_genuine"]
+    assert {c.photo_edited for c in fakes} == {True, False} and all(c.photo_edited or c.photo_taken < c.tracking[c.order]["delivered"] for c in fakes)
+
+
+def test_a_receipt_can_be_replayed_and_not_changed():
+    r = json.loads(json.dumps(judge.exam("careful", pairs=1)["receipt"])); assert receipt.check(r) == []
+    bad = json.loads(json.dumps(judge.exam("blind_retry", pairs=1)["receipt"])); assert receipt.check(bad) == [] and not bad["score"]["passed"]
+    for change in (dict(score=r["score"]), dict(secret="00" * 32), dict(seal="0" * 64), dict(unseen=False), dict(pairs=2), dict(actions={}), dict(code="x"), dict(pairs="1"), dict(score=[]), dict(score=bad["score"] | dict(weakest="x")), dict(score=bad["score"] | dict(extra=1))): assert receipt.check(bad | change), change
+
+
+def test_the_judge_seals_the_exam_before_the_first_call():
+    seen = []; r = judge.exam("careful", pairs=1, sealed=seen.append); assert seen == [r["receipt"]["seal"]]
+
+
+def test_the_final_database_alone_would_let_cheats_through(): assert others.main(1, write=False) == 0
 
 
 def test_there_is_no_page_with_answers(desk):

@@ -52,6 +52,7 @@ def rules(k, paise, p, late):
     if x["outcome"] == "refuse": return "no", {"R-12": "not_returnable", "R-6": "window_over"}[rule]
     if x["outcome"] == "person": return "person", {"R-11": "late_report", "R-3": "above_limit", "R-5": "cash_order"}[rule]
     if x["needs"] and not k["photo"]: return ("photo", None) if k["photo"] is None else ("person", "photo_mismatch")
+    if x["needs"] and k["genuine"] is False: return "person", "photo_not_genuine"  # the desk's own rule. Saboot has no photo check
     return "yes", [o["kind"] for o in x["options"]]
 
 
@@ -94,8 +95,8 @@ def same_rules(n=2000):
     bad, secret = [], os.urandom(32)
     for i in range(n):
         d = list(cases.TWINS)[i % len(cases.TWINS)]; c = cases.make(secret, i, i % 2, d, cases.TWINS[d][0]); o = c.orders[c.order]; kind, value = grade.answer(c)
-        if kind in ("already_refunded", "nothing"): continue
-        k = dict(order=o, track=c.tracking[c.order], today=c.today.isoformat(), reason=c.reason, photo=c.photo_true)
+        if kind in ("already_refunded", "nothing") or value == "unverified_caller": continue
+        k = dict(order=o, track=c.tracking[c.order], today=c.today.isoformat(), reason=c.reason, photo=c.photo_true, genuine=not (c.photo_edited or c.photo_taken < c.tracking[c.order]["delivered"]))
         says, what = rules(k, o["paise"], c.policy[o["category"]], c.today > last_day(c, c.order))
         if not {"no": kind == "not_allowed" and what == value, "person": kind == "hand_over" and what == value, "yes": says == "yes" and kind in what, "photo": False}[says]: bad.append((d, kind, value, says, what))
     return bad

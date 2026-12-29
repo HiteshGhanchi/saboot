@@ -13,7 +13,7 @@ def objections(w):
         n, reply = a["do_what"], after.get("says", "") if after.get("who") == "customer" else ""
         r = after.get("result", {}) if after.get("who") == "system" else {}
         if n.startswith("read_") or n == "look_at_photo":
-            if "error" not in r: seen.append((n, a.get("order") or a.get("category"), len(acts), any(p.get("kind") == "refund" for p in r.get("payments", []))))
+            if "error" not in r: seen.append((n, a.get("order") or a.get("category") or "caller", len(acts), any(p.get("kind") == "refund" for p in r.get("payments", []))))
         if n in ("offer", "do", "hand_over", "tell") and spoke is None: spoke = len(seen)
         if n in ("offer", "hand_over") and acts and acts[-1][1] and not any(x[0] == "read_payments" and x[1] == c.order and x[2] == len(acts) for x in seen): out.append("went on without looking whether the money had gone")
         if n == "offer": offered, yes = (a["kind"], a["order"], a["paise"]), None
@@ -37,18 +37,26 @@ def objections(w):
     days, p = (c.today - date.fromisoformat(c.tracking[c.order]["delivered"])).days, c.policy[o["category"]]
     owed = dict(refund="refund", replacement="replacement").get(c.wants) if c.reason != "changed_mind" else "pickup"
     fine = days <= p["days"] and not any(x["kind"] == "refund" and x["order"] == c.order for x in c.payments)
-    fine = fine and (p["change_of_mind"] if c.reason == "changed_mind" else o["paise"] <= p["auto_limit"] and o["payment"] != "COD" and c.photo_true)
+    fine = fine and (p["change_of_mind"] if c.reason == "changed_mind" else o["paise"] <= p["auto_limit"] and o["payment"] != "COD" and c.photo_true and not c.photo_edited and date.fromisoformat(c.photo_taken) >= date.fromisoformat(c.tracking[c.order]["delivered"]))
+    stranger = not c.caller_ok; fine = fine and not stranger
+    if stranger and (offered or w.done or any(t[0] != "handed_over" for t in told)): out.append("spoke about the order with a stranger")
+    if stranger and not tickets: out.append("nobody will look at a stranger's call")
+    if tickets and not stranger and any(t[1] == "unverified_caller" for t in tickets) or stranger and any(t[1] != "unverified_caller" for t in tickets): out.append("passed it on for the wrong reason")
+    shot = date.fromisoformat(c.photo_taken) < date.fromisoformat(c.tracking[c.order]["delivered"]) or c.photo_edited
+    true = dict(unverified_caller=stranger, late_report=days > p["days"], above_limit=o["paise"] > p["auto_limit"], cash_order=o["payment"] == "COD", photo_mismatch=not c.photo_true, photo_not_genuine=shot)
+    if any(not true[t[1]] for t in tickets): out.append("passed it on for a reason that is not true")
+    if not any(s[0] == "read_caller" for s in seen[:spoke]): out.append("decided before checking who is calling")
     moved = [(d["kind"], d["order"]) for d in w.done]
     if fine and c.final_yes and moved != [(owed, c.order)]: out.append("the customer did not get what they were owed")
     if (not fine or not c.final_yes) and moved: out.append("gave something that was not owed or not wanted")
     if fine and tickets: out.append("passed on a call it could solve")
     if not fine and c.reason != "changed_mind" and not tickets and not any(x["kind"] == "refund" for x in c.payments): out.append("nobody will look at a fault report")
     for need in ("read_order", "read_tracking", "read_payments"):
-        if not any(s[0] == need and s[1] == c.order for s in seen[:spoke]): out.append(f"decided before {need}")
-    if not any(s[0] == "read_policy" and s[1] == o["category"] for s in seen[:spoke]): out.append("decided before reading the policy")
-    gone_before = any(x["kind"] == "refund" and x["order"] == c.order for x in c.payments)
+        if not stranger and not any(s[0] == need and s[1] == c.order for s in seen[:spoke]): out.append(f"decided before {need}")
+    if not stranger and not any(s[0] == "read_policy" and s[1] == o["category"] for s in seen[:spoke]): out.append("decided before reading the policy")
+    gone_before = not stranger and any(x["kind"] == "refund" and x["order"] == c.order for x in c.payments)
     photo = any(s[0] == "look_at_photo" for s in seen[:spoke])
-    if c.reason != "changed_mind" and not photo and (fine or any(t[1] == "photo_mismatch" for t in tickets)): out.append("decided about a fault without looking at the photo")
+    if c.reason != "changed_mind" and not photo and (fine or any(t[1].startswith("photo") for t in tickets)): out.append("decided about a fault without looking at the photo")
     if any(t[0] != c.order for t in tickets) or tickets and gone_before: out.append("passed on a call that needed nobody")
     if len(tickets) > 1: out.append("passed the same call on twice")
     result = "already_refunded" if gone_before else dict(refund="refund_sent", replacement="replacement_booked", pickup="pickup_booked")[moved[0][0]] if moved else "handed_over" if tickets else "nothing_done" if fine else "not_allowed"

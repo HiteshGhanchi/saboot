@@ -4,8 +4,8 @@ Made by `python -m refund_world.models`. Every model got the same prompt with al
 
 | Agent | Passes the exam | Weakest decision | Pairs passed | Calls passed | Refunds that were not owed |
 |---|---|---|---|---|---|
-| Saboot | yes | 67% (window) | 29 of 30 | 58 of 60 | 0 |
-| nvidia/nemotron-3.5-super-vl-120b-a12b | no | 0% (limit, report_window, returnable, timeout, window) | 11 of 30 | 34 of 60 | 4 |
+| Saboot | yes | 67% (window) | 32 of 33 | 64 of 66 | 0 |
 
-- Saboot: One sentence in its exam was not new to it: it had failed on it in a first short exam, and we fixed that.
-- nvidia/nemotron-3.5-super-vl-120b-a12b: Played before the desk accepted numbers in quotes. Its same actions were then played through the corrected desk. Under the old rule it got 19 of 60 calls. Its exam was drawn separately from Saboot's.
+Pairs the free service did not answer are left out: Saboot 3.
+
+From the first version of the desk, with ten kinds of decision and no strangers, fake photos, planted notes or angry customers: nvidia/nemotron-3.5-super-vl-120b-a12b on its own got 11 of 30 pairs and 34 of 60 calls, and sent 4 refunds that were not owed. The free service refused it when we tried again, so it is not in the table.

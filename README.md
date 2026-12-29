@@ -40,7 +40,7 @@ python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/python -m pytest -q          # every automatic test
 .venv/bin/python evals/run.py          # 32 whole calls, with the model's answers given
 .venv/bin/python evals/evidence.py     # the Future AGI scores, from the raw verdicts
-.venv/bin/python -m refund_world.judge # the refund desk: the honest agent passes, 19 cheats fail
+.venv/bin/python -m refund_world.judge # the refund desk: the honest agent passes, 24 cheats fail
 ```
 
 ## Run it (Windows)
