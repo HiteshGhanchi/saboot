@@ -194,7 +194,7 @@ Each fix has an automatic test, so it stays fixed. Details and screenshots: [BON
 | When | What it does |
 |---|---|
 | Every turn | One trace: `listen`, `understand_customer`, `decide`, `check_policy`, `read_evidence`, `speak` |
-| Before a change goes in | Evals on 20 test calls: [RESULTS.md](../evals/RESULTS.md) |
+| Before a change goes in | Evals on 32 test calls: [RESULTS.md](../evals/RESULTS.md) |
 | While it runs | The eval that approves or stops each taught answer |
 
 Traces are sent in the background. If Future AGI is down, calls carry on. Only teaching waits.

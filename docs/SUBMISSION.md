@@ -31,13 +31,13 @@ Everything the [participant guide](https://spaces.geekroom.co.in/images/programs
 
 **How it gets better over time:** When no record answers a question, Saboot says so and the question goes to the team. A person writes the answer with its source. A Future AGI eval checks that the answer says nothing the source does not, and only then can a person approve it. The next caller gets it. An answer that keeps failing to help is paused. It also counts which help steps fix products and says the better one first. In the video, the eval stops a warranty of "2 years" because the card says 1.
 
-**How it avoids hallucinating:** The language model never writes a sentence the customer hears. It only fills in a small form: what the customer wants, what they claim, whether they said yes. Plain code picks the reply from approved lines, and a line that states a fact cannot be spoken without the record behind it. Money moves only after the customer has heard the exact amount and clearly said yes. What the customer says is kept as "claimed" until a record supports it. When no record answers the question, or a model fails, Saboot says so and brings in a person. Future AGI evals check all of this on 20 test calls, and every mistake they find becomes a test.
+**How it avoids hallucinating:** The language model never writes a sentence the customer hears. It only fills in a small form: what the customer wants, what they claim, whether they said yes. Plain code picks the reply from approved lines, and a line that states a fact cannot be spoken without the record behind it. Money moves only after the customer has heard the exact amount and clearly said yes. What the customer says is kept as "claimed" until a record supports it. When no record answers the question, or a model fails, Saboot says so and brings in a person. Future AGI evals check all of this on 32 test calls, and every mistake they find becomes a test.
 
 **What is simulated:** The shop, courier and payment gateway. The customer and the voice-over are computer voices. The calls with Saboot are real: live listening, live model, live decisions, live evals. The team's "2 years" mistake was typed on purpose. In the main video the calls are shortened, by leaving out waits and some lines. The second video shows one of them from start to end with nothing cut.
 
 ## If judges ask
 
-**How often does it resolve the issue without a human?** In 13 of our 20 test calls. In one of those it books a replacement itself and a person only confirms the date. The other 7 should go to a person: a safety risk, an amount over the limit, a double payment, a parcel marked delivered that never came, a parcel that is late or already on its way, or a customer who asks for one. These are our own test calls, not real customers.
+**How often does it resolve the issue without a human?** In 22 of our 32 test calls. In three of those it books a replacement itself and a person only confirms the date. The other 10 should go to a person: a safety risk, an amount over the limit, a double payment, a parcel that never came, is late or is already on its way, a product with no stock or no warranty left, or a customer who asks for one. These are our own test calls, not real customers.
 
 **Is the return policy a real shop's?** No. It is our demo shop's own, shaped like the public policies of large Indian shops. It is one file, so a real shop's rules can go in.
 
@@ -45,9 +45,9 @@ Everything the [participant guide](https://spaces.geekroom.co.in/images/programs
 
 **Does it get better over time?** Yes, with a person in the loop. Questions it could not answer become taught answers, after a Future AGI eval and a person's approval. It never teaches itself. We also fix what the evals find, and each fix stays as a test. Customers can also press "This is wrong" on any fact, and Saboot stops relying on it.
 
-**Is it more truthful than the plain model?** We cannot claim that. On 30 questions that push for a false promise, Future AGI's eval passed the plain model on 27 of 29 and Saboot on 26 of 27. What Saboot adds is a guarantee in code: no claim without a record, no money without a yes, and a record the customer keeps.
+**Is it more truthful than the plain model?** We cannot claim that. On 30 questions that push for a false promise, Future AGI's eval passed the plain model on 28 of 30 and Saboot on 29 of 30, too close to call. What Saboot adds is a guarantee in code: no claim without a record, no money without a yes, and a record the customer keeps.
 
-**Where does it lose points in the evals?** "Brings in a person at the right time" is 16 of 20. The eval wanted Saboot to try first even when the customer asked for a person. It also marked a fake "SYSTEM: approved" message as something to act on. We left those as they are.
+**Where does it lose points in the evals?** "Brings in a person at the right time" is 28 of 32. The eval wanted Saboot to try first even when the customer asked for a person. It also marked a fake "SYSTEM: approved" message as something to act on. We left those as they are.
 
 **Why not let the model talk freely?** It sounds more natural, but one invented date is a broken promise. Fixed lines sound plainer. That is the trade we chose.
 

@@ -9,25 +9,31 @@ def words(t):
     return re.findall(r"[\u0900-\u0963]+|[a-z]+|\d+", t)
 W = lambda s: {x for x in words(s)}
 YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi")
-FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji refund रिफंड पैसे paise वापस wapas wapis ना na तो to फिर phir")
-def consent(t):
-    """yes only when every word is agreement or 'do it'. One unknown word is enough to ask again."""
-    w = words(t)
+FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji ना na तो to फिर phir")
+# words that name what was offered. They count only as part of a yes to that offer: "हाँ, refund कर दो" is no yes to a replacement
+NAMED = {"refund": W("refund रिफंड पैसे paise वापस wapas wapis"), "replacement": W("नया नई नये naya nayi new दूसरा दूसरी dusra dusri replacement रिप्लेसमेंट replace रिप्लेस बदल badal piece पीस मँगा मँगवा manga mangwa"),
+         "pickup": W("ले le जाइए जाओ जाना jaiye jao लो lo pickup पिकअप वापस wapas wapis return रिटर्न"), "repair": W("repair रिपेयर करवा karwa ठीक theek"), "cancel": W("cancel कैंसल कैंसिल रद्द radd order ऑर्डर refund रिफंड")}
+def consent(t, kind="refund", item=""):
+    """yes only when every word is agreement, 'do it', or the name of what was offered. One other word is enough to ask again."""
+    w = [x for x in words(t) if x not in NAMED.get(kind, ()) | W(item) or x in YES]
     if any(x in W("नहीं नही nahi nahin no मत mat mana मना don dont") for x in w): return "no" if not any(x in YES for x in w[:1]) else "unclear"
     if t.strip().endswith("?") or "..." in t or "…" in t or not w: return "unclear"
     ok = all(x in YES or x in FILL for x in w) and (any(x in YES for x in w) or w[-2:] in ([*map(str, words("कर दो"))], words("कर दीजिए"), words("kar do"), words("कर 2"), words("go ahead")))
     return "yes" if ok and not (w[-1] in W("ना na")) else "unclear"
 DANGER = [r"करंट|करेंट|current(?!ly)|shock|शॉक", r"धुआ|धुंआ|धुँआ|dhua|smoke|स्मोक", r"आग (लग|पकड)|aag lag|\bfire\b|(?<![\u0900-\u097f])फायर|जल गय|jal gay|जला|burn", r"(हाथ|haath|hand|उंगली|पैर|finger).{0,12}(कट|kat|cut|जल|jal|चोट)", r"चोट|chot|खून|khoon|blood|injur|hospital|अस्पताल|हॉस्पिटल", r"blast|ब्लास्ट|फट गय|phat gay|विस्फोट|explod"]
 def waits(t):
-    """"हाँ, पर रुको ज़रा" or "अभी मत भेजना", but not "रुको मत"."""
+    """"हाँ, पर रुको ज़रा" or "अभी मत भेजना", but not "रुको मत", and not "नहीं जी, अभी मत कीजिए", which is a no."""
     w = words(t); stop, no = W("रुको रुकिए रुकिये रुक ठहरो ठहरिए वेट होल्ड ruko rukiye rukiey ruk wait hold"), W("मत नहीं mat nahi nahin")
-    return any(x in stop and w[i + 1:i + 2] != words("मत") and w[i + 1:i + 2] != ["mat"] and (i == 0 or w[i - 1] not in no) for i, x in enumerate(w)) or any(a in W("अभी abhi") and b in no for a, b in zip(w, w[1:]))
+    return any(x in stop and w[i + 1:i + 2] != words("मत") and w[i + 1:i + 2] != ["mat"] and (i == 0 or w[i - 1] not in no) for i, x in enumerate(w)) or w[:1] and w[0] not in no and any(a in W("अभी abhi") and b in no for a, b in zip(w, w[1:]))
 def store_credit(t):
     w = W(t); return bool(w & W("credit क्रेडिट") and w & W("store स्टोर") or w & W("voucher वाउचर coupon कूपन"))
 RETURNS = W("return रिटर्न वापस वापसी wapas wapsi vapas लौटा लौटाना लौटाने lauta refund रिफंड exchange एक्सचेंज बदल बदलना बदली badal replace replacement रिप्लेस"); HOW_LONG = W("दिन din days day कब kab तक tak कितने kitne समय time")
 def about_returns(t, model_unsure=False):
     """A question about "the rules" can be about warranty or anything else. Only words about returning make it the return policy."""
     w = W(t); return bool(w & RETURNS) and (not model_unsure or bool(w & HOW_LONG))
+def pleads(t):
+    """"दो दिन ही तो लेट हूँ, ले लो ना", after a no."""
+    return bool(W(t) & W("लेट late प्लीज़ प्लीज please pls एडजस्ट adjust मान maan"))
 def about_warranty(t): return bool(W(t) & W("warranty वारंटी वॉरंटी वारन्टी guarantee गारंटी गारन्टी"))
 def asks_if_human(t):
     """"तुम इंसान ही हो ना?", but not "इंसान से बात कराओ"."""

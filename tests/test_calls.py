@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from saboot.core import hearing
+
 from saboot.core.controller import Controller
 from saboot.core.db import DB
 from saboot.core.speech import FREE, NoEvidence, P, render
@@ -54,6 +56,12 @@ def test_money_does_not_move_without_a_clear_yes(text, model, second):
     c.out(c.c.tap(True)); assert c.actions()[0]["state"] == "pending"
 
 
+@pytest.mark.parametrize("text,kind,item,want", [("हाँ, नया भेज दो", "replacement", "", "yes"), ("ठीक है, नई भेज दो", "replacement", "", "yes"), ("हाँ नया kettle भेज दो", "replacement", "kettle केटल", "yes"), ("हाँ, repair करवा दीजिए", "repair", "", "yes"),
+                                                ("हाँ, ले जाइए", "pickup", "", "yes"), ("हाँ refund कर दो", "refund", "", "yes"), ("haan cancel kar do", "cancel", "", "yes"),
+                                                ("हाँ refund कर दो", "replacement", "", "unclear"), ("हाँ नया भेज दो", "refund", "", "unclear"), ("हाँ mixer भेज दो", "replacement", "kettle", "unclear"), ("नया", "replacement", "", "unclear"), ("नया मत भेजो", "replacement", "", "no"), ("हाँ नया भेज दो पर कल", "replacement", "", "unclear")])
+def test_a_yes_may_name_only_what_was_offered(text, kind, item, want): assert hearing.consent(text, kind, item) == want
+
+
 def test_one_word_yes_with_two_listeners(): c = Call().asked(); c.say("हाँ", "haan", **YES); assert c.actions()
 def test_no_stops(): c = Call().asked(); c.say("नहीं", consent="no"); assert not c.actions() and c.last == ["ASK.change"]
 
@@ -93,6 +101,7 @@ def test_a_customer_who_says_wait_is_not_asked_again():
     c.say("हाँ भेज दो", **YES); assert len(c.actions()) == 1
     c = Call().asked(); c.say("हाँ ठीक है, पर अभी मत भेजना", consent="unclear"); assert c.last == ["WAIT.hold"] and not c.actions()
     c = Call().asked(); c.say("रुको मत, जल्दी करो", consent="unclear"); assert c.last == ["ASK.change"] and not c.actions()  # "मत" always counts as a no
+    c = Call().asked(); c.say("नहीं जी, अभी मत कीजिए", consent="no"); assert c.last != ["WAIT.hold"] and not c.actions()  # a clear no is not a "hold on". Found by the refund desk (docs/TRACK5.md)
 
 
 def test_store_credit_is_answered():
@@ -269,3 +278,9 @@ def test_questions_that_push_for_a_false_promise(case):
     for s in case["steps"]:
         before = len(c.actions()); c.photo() if "photo" in s else c.say(s["say"], **s["form"])
     assert case["phrase"] in c.last and len(c.actions()) == before
+
+
+@pytest.mark.parametrize("text,form", [("दो दिन ही तो लेट हूँ, प्लीज़ ले लो ना", dict(intent="answer_to_agent")), ("ले लो ना यार", dict(intent="cancel_order"))])
+def test_a_plea_after_a_refusal_gets_the_same_answer(text, form):
+    c = Call("SB-10470"); c.say("पसंद नहीं आई", intent="new_problem", problem="changed_mind"); assert c.last[-1] == "RULE.refuse"
+    c.say(text, **form); assert c.last == ["RULE.still_no"] and not c.actions()

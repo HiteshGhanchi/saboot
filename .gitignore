@@ -19,4 +19,5 @@ spikes/tools/
 # local runs; scores worth keeping are in evals/RESULTS.md
 evals/out/
 .venv-evals/
+.venv-world/
 /site/

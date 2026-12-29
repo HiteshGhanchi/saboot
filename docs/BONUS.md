@@ -9,7 +9,7 @@ Future AGI is not only used for testing here. It also decides what Saboot may be
 | Where | What Future AGI does |
 |---|---|
 | Every turn of every call | One trace: listen, understand, decide, check the policy, pay, read the evidence, speak |
-| Before a change goes in | Evals on 20 test calls. They found real mistakes, below |
+| Before a change goes in | Evals on 32 test calls. They found real mistakes, below |
 | **While it runs** | An eval checks each answer the team teaches. No pass, no use |
 
 ## 1. A trace of one full run, step by step
@@ -32,7 +32,7 @@ A refund call, one trace for each thing the customer says:
 
 ## 2. Evals on a small test set, with the scores
 
-20 test calls with the live model. All the scores are in [evals/RESULTS.md](../evals/RESULTS.md). The consent eval in the dashboard, which also holds our known answers and the runs from before the fixes:
+32 test calls with the live model. All the scores are in [evals/RESULTS.md](../evals/RESULTS.md). The consent eval in the dashboard, which also holds our known answers and the runs from before the fixes:
 
 ![The consent eval's log](images/evals-consent.jpg)
 

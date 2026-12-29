@@ -15,11 +15,11 @@ def test_a_changed_reply_loses_its_verdict(tmp_path, monkeypatch):
     """A verdict belongs to the exact words it judged, so an edited call cannot keep its pass."""
     for f in E.HERE.glob("*.jsonl"): (tmp_path / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     c = E.rows(tmp_path / "calls.jsonl"); c[0]["turns"][-1]["reply"] += " पक्का।"; E.write(tmp_path / "calls.jsonl", c)
-    monkeypatch.setattr(E, "HERE", tmp_path); assert "19 of 19" in "\n".join(E.scores()[1])
+    monkeypatch.setattr(E, "HERE", tmp_path); assert "31 of 31" in "\n".join(E.scores()[1])
 
 
 def test_failed_verdicts_are_published_too():
-    B = E.before_after(); assert len(B) == 14 and sum(bool(n and n["passed"]) for _, n in B) == 11
+    older = [x for x in E.before_after() if not x[3]]; assert len(older) == 16 and sum(bool(x[2]) and all(v["passed"] for v in x[2]) for x in older) == 11
 
 
 def test_nothing_private_is_published():

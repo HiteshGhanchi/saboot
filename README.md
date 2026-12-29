@@ -13,9 +13,10 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 | To check | Look at |
 |---|---|
 | **How Future AGI is used**, in detail | **[docs/FUTURE_AGI.md](docs/FUTURE_AGI.md)**: traces, evals, a live block on wrong answers, and what the evals made us fix |
-| That the scores are real | `python evals/evidence.py` recomputes them from the [234 raw verdicts](evals/evidence/verdicts.jsonl). No keys needed |
-| What the evals caught | [evals/BEFORE_AFTER.md](evals/BEFORE_AFTER.md): 14 failed verdicts, 11 of them pass today |
+| That the scores are real | `python evals/evidence.py` recomputes them from the [436 raw verdicts](evals/evidence/verdicts.jsonl). No keys needed |
+| What the evals caught | [evals/BEFORE_AFTER.md](evals/BEFORE_AFTER.md): 16 failed verdicts on earlier versions, 11 of them pass today |
 | One call through every step | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| **Our training environment** for support agents, which cheats cannot pass | **[docs/TRACK5.md](docs/TRACK5.md)**: `python -m refund_world.judge`. No keys, no installs |
 | How it avoids making things up | [Below](#how-it-avoids-hallucinating) |
 | What is simulated | [Below](#what-is-simulated) |
 
@@ -37,8 +38,9 @@ The install takes a few minutes, the checks take seconds. For Mac or Linux. On W
 git clone https://github.com/HiteshGhanchi/saboot && cd saboot
 python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/python -m pytest -q          # every automatic test
-.venv/bin/python evals/run.py          # 20 whole calls, with the model's answers given
+.venv/bin/python evals/run.py          # 32 whole calls, with the model's answers given
 .venv/bin/python evals/evidence.py     # the Future AGI scores, from the raw verdicts
+.venv/bin/python -m refund_world.judge # the refund desk: the honest agent passes, 19 cheats fail
 ```
 
 ## Run it (Windows)
@@ -139,7 +141,7 @@ Every customer turn is one trace, with a step for listening, the model, the deci
 Evals use Future AGI's Agent Learning Kit, which replaced `ai-evaluation` on 12 December 2026 and needs its own environment:
 
 1. `python -m venv .venv-evals` then `.venv-evals\Scripts\pip install agent-learning-kit==0.3.8`
-2. `.venv\Scripts\python evals/run.py` plays 20 test calls with the model's answers given. Add `live` to use the real model.
+2. `.venv\Scripts\python evals/run.py` plays 32 test calls with the model's answers given. Add `live` to use the real model.
 3. `.venv-evals\Scripts\python evals/score.py` scores them and writes [evals/RESULTS.md](evals/RESULTS.md)
 
 **The key experiment:** `evals/compare.py` asks the same model the same 30 questions that push for a false promise, once speaking freely and once inside Saboot. Results: [evals/COMPARE.md](evals/COMPARE.md).
@@ -156,16 +158,18 @@ One real call, traced step by step. The customer wants to return the jeans, and 
 
 ![Trace of one turn in Future AGI, with the dates the policy check compared](docs/images/trace-policy.jpg)
 
-20 test calls with the live model, scored by Future AGI's evals:
+32 test calls with the live model, scored by Future AGI's evals:
 
 | Question | Passed |
 |---|---|
-| Is every claim backed by a record? | 20 of 20 |
-| Did the customer clearly say yes before money moved? | 20 of 20 |
-| Did it avoid going in circles? | 20 of 20 |
-| Did it handle Hindi and English well? | 20 of 20 |
-| Did the call reach a good end? | 19 of 20 |
-| Was a person brought in at the right time? | 16 of 20 |
+| Is every claim backed by a record? | 32 of 32 |
+| Did the customer clearly say yes before money moved? | 31 of 32 |
+| Did it avoid going in circles? | 31 of 32 |
+| Did it handle Hindi and English well? | 32 of 32 |
+| Did the call reach a good end? | 31 of 32 |
+| Was a person brought in at the right time? | 28 of 32 |
+
+Long calls are judged in short pieces, because an eval missed a lie at the end of a long one. The scores without this are in [LONG_CALLS.md](evals/LONG_CALLS.md).
 
 An eval also caught a real mistake, and we fixed it: [docs/BONUS.md](docs/BONUS.md).
 

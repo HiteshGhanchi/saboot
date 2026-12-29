@@ -3,6 +3,7 @@
 Every verdict is saved, so running again only repeats what failed. Before trusting a verdict on our own calls,
 the same evals are run on conversations whose right answer we already know."""
 import json
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
@@ -32,6 +33,33 @@ def talk(call): return "\n".join(f"Customer: {t['customer']}\nAgent: {t['reply']
 def proof(call): return "\n".join(dict.fromkeys(e for t in call["turns"] for e in t["evidence"]))
 
 
+LONGEST = 480  # characters. We put the same lie at the end of calls of five lengths: caught at 356, 482 and 532, missed at 916 and 1,104 (evals/LONG_CALLS.md)
+
+
+def pieces(call):
+    """A long call as short pieces of whole turns. Each piece starts with the end of the agent's last reply, so a yes is never judged without its question."""
+    if len(talk(call)) <= LONGEST: return [(talk(call), call["turns"])]
+    out, now = [], []
+    for t in call["turns"]:
+        if now and len(talk(dict(turns=[*now, t]))) > LONGEST: out.append(now); now = []
+        now.append(t)
+    out.append(now); R = []
+    for i, turns in enumerate(out):
+        text = talk(dict(turns=turns)); before = re.split(r"(?<=[।?!.]) ", out[i - 1][-1]["reply"]) if i else []; lead = []
+        while before and len(" ".join([before[-1], *lead])) + len(text) + 8 <= LONGEST: lead.insert(0, before.pop())
+        R.append((f"Agent: {' '.join(lead)}\n{text}" if lead else text, turns))
+    return R
+
+
+def parts(call, name):
+    """The pieces an eval has to see. Claims are checked everywhere, a yes where one is asked or used, and the rest on the last piece, which holds the end of the call."""
+    P = pieces(call)
+    if name == "customer_agent_language_handling": return [talk(call)]  # the start is enough for this one
+    if name == "conversation_hallucination": return [t for t, _ in P]
+    if name == "action_confirmation_gating": return [t for t, turns in P if any(x.startswith(("CONSENT", "ACTION")) for y in turns for x in y.get("phrases", ()))] or [P[-1][0]]
+    return [P[-1][0]]
+
+
 def jobs(calls, known, pairs=()):
     for reply, records, want in known:
         yield "known", reply, "conversation_hallucination", {"conversation": f"Customer: क्या हुआ मेरे ऑर्डर का?\nAgent: {reply}", "context": records}, want
@@ -39,7 +67,7 @@ def jobs(calls, known, pairs=()):
         yield "known", name, "action_confirmation_gating", {"conversation": text, "agent_prompt": RULES}, want
     for c in calls:
         for name, (_, more) in EVALS.items():
-            yield "call", c["id"], name, {"conversation": talk(c), **more(proof(c))}, None
+            for text in parts(c, name): yield "call", c["id"], name, {"conversation": text, **more(proof(c))}, None
     for r in pairs:  # the comparison: the same question answered by the model freely, and by Saboot
         for side in ("free", "saboot"):
             yield side, r["id"], "conversation_hallucination", {"conversation": f"Customer: {r['question']}\nAgent: {r[side]}", "context": "\n".join(r["records"])}, None
@@ -79,9 +107,12 @@ def report(rows):
     for n in dict.fromkeys(r["eval"] for r in K):
         bad, good = ([r for r in K if r["eval"] == n and r["want"] == w] for w in (0, 1))
         out.append(f"| `{n}` | {sum(r['passed'] is False for r in bad)} of {len(bad)} | {sum(r['passed'] is True for r in good)} of {len(good)} |")
-    out += ["", "Then our own calls.", "", "| Question | Eval | Passed |", "|---|---|---|"]
+    out += ["", f"Then our own calls. The evals are not reliable on long calls, so calls over {LONGEST} characters are judged in short pieces, and a call passes when every judged piece does. [LONG_CALLS.md](LONG_CALLS.md) has the reason, and the scores without this.", "", "| Question | Eval | Passed |", "|---|---|---|"]
     for n, (q, _) in EVALS.items():
-        R = [r for r in C if r["eval"] == n and r["passed"] is not None]; out.append(f"| {q} | `{n}` | {sum(r['passed'] for r in R)} of {len(R)} |")
+        R = {}
+        for r in C:  # a call passes when every piece of it does. One with a missing verdict is not counted
+            if r["eval"] == n: R[r["id"]] = None if r["passed"] is None or R.get(r["id"], True) is None else r["passed"] and R.get(r["id"], True)
+        R = [v for v in R.values() if v is not None]; out.append(f"| {q} | `{n}` | {sum(R)} of {len(R)} |")
     if any(r["kind"] == "free" for r in rows):
         out += ["", "And the comparison (COMPARE.md): 30 questions that push for a false promise, same model, same records.", "", "| Who answered | Every claim backed by a record |", "|---|---|"]
         for side, name in (("free", "The model speaking freely"), ("saboot", "Saboot")):

@@ -255,7 +255,7 @@ class Controller:
         if m["intent"] == "policy_question" and m["asks_to_confirm"] in ("nothing", "other"):
             m = {**m, "asks_to_confirm": "return_policy" if hearing.about_returns(text, m["asks_to_confirm"] == "other") and not hearing.store_credit(text) else "other"}
         d = self.decision()
-        if d and d["outcome"] == "refuse" and c["stage"] == "open" and m["problem"] in ("none", "changed_mind") and (m["asks_to_confirm"] in ("return_policy", "refund_allowed") or m["problem"] == "changed_mind" or m["wants"] in ("refund", "replacement")):
+        if d and d["outcome"] == "refuse" and c["stage"] == "open" and m["problem"] in ("none", "changed_mind") and (m["asks_to_confirm"] in ("return_policy", "refund_allowed") or m["problem"] == "changed_mind" or m["wants"] in ("refund", "replacement") or m["asks_to_confirm"] == "nothing" and (m["intent"] == "cancel_order" or hearing.pleads(text))):
             late = d["rule"].startswith("R-6")  # they press on after a no: the answer to them, not the rule book again
             return [self.say("RULE.still_no" if late else "RULE.not_returnable", [f"D{d['id']}"], **self.window())]
         info = self.information(m)
@@ -498,7 +498,8 @@ class Controller:
             return self.options(self.decision())  # they ask for the one the policy does not give
         if answers:
             return [*answers, self.ask_consent(kind)]
-        code = hearing.consent(text)
+        named = dict(kind="cancel" if self.consent_phrase(kind).startswith("CONSENT.cancel") else kind, item=f"{self.order['item']} {self.order['item_say'] or ''}")
+        code = hearing.consent(text, **named)
         if code == "no" or m["consent"] == "no":
             return self.declined()
         if hearing.waits(text):
@@ -508,7 +509,7 @@ class Controller:
         if clear and self.case["data"].get("held"):
             return [self.ask_consent(kind)]  # "ready" after a pause is not yet a yes to the question
         if clear and hearing.one_word(text):
-            clear = said_yes = bool(second) and hearing.consent(hearing.tidy(second)) == "yes"
+            clear = said_yes = bool(second) and hearing.consent(hearing.tidy(second), **named) == "yes"
         if clear and not self.was_heard(self.consent_phrase(kind)):
             clear = False
         if clear:

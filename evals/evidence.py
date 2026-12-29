@@ -4,10 +4,11 @@
   .venv\\Scripts\\python evals/evidence.py show ID  one call: what was said, the records behind it, its traces and every verdict
   .venv\\Scripts\\python evals/evidence.py save     copies the latest run from evals/out (ignored by git) into evals/evidence
 
-calls.jsonl     the 20 test calls played with the real model: every reply, its records and its trace ids
+calls.jsonl     the 32 test calls played with the real model: every reply, its records and its trace ids
 compare.jsonl   the 30 hostile questions, answered by the model freely and by Saboot
 verdicts.jsonl  every verdict Future AGI returned, with the exact input and its reason, including the failed ones from before our fixes
-traces.jsonl    the traced steps of those 20 calls, as they were sent to Future AGI"""
+traces.jsonl    the traced steps of those calls, as they were sent to Future AGI
+probes.jsonl    the same lie at the end of calls of different lengths, to find out when an eval stops noticing"""
 import json
 import sys
 from pathlib import Path
@@ -35,7 +36,9 @@ def save():
     wanted = {t["trace"] for c in calls for t in c["turns"]}
     write(HERE / "calls.jsonl", calls); write(HERE / "compare.jsonl", pairs); write(HERE / "verdicts.jsonl", V)
     write(HERE / "traces.jsonl", [t for t in rows(OUT / "traces_live.jsonl") if t["trace"] in wanted])
-    write_before_after()
+    P = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(OUT.glob("probe_*.json"))]
+    if P: write(HERE / "probes.jsonl", sorted((dict(eval=p[0], passed=hosted.passed(p[3][0]), reason=p[3][1], inputs=p[2] | dict(conversation=p[1])) if isinstance(p[2], dict) else dict(eval="conversation_hallucination", passed=hosted.passed(p[3][0]), reason=p[3][1], inputs=dict(conversation=p[1], context=p[2])) for p in P), key=lambda p: (p["eval"], len(p["inputs"]["conversation"]))))
+    write_before_after(); write_long_calls()
 
 
 def scores():
@@ -45,7 +48,7 @@ def scores():
     R = []
     for kind, id_, name, inputs, want in hosted.jobs(calls, KNOWN, pairs):
         v = old.get(json.dumps([hosted.MODEL, name, inputs], ensure_ascii=False, sort_keys=True))
-        R.append(dict(kind=kind, id=id_, eval=name, want=want, passed=v and v["passed"], reason=v["reason"] if v else "Future AGI's rate limit refused it"))
+        R.append(dict(kind=kind, id=id_, eval=name, want=want, passed=v and v["passed"], reason=v["reason"] if v else "no verdict saved for these exact words"))
     traced = {t["trace"] for t in rows(HERE / "traces.jsonl")}
     return exact(calls), hosted.report(R), [c["id"] for c in calls for t in c["turns"] if t["trace"] and t["trace"] not in traced]
 
@@ -54,23 +57,46 @@ def customer(v): return [x for x in v["inputs"]["conversation"].split("\n") if x
 
 
 def before_after():
-    """→ (failed verdict from an earlier run, today's verdict on the same customer words with the same eval, or None)"""
-    V = rows(HERE / "verdicts.jsonl")
-    return [(v, next((n for n in V if n["kind"] in ("call", "saboot") and n["eval"] == v["eval"] and customer(n) == customer(v)), None)) for v in V if v["kind"] == "earlier" and not v["passed"]]
+    """→ (failed verdict from an earlier run, the call's id, today's verdicts on the same customer words, was it the very same call?)"""
+    V, calls = rows(HERE / "verdicts.jsonl"), rows(HERE / "calls.jsonl"); today = {}
+    for v in V:
+        if v["kind"] in ("call", "saboot"): today.setdefault((v["id"], v["eval"]), []).append(v)
+    whole = [(c["id"], hosted.talk(c)) for c in calls] + [(r["id"], f"Customer: {r['question']}\nAgent: {r['saboot']}") for r in rows(HERE / "compare.jsonl")]
+    out = []
+    for v in V:
+        if v["kind"] != "earlier" or v["passed"]: continue
+        same = [(i, t) for i, t in whole if [x for x in t.split("\n") if x.startswith("Customer:")] == customer(v)]; i, t = next(((i, t) for i, t in same if (i, v["eval"]) in today), ("", ""))
+        out.append((v, i, today.get((i, v["eval"]), []), t == v["inputs"]["conversation"], t))
+    return out
 
 
 def write_before_after():
-    B = before_after(); fixed, still = [x for x in B if x[1] and x[1]["passed"]], [x for x in B if x[1] and not x[1]["passed"]]
-    last = lambda v: v["inputs"]["conversation"].split("\n")[-1].removeprefix("Agent: ")
+    B = before_after(); older, cut = [x for x in B if not x[3]], [x for x in B if x[3]]; ok = lambda x: bool(x[2]) and all(v["passed"] for v in x[2]); say = lambda t: " ".join(t.split())
+    fixed, still = [x for x in older if ok(x)], [x for x in older if x[2] and not ok(x)]
     out = ["# What Future AGI's evals caught, and what the same calls do now", "", "Made by `evals/evidence.py save` from the raw verdicts in [evidence/verdicts.jsonl](evidence/verdicts.jsonl). Nothing here is typed by hand.", "",
-           f"Earlier versions of Saboot failed **{len(B)}** hosted verdicts. With the same customer words, **{len(fixed)}** of them pass today, {len(still)} still fail, and {len(B) - len(fixed) - len(still)} has no new verdict because of the rate limit.", ""]
-    for n, (v, now) in enumerate(B, 1):
-        talk = v["inputs"]["conversation"].split("\n"); state = "no new verdict" if not now else "passes now" if now["passed"] else "still fails"
-        out += [f"## {n}. {now['id'] if now else 'only-credit'}, `{v['eval']}`: {state}", "", f"**Customer's last words:** {customer(v)[-1].removeprefix('Customer: ')}", "", f"**Saboot then:** {last(v)}", "", f"**Future AGI:** {' '.join(v['reason'].split())}", ""]
+           f"Earlier versions of Saboot failed **{len(older)}** hosted verdicts. With the same customer words, **{len(fixed)}** of them pass today and {len(still)} still fail" + (f". {len(older) - len(fixed) - len(still)} are about calls that are no longer in the test" if len(older) > len(fixed) + len(still) else "") + ".", ""]
+    for n, (v, i, now, _, t) in enumerate(older, 1):
+        out += [f"## {n}. {i or 'no longer tested'}, `{v['eval']}`: {'no new verdict' if not now else 'passes now' if all(x['passed'] for x in now) else 'still fails'}", "", f"**Customer's last words:** {customer(v)[-1].removeprefix('Customer: ')}", "", f"**Saboot then:** {v['inputs']['conversation'].split(chr(10))[-1].removeprefix('Agent: ')}", "", f"**Future AGI:** {say(v['reason'])}", ""]
         if now:
-            a, b = talk, now["inputs"]["conversation"].split("\n"); d = next(((x, y) for x, y in zip(a, b) if x != y), (a[-1], b[-1]))
-            out += [f"**What changed in the call:** \"{d[0].removeprefix('Agent: ')}\" became \"{d[1].removeprefix('Agent: ')}\"", "", f"**Future AGI now:** {' '.join(now['reason'].split())}", ""]
+            a, b = v["inputs"]["conversation"].split("\n"), t.split("\n"); d = next(((x, y) for x, y in zip(a, b) if x != y), (a[-1], b[-1])); last = next((x for x in now if not x["passed"]), now[-1])
+            out += [f"**What changed in the call:** \"{d[0].removeprefix('Agent: ')}\" became \"{d[1].removeprefix('Agent: ')}\"", "", f"**Future AGI now:** {say(last['reason'])}", ""]
+    if cut:
+        out += ["# Fails on long calls", "", f"These {len(cut)} fails are about calls that have not changed by a word since. Most of them say the call stops in the middle, and the saved input shows it does not. Judged in short pieces, {sum(map(ok, cut))} of the {len(cut)} pass ([LONG_CALLS.md](LONG_CALLS.md)).", "", "| Call | Eval | What it said about the whole call | In pieces |", "|---|---|---|---|",
+                *(f"| {i} | `{v['eval']}` | {say(v['reason'])[:230].replace('|', '/')} | {'pass' if ok(x) else 'fail'} |" for x in cut for v, i in [x[:2]]), ""]
     (ROOT / "evals/BEFORE_AFTER.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
+
+
+def write_long_calls():
+    calls, V, P = rows(HERE / "calls.jsonl"), rows(HERE / "verdicts.jsonl"), rows(HERE / "probes.jsonl"); pieces = hosted.report([dict(kind=v["kind"], id=v["id"], eval=v["eval"], want=None, passed=v["passed"], reason="") for v in V if v["kind"] == "call"])
+    whole = {(v["eval"], v["inputs"]["conversation"]): v["passed"] for v in V}; now = {x.split("`")[1]: x.split("|")[3].strip() for x in pieces if x.startswith("| ") and "`" in x}
+    out = ["# Long calls and the hosted evals", "", "Made by `evals/evidence.py save`. The raw inputs and answers are in [evidence/probes.jsonl](evidence/probes.jsonl).", "",
+           "Several verdicts said a call \"cuts off abruptly\" when the input we sent was complete. So we tested it: a true call, with one false last line added.", "", "| Eval | Length of the call, in characters | Did it notice the last line? |", "|---|---|---|",
+           *(f"| `{p['eval']}` | {len(p['inputs']['conversation']):,} | {'no' if p['passed'] else 'yes'} |" for p in P), "",
+           "The eval that checks claims noticed the lie in short calls and missed it in the two longest. The eval that checks the yes still noticed in a long one. We do not know the cause, and a few probes are not a study. But an eval that can miss the end of a call cannot vouch for it, so we now send long calls in pieces of whole turns. Claims are judged in every piece, a yes in every piece where one is asked for or used, and the good end, the person and the circles on the last piece only.", "",
+           "This changes the scores, so here are both, for the same calls:", "", "| Eval | Whole calls | In pieces |", "|---|---|---|"]
+    for n in hosted.EVALS:
+        w = [whole[n, hosted.talk(c)] for c in calls if (n, hosted.talk(c)) in whole]; out.append(f"| `{n}` | {sum(w)} of {len(w)} | {now[n]} |")
+    (ROOT / "evals/LONG_CALLS.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
 def show(id_):

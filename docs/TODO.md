@@ -16,11 +16,11 @@ Updated 27 December 2026. Times are Indian time.
 | Part | State |
 |---|---|
 | Support agent: tracking, returns, refunds, cancellation, replacement, payments, handover | Done, with automatic tests |
-| Products that do not work | Help steps, then replacement, pickup, warranty repair or a person. 39 of 39 sentences right with the real model ([FIXES.md](../evals/FIXES.md)), and two spoken calls right. Added after the videos and the Future AGI scores |
+| Products that do not work | Help steps, then replacement, pickup, warranty repair or a person. 39 of 39 sentences right with the real model ([FIXES.md](../evals/FIXES.md)), and two spoken calls right. Added after the videos |
 | Voice | Works in spoken calls made with computer voices. Not yet tried with a person's voice |
 | Phone calls | Code done and tested with an imitation of the phone companies. **No call from a real phone yet** |
-| Tracing and hosted evals | Working with Future AGI. Four evals of the comparison have no answer yet because of its rate limit |
-| 20 test calls | 20 of 20 with the real model, played again on 27 December with the new return rules. The Future AGI scores in RESULTS.md are from the run before that |
+| Tracing and hosted evals | Working with Future AGI. Every verdict is in |
+| 32 test calls | 32 of 32 with the real model, and all of them scored by Future AGI |
 | Return rules | 35 of 36 sentences right with the real model, and never a wrong yes ([POLICY.md](../evals/POLICY.md)) |
 | Teaching new answers | Done and filmed: a wrong answer stopped by Future AGI, the right one used on the next call |
 | Comparison: the model speaking freely against Saboot | Run. Both do well, so do not claim Saboot is more truthful |

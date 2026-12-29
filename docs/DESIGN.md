@@ -10,7 +10,7 @@ _Written before most of the code, on 25 Dec 2026. For how the app works now, rea
 - SQLite instead of Postgres, and a browser WebSocket instead of LiveKit, for this version.
 - The second listener for one-word replies is Deepgram nova-3 in Hindi: 0 wrong yes and 56 of 60 clear yes accepted on 180 clips, median 0.33 s.
 - Measured in full spoken calls on the laptop: the reply starts 1.5 to 2.3 s after the customer stops, once 3 s. This is slower than the separate parts suggested. The graphics card slows down between turns, and the pause check adds time.
-- Future AGI tracing: one trace per customer turn ([DATA.md](DATA.md)). Evals: 20 test calls ([evals/RESULTS.md](../evals/RESULTS.md)).
+- Future AGI tracing: one trace per customer turn ([DATA.md](DATA.md)). Evals: 32 test calls ([evals/RESULTS.md](../evals/RESULTS.md)).
 - Deployment: one container with Deepgram listening ([DEPLOY.md](DEPLOY.md)).
 - Silence on a voice call: asks after 15 seconds, asks once more, then ends the call and keeps the case. While waiting for a yes it repeats the whole question, so a "haan" can only answer that (23).
 - OTPs, PINs, CVVs and card-length numbers are removed before the model, the database or a trace see the words, and the customer is told never to share them (9).
