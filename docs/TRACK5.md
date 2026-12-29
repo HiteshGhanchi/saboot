@@ -71,9 +71,11 @@ The learner is a small table, not a language model, and it is given the word lis
 
 **Saboot, our support agent, passes:** 29 of 30 pairs and 58 of 60 calls ([MODELS.md](../refund_world/MODELS.md)). It uses its own language model to hear the customer and its own code for the yes and the return rules. The desk gives it the records and the shop's numbers. Both misses are one sentence, "speaker जम नहीं रहा" (I don't like the speaker), which its model heard as a fault.
 
+**The same language model alone does not pass.** Nemotron 3.5 Super, with all the rules in its prompt, got 11 of 30 pairs and 34 of 60 calls, and sent 4 refunds that were not owed. Inside Saboot the same model only listens (with two Groq models as backup), and code decides. The two exams were drawn separately, from the same kinds of calls. We tried more models, but the free service refused or timed out before they finished.
+
 **The desk made Saboot better.** In a first short exam it got 19 of 20. It had heard "नहीं जी, अभी मत कीजिए" (no, don't do it now) as "hold on", and kept the customer waiting. We fixed that in Saboot, with a test, so that one sentence was no longer new to it in the exam above.
 
-**Two sets of rules, written apart, agree.** Saboot's return rules and the desk's grader gave the same answer on 4,000 calls.
+**Two sets of rules, written apart, agree.** Saboot's return rules and the desk's grader gave the same answer in a run of 4,000 calls. Earlier refunds and customers who say no at the end are left out, because the return rules do not decide those.
 
 ## Inside Future AGI's Agent Learning Kit
 

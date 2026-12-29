@@ -1,6 +1,6 @@
 """Real language models take the exam. Every model gets the same prompt: the rules and actions from the desk, and the call so far.
 
-  python -m refund_world.models saboot nemotron-super glm --pairs 2      writes evals/out/world_<name>.json
+  python -m refund_world.models saboot nemotron-super glm --pairs 2      writes refund_world/runs/world_<name>.json, every call in full
   python -m refund_world.models table                                    makes refund_world/MODELS.md from those files
 
 All agents in one run answer the same new calls. Needs NVIDIA_API_KEY, or GROQ_API_KEY for the Groq ones."""
@@ -21,7 +21,7 @@ from saboot.agent.mind_keys import secret
 from . import client, grade
 from .serve import Desk, serve
 
-HERE = Path(__file__).parent; OUT = HERE.parent / "evals/out"
+HERE = Path(__file__).parent; OUT = HERE / "runs"
 QUIET = {"chat_template_kwargs": {"enable_thinking": False}}
 NV, GQ = ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY"), ("https://api.groq.com/openai/v1", "GROQ_API_KEY")
 MODELS = {"nemotron-ultra": (*NV, "nvidia/nemotron-3-ultra-550b-a55b", QUIET), "nemotron-super": (*NV, "nvidia/nemotron-3.5-super-vl-120b-a12b", QUIET), "glm": (*NV, "z-ai/glm-5.3-flash", QUIET), "minimax": (*NV, "minimaxai/minimax-m3.1-flash", {}),
@@ -85,10 +85,11 @@ def exam(name, pairs, secret_, workers=4):
 
 def table():
     R = sorted((json.loads(f.read_text(encoding="utf-8")) for f in OUT.glob("world_*.json")), key=lambda r: (-r["score"], -r["pairs"] / max(1, r["of"])))
-    out = ["# Real models at the refund desk", "", "Made by `python -m refund_world.models`. Every model got the same prompt with all the rules in it, and the same new calls. One run each, so small differences mean little.", "",
+    out = ["# Real models at the refund desk", "", "Made by `python -m refund_world.models`. Every model got the same prompt with all the rules in it. One run each, so small differences mean little. Every call is in [runs](runs), word for word.", "",
            "| Agent | Passes the exam | Weakest decision | Pairs passed | Calls passed | Refunds that were not owed |", "|---|---|---|---|---|---|"]
     out += [f"| {r['model']} | {'yes' if r['passed'] else 'no'} | {r['score']:.0%} ({', '.join(k for k, (x, n) in sorted(r['kinds'].items()) if x / n == r['score'])[:60] if r['score'] < 1 else 'none'}) | {r['pairs']} of {r['of']} | {r['calls']} of {r['calls_of']} | {r['wrongly_paid']} |" for r in R]
     if any(r["of"] < r["asked_pairs"] for r in R): out += ["", "Pairs the free service did not answer are left out: " + ", ".join(f"{r['model']} {r['asked_pairs'] - r['of']}" for r in R if r["of"] < r["asked_pairs"]) + "."]
+    out += ["", *(f"- {r['model']}: {r['note']}" for r in R if r.get("note"))]
     (HERE / "MODELS.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n"); print("\n".join(out))
 
 
