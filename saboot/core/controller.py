@@ -149,15 +149,19 @@ class Controller:
         return {"R-6": "RULE.refuse", "R-12": "RULE.not_returnable", "R-11": "RULE.too_late", "R-7": "RULE.possible", "R-15": "RULE.warranty"}.get(rule, "RULE.in_time")
 
     def photo(self, check=None):
-        """check: what agent/photo.py found. Only a photo without a doubt is proof. The first doubt asks for a new one, the second goes to a person."""
+        """check: what agent/photo.py found. The wrong item, or no damage in sight: ask for a better photo, twice. Is it real: the first doubt asks for
+        a new one with a code, the second goes to a person. Only a photo that passes both is proof."""
         c, x = self.case, check or {}
         if c["stage"] != "photo" or x.get("code") != c["data"].get("photo_code"):  # not asked for, or checked before the code was given out
             return []
-        doubts, notes = x.get("doubts", []), x.get("notes", [])
+        wrong, doubts, notes = x.get("wrong"), x.get("doubts", []), x.get("notes", [])
         self.db.add("photos", case_id=self.id, order_id=self.order["id"], print=x.get("print"), doubts=doubts, notes=notes, at=self.db.now())
         if doubts or notes:
-            i = self.fact("photo_check", "; ".join([*doubts, *notes]), "photo check", "contested" if doubts else "supporting")
-        if doubts and x.get("code"):
+            i = self.fact("photo_check", x.get("report") or "; ".join([*doubts, *notes]), "photo check", "contested" if doubts or wrong else "supporting")
+        if wrong and (tries := c["data"].get("photo_tries", 0)) < 2:
+            self.put(photo_tries=tries + 1)
+            return [self.say("ASK.photo_" + wrong, [f"F{i}"]), *([self.ask_photo()] if x.get("code") else [])]
+        if wrong or doubts and x.get("code"):
             return [self.say("REVIEW", [f"F{i}"]), self.person("the photo could not be confirmed", [f"F{i}"])]
         if doubts:
             self.put(photo_code=str(secrets.randbelow(900) + 100))

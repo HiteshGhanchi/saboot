@@ -1,11 +1,14 @@
 """Checks a customer's photo before it can count as proof. No single check can tell a made-up photo from a real one, so each does only what it is good at:
 
+First: does it show the ordered item, and the damage? If not, the customer is asked for a better photo, and nothing else is checked.
+Then, only for the right item, whether it is real:
+
   the file      a mark that says an AI made or changed it, the day it was taken, the program that saved it
   the shop      was the same picture already sent for another order?
-  a detector    an open-source model that scores how AI-made the picture looks. It misses many fakes and flags some real photos (docs/CHECKS.md)
-  a model       what the picture shows: the right item, damage, and digits written on paper
+  a detector    an open-source model that scores how AI-made the picture looks. It misses some fakes and doubts some real photos (docs/CHECKS.md)
+  a code        written on paper beside the item, on the second try
 
-A doubt is never a refusal and never an accusation. The first one asks for a new photo with a code written on paper beside the item.
+A doubt about whether it is real is never a refusal and never an accusation. The first one asks for a new photo with that code.
 A second one goes to a person, who sees every reason."""
 import base64
 import io
@@ -26,8 +29,9 @@ from . import trace
 from .mind_keys import secret
 
 MODELS = Path(os.environ.get("SABOOT_MODELS", Path(__file__).resolve().parents[2] / "spikes/models"))
-DETECTOR = MODELS / "photo-check/onnx/model_quantized.onnx"
-FLAG = .9  # above this the detector asks for a second look
+DETECTOR = MODELS / "photo-frontier/community_forensics_frontier_fp16.onnx"
+SHIFT = -.7403  # the makers' correction, so that .65 is their own limit
+FLAG = .65  # above this the detector asks for a second look
 PAUSE = 12  # seconds a customer may wait for a busy model
 BIGGEST = 50_000_000  # pixels. A small file can unpack into gigabytes
 EYES = [("https://api.groq.com/openai/v1", "GROQ_API_KEY", "qwen/qwen3.8-27b", {"reasoning_effort": "none"}),
@@ -105,9 +109,12 @@ def looks_ai(im):
             o = ort.SessionOptions()
             o.intra_op_num_threads = int(os.environ.get("SABOOT_THREADS", 0))
             _model = ort.InferenceSession(str(DETECTOR), o, providers=["CPUExecutionProvider"])
-        x = (np.asarray(im.resize((384, 384), Image.LANCZOS), dtype=np.float32) / 255 - (.485, .456, .406)) / (.229, .224, .225)
-        real, ai = _model.run(None, {_model.get_inputs()[0].name: x.transpose(2, 0, 1)[None].astype(np.float32)})[0][0]
-    return float(1 / (1 + np.exp(real - ai)))
+        k = 440 / min(im.size)  # prepared the way it was trained: the short side 440, then the middle
+        im = im.resize((max(440, round(im.width * k)), max(440, round(im.height * k))), Image.BICUBIC)
+        left, top = (im.width - 384) // 2, (im.height - 384) // 2
+        x = (np.asarray(im.crop((left, top, left + 384, top + 384)), dtype=np.float32) / 255 - (.485, .456, .406)) / (.229, .224, .225)
+        r = np.ravel(_model.run(None, {_model.get_inputs()[0].name: x.transpose(2, 0, 1)[None].astype(np.float32)})[0])[0]
+    return float(1 / (1 + np.exp(-(r + SHIFT))))
 
 
 ASK = """A customer of an online shop sent this photo. The ordered item is: %s.
@@ -154,16 +161,48 @@ def has_eyes():
 
 
 # ---- together ---------------------------------------------------------
-def check(b, item, reason, delivered, shop_now, others=(), code=None):
-    """others: fingerprints of photos sent for other orders. code: what the customer was asked to write, on the second try.
-    → doubts (each one a sentence for the person who decides), notes, print, code"""
+def check(b, item, reason, delivered, shop_now, others=(), code=None, drawn=False):
+    """Step 1: is it the right item, and can the damage be seen? If not, it stops here and the customer is asked for a better photo.
+    Step 2, only for the right item: is it real?
+
+    others: fingerprints of photos sent for other orders. code: what the customer was asked to write, on the second try.
+    drawn: the demo page's own drawing, which shows no item, so step 1 is skipped and the record says so.
+    → wrong ("item", "damage" or None), doubts and notes, report (both steps in words, for the person who decides), print, code"""
     im, exif = read(b)
-    doubts, notes = marks(b, exif), []
-    day = taken(exif, shop_now)
+    wrong, seen, notes = (None, None, []) if drawn else see(im, item, reason)
+    p = fingerprint(im)
+    if wrong:
+        why = "the item is not clearly there" if wrong == "item" else "no damage can be seen"
+        return dict(wrong=wrong, doubts=[], notes=notes, print=p, code=code, report=f"Step 1, the right item: no, {why} ({'; '.join(notes)}). Step 2 was not needed")
+    doubts, more = real(b, im, exif, p, delivered, shop_now, others)
+    if has_eyes() and not seen and not drawn:
+        doubts.append("no model could look at it")
+    if code and seen and code not in seen["digits"]:
+        doubts.append(f"the code {code} is not beside the item")
+    first = f"yes ({'; '.join(notes)})" if seen else "skipped, this is the demo's drawing" if drawn else "not checked"
+    second = f"in doubt: {'; '.join(doubts)}" if doubts else "nothing suspicious"
+    return dict(wrong=None, doubts=doubts, notes=notes + more, print=p, code=code, report=f"Step 1, the right item: {first}. Step 2, real or AI: {second} ({'; '.join(more)})")
+
+
+def see(im, item, reason):
+    """Step 1 → what is wrong with it, what the model saw, notes."""
+    if not has_eyes():
+        return None, None, ["no model is set up to look at it"] if on else []
+    with trace.step("find_item_in_photo", "LLM", ASK % item) as s:
+        seen = looks_at(im, item)
+        s.out(seen or "no model answered")
+    if not seen:
+        return None, None, []
+    wrong = "item" if reason != "wrong_item" and seen["is_item"] != "yes" else "damage" if reason == "damaged" and seen["damage"] == "none" else None
+    return wrong, seen, [f"shows: {seen['shows']}, the ordered item: {seen['is_item']}, damage: {seen['damage']}"]
+
+
+def real(b, im, exif, p, delivered, shop_now, others):
+    """Step 2 → doubts, notes."""
+    doubts, notes, day = marks(b, exif), [], taken(exif, shop_now)
     if day and delivered and day < delivered:
         doubts.append(f"taken on {day}, before the delivery on {delivered}")
     notes.append(f"taken on {day}" if day else "the file does not say when it was taken")
-    p = fingerprint(im)
     if any(same(p, o) for o in others):
         doubts.append("the same picture was already sent for another order")
     with trace.step("detect_ai_photo", "TOOL", {"photo": f"{im.width} x {im.height}"}) as s:
@@ -171,24 +210,7 @@ def check(b, item, reason, delivered, shop_now, others=(), code=None):
         s.out("not installed" if score is None else round(score, 3))
     if score is not None:
         (doubts if score >= FLAG else notes).append(f"the AI detector says {score:.0%}")
-    seen = None
-    if has_eyes():
-        with trace.step("look_at_photo", "LLM", ASK % item) as s:
-            seen = looks_at(im, item)
-            s.out(seen or "no model answered")
-        if not seen:
-            doubts.append("no model could look at it")
-        else:
-            notes.append(f"shows: {seen['shows']}, damage: {seen['damage']}")
-            if reason != "wrong_item" and seen["is_item"] != "yes":
-                doubts.append(f"it does not clearly show the {item}")
-            if reason == "damaged" and seen["damage"] == "none":
-                doubts.append("no damage can be seen")
-            if code and code not in seen["digits"]:
-                doubts.append(f"the code {code} is not beside the item")
-    elif on:
-        notes.append("no model is set up to look at it")
-    return dict(doubts=doubts, notes=notes, print=p, code=code)
+    return doubts, notes
 
 
 # ---- samples for the demo page ----------------------------------------

@@ -304,7 +304,7 @@ async def photo(id_: int, r: Request, x_case_token: str = Header(""), sample: st
             await deliver(id_, [c.say("WAIT.photo")])
     with trace.turn(session(c), c.order["customer"], "[photo added]", ["page"], **meta(c)) as s:
         with trace.step("decide", "CHAIN", {"stage": "photo", "customer": "[photo added]"}) as d:
-            x = dict(doubts=[], notes=["the demo's sample photo, not checked"], code=code) if sample == "ok" else await asyncio.to_thread(check_photo, c, b, code)
+            x = dict(doubts=[], notes=["the demo's sample photo, not checked"], code=code) if sample == "ok" else await asyncio.to_thread(check_photo, c, b, code, sample == "ai")
             lines = c.photo(x)  # nothing if the call moved on while the photo was being checked
             d.out([dict(phrase=u["phrase"], evidence=u["evidence"]) for u in lines])
         answered(s, c, lines, "photo")
@@ -315,10 +315,10 @@ async def photo(id_: int, r: Request, x_case_token: str = Header(""), sample: st
     return dict(ok=True)
 
 
-def check_photo(c, b, code):
+def check_photo(c, b, code, drawn):
     got = c.get("delivered")
     others = [p["print"] for p in demo.db.all("SELECT print FROM photos WHERE order_id!=? AND print IS NOT NULL", c.order["id"])]
-    return photos.check(b, c.order["item"], c.case["data"].get("reason"), got and date.fromisoformat(got["value"][:10]), demo.clock(), others, code)
+    return photos.check(b, c.order["item"], c.case["data"].get("reason"), got and date.fromisoformat(got["value"][:10]), demo.clock(), others, code, drawn)
 
 
 class Address(BaseModel):

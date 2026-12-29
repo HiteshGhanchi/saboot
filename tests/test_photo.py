@@ -75,11 +75,20 @@ def test_empty_pictures_are_not_the_same_picture():
     a = Image.new("RGB", (300, 300), "white"); assert P.fingerprint(a) is None and not P.same(None, None)
 
 
-@pytest.mark.parametrize("change,word", [(dict(is_item="no"), "clearly show"), (dict(is_item="unclear"), "clearly show"), (dict(damage="none"), "no damage")])
-def test_what_the_picture_shows(models, change, word): models["seen"].update(change); assert word in " ".join(check(picture())["doubts"])
+@pytest.mark.parametrize("change,wrong", [(dict(is_item="no"), "item"), (dict(is_item="unclear"), "item"), (dict(damage="none"), "damage")])
+def test_the_wrong_item_stops_before_the_ai_check(models, monkeypatch, change, wrong):
+    monkeypatch.setattr(P, "looks_ai", lambda im: pytest.fail("the AI check ran on the wrong item"))
+    models["seen"].update(change); r = check(P.sample(ai=True)); assert r["wrong"] == wrong and r["doubts"] == []
 
 
-def test_a_wrong_item_does_not_have_to_be_the_right_one(models): models["seen"].update(is_item="no", damage="none"); assert check(picture(), "wrong_item")["doubts"] == []
+def test_the_demo_drawing_says_that_step_one_was_skipped(models):
+    r = P.check(P.sample(ai=True), "Steel kettle", "damaged", None, NOW, drawn=True); assert "AI made" in " ".join(r["doubts"]) and "skipped" in r["report"]
+
+
+def test_the_right_item_goes_on_to_the_ai_check(models): models["score"] = .99; r = check(picture()); assert r["wrong"] is None and "99%" in " ".join(r["doubts"])
+
+
+def test_a_wrong_item_does_not_have_to_be_the_right_one(models): models["seen"].update(is_item="no", damage="none"); r = check(picture(), "wrong_item"); assert r["doubts"] == [] and r["wrong"] is None
 
 
 def test_the_detector_only_raises_a_doubt(models):
@@ -118,7 +127,7 @@ def code(id_): return json.loads(A.demo.db.one("SELECT data FROM cases WHERE id=
 def test_a_doubt_asks_again_and_a_second_goes_to_a_person_without_money(w, models):
     id_, t = begin(w)
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
-        assert asked(w, ws) == "photo"; assert send(w, id_, t, P.sample(ai=True)).status_code == 200
+        assert asked(w, ws) == "photo"; assert send(w, id_, t, b"", "?sample=ai").status_code == 200
         m = answer(ws, id_); assert m[-1]["receipt"]["stage"] == "photo" and code(id_) in m[-2]["text"] and "AI" not in m[-2]["text"]
         send(w, id_, t, picture()); assert answer(ws, id_)[-1]["receipt"]["stage"] == "person"
         assert send(w, id_, t, picture()).status_code == 409
@@ -129,8 +138,25 @@ def test_a_doubt_asks_again_and_a_second_goes_to_a_person_without_money(w, model
 def test_a_new_photo_with_the_code_goes_on(w, models):
     id_, t = begin(w)
     with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
-        asked(w, ws); send(w, id_, t, P.sample(ai=True)); answer(ws, id_); models["seen"]["digits"] = [code(id_)]
+        asked(w, ws); send(w, id_, t, b"", "?sample=ai"); answer(ws, id_); models["seen"]["digits"] = [code(id_)]
         send(w, id_, t, picture()); assert answer(ws, id_)[-1]["receipt"]["stage"] == "options"
+
+
+def test_a_wrong_item_is_asked_for_again_without_a_code_and_the_third_goes_to_a_person(w, models):
+    id_, t = begin(w); models["seen"].update(is_item="no", shows="stone wall")
+    with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
+        asked(w, ws)
+        for _ in range(2):
+            send(w, id_, t, picture()); m = answer(ws, id_); assert m[-1]["receipt"]["stage"] == "photo" and "साफ़ नहीं दिख रहा" in m[-2]["text"] and not code(id_)
+        send(w, id_, t, picture()); assert answer(ws, id_)[-1]["receipt"]["stage"] == "person"
+    assert not A.demo.gw.requests
+
+
+def test_a_wrong_item_then_the_right_one_goes_on(w, models):
+    id_, t = begin(w); models["seen"]["is_item"] = "no"
+    with w.websocket_connect(f"/ws/{id_}?token={t}") as ws:
+        asked(w, ws); send(w, id_, t, picture()); answer(ws, id_); models["seen"]["is_item"] = "yes"
+        send(w, id_, t, picture(2)); assert answer(ws, id_)[-1]["receipt"]["stage"] == "options"
 
 
 def test_a_photo_nobody_asked_for_is_not_kept(w, models):

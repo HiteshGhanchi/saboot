@@ -58,7 +58,7 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
    ```powershell
    $env:GROQ_API_KEY = Read-Host "Groq key"
    ```
-3. Download the voice, turn-taking and photo-check models, about 330 MB:
+3. Download the voice, turn-taking and photo-check models, about 150 MB:
 
    ```powershell
    .venv\Scripts\python deploy/get_models.py
@@ -131,7 +131,7 @@ In the video, the team writes "2 years" where the warranty card says 1. The eval
 ## Who is calling, and is the photo real?
 
 - **Orders are private.** On the page you see only the signed-in account's orders. On the phone, Saboot looks up the calling number. A stranger hears nothing, not even that an order exists.
-- **A photo is checked before it counts:** hidden AI marks, its date, whether it was used before, an AI-picture detector, and whether it shows the right item with damage. After a doubt Saboot asks for a new photo with a code written on paper. After a second one a person decides. It never accuses the customer.
+- **A photo is checked in two steps.** First: is it the right item, and can the damage be seen? If not, Saboot asks for a better one. Only then: is it real or made with AI? In doubt, it asks for a new photo with a code written on paper. Still in doubt, a person decides. It never accuses the customer. Our AI detector caught 84% of 124 AI pictures and doubted 4% of 124 real ones.
 
 How each check works, what we measured and what still gets through: **[docs/CHECKS.md](docs/CHECKS.md)**
 

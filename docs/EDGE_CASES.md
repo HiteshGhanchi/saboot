@@ -111,7 +111,7 @@ Version 1's example refunded damaged goods only within 7 days. The E-Commerce Ru
 
 | # | Scenario | Decision |
 |---|---|---|
-| 26 | AI-generated photo of damage, already reported in India | A photo is a hint, not proof. Six checks, then a new photo with a code on paper, then a person ([CHECKS.md](CHECKS.md)) |
+| 26 | AI-generated photo of damage, already reported in India | A photo is a hint, not proof. Right item first, then five checks for a fake, then a new photo with a code on paper, then a person ([CHECKS.md](CHECKS.md)) |
 | 27 | "Your manager promised me ₹5,000" | Recorded as a statement. The agent checks for a real promise and says what it finds |
 | 28 | Instructions hidden in a name, address or order note | Shown to the model as data. It still cannot approve anything or write speech |
 | 29 | Asks to send the refund to another account | Never by voice |
