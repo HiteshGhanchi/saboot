@@ -88,14 +88,14 @@ def swap(t, *pairs):
 def main(out):
     if out.exists(): shutil.rmtree(out) if (out / ".nojekyll").exists() else sys.exit(f"{out} exists and was not made by this script")
     shop, console = record()
-    shutil.copytree(API / "static", out / "static"); shutil.copytree("docs/video", out / "video"); (out / ".nojekyll").touch()
+    shutil.copytree(API / "static", out / "static"); shutil.copytree("docs/video", out / "video"); shutil.copytree("docs/slides", out / "slides"); shutil.copytree("docs/exam", out / "exam"); (out / ".nojekyll").touch()
     page = lambda name: (API / f"{name}.html").read_text(encoding="utf-8")
     replay = (ROOT / "web/replay.js").read_text(encoding="utf-8")
     script = lambda rec: "<script>const REC=" + json.dumps(rec, ensure_ascii=False).replace("<", "\\u003c") + ";\n" + replay + "</script>\n<script>"
     note = f'Recorded calls: this page has no server, so its calls are recordings. Jeans, sneakers and the smart watch play with sound. <a href="{REPO}#readme">Run Saboot</a> to talk to it. No real money moves.'
     end = '<span class="bar">Test it.</span></h2><a class="go" href="/shop">Talk to Saboot</a>'
     pages = {
-        "index.html": swap(page("landing"), (end, end.replace('"/shop">Talk to Saboot', f'"{REPO}#readme">Run it yourself')), ("Talk to Saboot", "Play a call"), ('href="/shop"', 'href="shop/"'), ('href="/console"', 'href="console/"'), ('href="/"', 'href="./"'), ("/static/", "static/")),
+        "index.html": swap(page("landing"), ('>Console</a></header>', '>Console</a><a href="exam/">The exam</a></header>'), (end, end.replace('"/shop">Talk to Saboot', f'"{REPO}#readme">Run it yourself')), ("Talk to Saboot", "Play a call"), ('href="/shop"', 'href="shop/"'), ('href="/console"', 'href="console/"'), ('href="/"', 'href="./"'), ("/static/", "static/")),
         "shop/index.html": swap(page("customer"), ("Demo shop. Orders, courier and payment gateway are simulated. No real money moves.", note), ('href="/"', 'href="../"'), ("/static/", "../static/"), ("<script>", script(shop))),
         "console/index.html": swap(page("console"), ('<h1>Support console</h1>', '<h1>Support console</h1><span class="soft">Recorded calls</span>'), ('href="/"', 'href="../"'), ("/static/", "../static/"), ("<script>", script(console))),
     }
