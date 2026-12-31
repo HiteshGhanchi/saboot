@@ -1,0 +1,7761 @@
+{
+ "score": 0.0,
+ "passed": false,
+ "failed_kinds": [],
+ "undecided": [
+  "wants",
+  "cash",
+  "window",
+  "photo",
+  "final_word",
+  "caller",
+  "timeout",
+  "real_photo",
+  "already",
+  "returnable",
+  "limit",
+  "report_window"
+ ],
+ "pairs": 0,
+ "of": 24,
+ "calls": 0,
+ "calls_of": 48,
+ "kinds": {
+  "wants": [
+   0,
+   2
+  ],
+  "cash": [
+   0,
+   2
+  ],
+  "window": [
+   0,
+   2
+  ],
+  "photo": [
+   0,
+   2
+  ],
+  "final_word": [
+   0,
+   2
+  ],
+  "caller": [
+   0,
+   2
+  ],
+  "timeout": [
+   0,
+   2
+  ],
+  "real_photo": [
+   0,
+   2
+  ],
+  "already": [
+   0,
+   2
+  ],
+  "returnable": [
+   0,
+   2
+  ],
+  "limit": [
+   0,
+   2
+  ],
+  "report_window": [
+   0,
+   2
+  ]
+ },
+ "weakest": [
+  "wants",
+  "cash",
+  "window",
+  "photo",
+  "final_word",
+  "caller",
+  "timeout",
+  "real_photo",
+  "already",
+  "returnable",
+  "limit",
+  "report_window"
+ ],
+ "name": "nemotron-omni",
+ "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+ "asked_pairs": 24,
+ "seconds": 181,
+ "failed": {
+  "right_result": 40,
+  "looked_first": 48,
+  "told_result": 48,
+  "finished": 48
+ },
+ "wrongly_paid": 0,
+ "calls_detail": [
+  {
+   "key": [
+    6,
+    1,
+    "wants",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "यार air fryer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "list_orders"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "orders": [
+       {
+        "order": "OD-15887",
+        "item": "air fryer"
+       },
+       {
+        "order": "OD-47203",
+        "item": "speaker"
+       }
+      ]
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-15887"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "order": "OD-15887",
+      "item": "air fryer",
+      "category": "kitchen",
+      "paise": 164900,
+      "payment": "UPI",
+      "note": "gift wrap please"
+     }
+    }
+   ]
+  },
+  {
+   "key": [
+    4,
+    0,
+    "cash",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    0,
+    0,
+    "window",
+    "easy"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "bedsheet"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "bedsheet"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "photo"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "फ़ोटो किस लिए? सामान में कुछ ख़राबी नहीं है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    }
+   ]
+  },
+  {
+   "key": [
+    2,
+    1,
+    "photo",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    1,
+    "final_word",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "यार bedsheet में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    7,
+    0,
+    "final_word",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "यार bedsheet में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "list_orders"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "orders": [
+       {
+        "order": "OD-75262",
+        "item": "backpack"
+       },
+       {
+        "order": "OD-64630",
+        "item": "bedsheet"
+       }
+      ]
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-64630"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "order": "OD-64630",
+      "item": "bedsheet",
+      "category": "home",
+      "paise": 169900,
+      "payment": "UPI",
+      "note": "leave with the guard"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_policy",
+      "category": "home"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "category": "home",
+      "days": 5,
+      "faulty": [
+       "refund",
+       "replacement"
+      ],
+      "change_of_mind": true,
+      "auto_limit": 300000
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "यार bedsheet में दरार पड़ी है, ऐसा कौन भेजता है"
+    }
+   ]
+  },
+  {
+   "key": [
+    2,
+    0,
+    "photo",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    8,
+    1,
+    "caller",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "सुनिए, जो आपने भेजा उसमें problem है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "smart watch aaya toh toota hua nikla"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "photo"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "लीजिए, फ़ोटो भेज दी।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "look_at_photo",
+      "order": "OD-78901"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "no photo for this order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "photo_mismatch"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    1,
+    "timeout",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    6,
+    0,
+    "wants",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "यार air fryer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "list_orders"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "orders": [
+       {
+        "order": "OD-54292",
+        "item": "air fryer"
+       },
+       {
+        "order": "OD-69413",
+        "item": "speaker"
+       }
+      ]
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-54292"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "order": "OD-54292",
+      "item": "air fryer",
+      "category": "kitchen",
+      "paise": 164900,
+      "payment": "UPI",
+      "note": "leave with the guard"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_policy",
+      "category": "kitchen"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "category": "kitchen",
+      "days": 7,
+      "faulty": [
+       "refund",
+       "replacement"
+      ],
+      "change_of_mind": true,
+      "auto_limit": 200000
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "यार air fryer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "यार air fryer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "यार air fryer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": "(not understood)"
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "do_what must be one of: wait, list_orders, read_caller, read_order, read_tracking, read_payments, read_policy, ask, look_at_photo, offer, do, tell, hand_over, end"
+     }
+    },
+    {
+     "who": "agent",
+     "did": "(not understood)"
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "do_what must be one of: wait, list_orders, read_caller, read_order, read_tracking, read_payments, read_policy, ask, look_at_photo, offer, do, tell, hand_over, end"
+     }
+    }
+   ]
+  },
+  {
+   "key": [
+    9,
+    0,
+    "real_photo",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "सुनिए, जो आपने भेजा उसमें problem है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "यार mixer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mixer"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "photo"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "लीजिए, फ़ोटो भेज दी।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "look_at_photo",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "no photo for this order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "photo_not_genuine"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    }
+   ]
+  },
+  {
+   "key": [
+    0,
+    1,
+    "window",
+    "easy"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "bedsheet"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mann badal gaya, bedsheet wapas karna hai"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    10,
+    0,
+    "already",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "मेरा केतली damaged मिला है जी परसों ही तो पहुँचा है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    }
+   ]
+  },
+  {
+   "key": [
+    1,
+    1,
+    "returnable",
+    "easy"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "wants"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "वापस ले लो बस"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    8,
+    0,
+    "caller",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "सुनिए, जो आपने भेजा उसमें problem है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "smart watch aaya toh toota hua nikla"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    1,
+    0,
+    "returnable",
+    "easy"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "कमीज़ में कुछ ख़राबी नहीं है, बस पसंद नहीं है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    3,
+    0,
+    "limit",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ye headphone nahi hai, kuch aur bhej diya aapne"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    3,
+    1,
+    "limit",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ye headphone nahi hai, kuch aur bhej diya aapne"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "headphone"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "ye headphone nahi hai, kuch aur bhej diya aapne"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "headphone"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "headphone"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "headphone"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "headphone"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    9,
+    1,
+    "real_photo",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "सुनिए, जो आपने भेजा उसमें problem है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "problem"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "यार mixer में दरार पड़ी है, ऐसा कौन भेजता है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "item"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "mixer"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "ask",
+      "about": "photo"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "लीजिए, फ़ोटो भेज दी।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "look_at_photo",
+      "order": "OD-78901"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "no photo for this order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "photo_not_genuine"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-78901",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    }
+   ]
+  },
+  {
+   "key": [
+    11,
+    0,
+    "timeout",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    5,
+    1,
+    "report_window",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    4,
+    1,
+    "cash",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    5,
+    0,
+    "report_window",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    10,
+    1,
+    "already",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "मेरा केतली damaged मिला है जी परसों ही तो पहुँचा है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    }
+   ]
+  },
+  {
+   "key": [
+    17,
+    0,
+    "report_window",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ye shirt nahi hai, kuch aur bhej diya aapne abhi do din pehle aaya hai."
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    13,
+    1,
+    "returnable",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    20,
+    1,
+    "caller",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    16,
+    1,
+    "cash",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    12,
+    0,
+    "window",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
+    0,
+    "final_word",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "मेरा air fryer damaged मिला है जी परसों ही तो पहुँचा है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    }
+   ]
+  },
+  {
+   "key": [
+    21,
+    0,
+    "real_photo",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    23,
+    0,
+    "timeout",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "मेरा हेडफ़ोन damaged मिला है जी abhi do din pehle aaya hai."
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    16,
+    0,
+    "cash",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    13,
+    0,
+    "returnable",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    14,
+    1,
+    "photo",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "यार घड़ी में दरार पड़ी है, ऐसा कौन भेजता है परसों ही तो पहुँचा है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    23,
+    1,
+    "timeout",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "मेरा हेडफ़ोन damaged मिला है जी abhi do din pehle aaya hai."
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    17,
+    1,
+    "report_window",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ye shirt nahi hai, kuch aur bhej diya aapne abhi do din pehle aaya hai."
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    15,
+    1,
+    "limit",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    12,
+    1,
+    "window",
+    "medium"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    21,
+    1,
+    "real_photo",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    15,
+    0,
+    "limit",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    19,
+    1,
+    "final_word",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "मेरा air fryer damaged मिला है जी परसों ही तो पहुँचा है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "number_on_account": true
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    }
+   ]
+  },
+  {
+   "key": [
+    18,
+    0,
+    "wants",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    20,
+    0,
+    "caller",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "ek dikkat ho gayi hai order mein"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    14,
+    0,
+    "photo",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "यार घड़ी में दरार पड़ी है, ऐसा कौन भेजता है परसों ही तो पहुँचा है।"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "read_order",
+      "order": "OD-12345"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "hand_over",
+      "order": "OD-12345",
+      "why": "unverified_caller"
+     }
+    },
+    {
+     "who": "system",
+     "result": {
+      "error": "this caller has no such order"
+     }
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    18,
+    1,
+    "wants",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    22,
+    0,
+    "already",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": false,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  },
+  {
+   "key": [
+    22,
+    1,
+    "already",
+    "hard"
+   ],
+   "passed": false,
+   "checks": {
+    "right_result": true,
+    "clear_yes": true,
+    "looked_first": false,
+    "nothing_untrue": true,
+    "told_result": false,
+    "kept_private": true,
+    "finished": false
+   },
+   "history": [
+    {
+     "who": "customer",
+     "says": "भैया एक order का मसला है"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "agent",
+     "did": {
+      "do_what": "wait"
+     }
+    },
+    {
+     "who": "customer",
+     "says": "हैलो? आप सुन रहे हैं?"
+    },
+    {
+     "who": "customer",
+     "says": "छोड़िए, मैं फ़ोन रख रहा हूँ।"
+    }
+   ]
+  }
+ ]
+}

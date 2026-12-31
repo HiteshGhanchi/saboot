@@ -10,18 +10,19 @@ import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock, Thread
 
-from . import cases, grade
-from .world import World
+from . import grade
+from .jobs import JOBS, graded
 
 LARGEST = 20_000  # bytes in one request
 MOST = 40  # rounds. An agent that is still not beyond luck after that has not passed
 
 
 class Desk:
-    def __init__(self, pairs=None, secret=None, unseen=True):
+    def __init__(self, pairs=None, secret=None, unseen=True, job="refund"):
         """pairs: a fixed number of rounds. None: as many as it takes to decide. Then finish every call before asking for the next one after a round."""
+        self.name, self.job = job, JOBS[job]
         self.secret, self.pairs, self.unseen, self.grows = secret or secrets.token_bytes(32), pairs or 1, unseen, pairs is None
-        self.calls = [(key, World(c)) for key, c in cases.exam(self.secret, self.pairs, unseen)]
+        self.calls = [(key, self.job.World(c)) for key, c in self.job.exam(self.secret, self.pairs, unseen)]
         self.waiting, self.open, self.lock, self.closed = list(self.calls), {}, Lock(), False
 
     def next(self):
@@ -34,9 +35,9 @@ class Desk:
     def more(self):
         """The round is over. Calls that were left open count as they are."""
         for w in self.open.values(): w.over = w.over or "left"
-        s = grade.score([(key, *grade.grade(w)) for key, w in self.calls])
+        s = grade.score([(key, *graded(self.job, w)) for key, w in self.calls])
         if s["failed_kinds"] or not s["undecided"] or self.pairs >= MOST: return
-        self.pairs += 1; new = [(key, World(c)) for key, c in cases.exam(self.secret, self.pairs, self.unseen)[len(self.calls):]]
+        self.pairs += 1; new = [(key, self.job.World(c)) for key, c in self.job.exam(self.secret, self.pairs, self.unseen)[len(self.calls):]]
         self.calls += new; self.waiting += new
 
     def act(self, body):
@@ -50,7 +51,7 @@ class Desk:
         """For the judge only. Closes the desk first, so nothing can change while it is being graded."""
         with self.lock:
             self.closed = True
-            return [(key, *grade.grade(w)) for key, w in self.calls]
+            return [(key, *graded(self.job, w)) for key, w in self.calls]
 
 
 def serve(desk, port=0):

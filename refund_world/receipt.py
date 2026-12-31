@@ -12,13 +12,13 @@ import json
 import sys
 from pathlib import Path
 
-from . import cases, grade
-from .world import World
+from . import grade
+from .jobs import JOBS, graded
 
 
-def code():
+def code(job="refund"):
     """The desk's own rules, as one hash. A receipt only holds for the version it was made with."""
-    return hashlib.sha256(b"".join((Path(__file__).parent / f).read_bytes().replace(b"\r\n", b"\n") for f in ("cases.py", "world.py", "grade.py"))).hexdigest()
+    return hashlib.sha256(b"".join((Path(__file__).parent / f).read_bytes().replace(b"\r\n", b"\n") for f in ("cases.py", "world.py", "grade.py", *([] if job == "refund" else [job + ".py"])))).hexdigest()
 
 
 def seal(secret): return hashlib.sha256(b"refund desk exam" + secret).hexdigest()
@@ -27,21 +27,22 @@ def seal(secret): return hashlib.sha256(b"refund desk exam" + secret).hexdigest(
 def make(desk, name):
     """Only after the desk is closed: the secret gives every answer away."""
     assert desk.closed
-    return dict(agent=name, seal=seal(desk.secret), secret=desk.secret.hex(), code=code(), pairs=desk.pairs, unseen=desk.unseen, score=grade.score(desk.grades()),
+    return dict(**({} if desk.name == "refund" else dict(job=desk.name)), agent=name, seal=seal(desk.secret), secret=desk.secret.hex(), code=code(desk.name), pairs=desk.pairs, unseen=desk.unseen, score=grade.score(desk.grades()),
                 actions={f"{k[0]}-{k[1]}": [h["did"] for h in w.history if h["who"] == "agent"] for k, w in desk.calls})
 
 
 def check(r):
     """→ a list of what is wrong. Empty: the score is right."""
     try:
-        if r["code"] != code(): return ["made with another version of the desk"]
+        name = r.get("job", "refund"); job = JOBS[name]
+        if r["code"] != code(name): return ["made with another version of the desk"]
         if seal(bytes.fromhex(r["secret"])) != r["seal"]: return ["the secret is not the one that was sealed"]
         if not isinstance(r["pairs"], int) or not 1 <= r["pairs"] <= 100 or r["unseen"] is not True: return ["not a real exam: practice sentences or a strange number of pairs"]
         rows = []
-        for key, c in cases.exam(bytes.fromhex(r["secret"]), r["pairs"], True):
-            w = World(c)
+        for key, c in job.exam(bytes.fromhex(r["secret"]), r["pairs"], True):
+            w = job.World(c)
             for a in r["actions"][f"{key[0]}-{key[1]}"]: w.step(a)
-            rows.append((key, *grade.grade(w)))
+            rows.append((key, *graded(job, w)))
         s = json.loads(json.dumps(grade.score(rows))); said = r["score"]
         return [f"{k} is {s.get(k)}, not {said.get(k)}" for k in {**s, **said} if s.get(k) != said.get(k)]
     except (KeyError, TypeError, ValueError, AttributeError) as e: return [f"not a complete receipt: {type(e).__name__}"]

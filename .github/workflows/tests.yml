@@ -19,3 +19,4 @@ jobs:
       - run: python evals/evidence.py
       - run: python evals/callers.py check
       - run: python -m refund_world.judge
+      - run: python -m refund_world.judge --job warranty

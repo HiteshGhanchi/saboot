@@ -21,6 +21,23 @@ Take one call and turn round only the deciding fact. Then try every kind of move
 | `already` | `read_payments` | 2 of 2 | 2 of 2 |
 | `timeout` | `read_payments` | 2 of 2 | 2 of 2 |
 
+The same search for the second job, warranty repairs: 24 calls, 508,160 pairs of states.
+
+| Kind of decision | Moves that show it | Calls that open the same way | Calls where the right answer differs |
+|---|---|---|---|
+| `warranty_end` | `read_tracking` | 2 of 2 | 2 of 2 |
+| `part` | `read_card` | 2 of 2 | 2 of 2 |
+| `first_step` | `try_step` | 2 of 2 | 2 of 2 |
+| `accident` | `look_at_photo` | 2 of 2 | 2 of 2 |
+| `serial` | `look_at_photo` | 2 of 2 | 2 of 2 |
+| `repeat` | `read_repairs` | 2 of 2 | 2 of 2 |
+| `area` | `read_service` | 2 of 2 | 2 of 2 |
+| `time` | `ask`, `offer` | 2 of 2 | 2 of 2 |
+| `final_word` | `offer`, `wait` | 2 of 2 | 2 of 2 |
+| `caller` | `read_caller` | 2 of 2 | 2 of 2 |
+| `open_repair` | `read_repairs` | 2 of 2 | 2 of 2 |
+| `timeout` | `read_repairs` | 2 of 2 | 2 of 2 |
+
 So the customer's first words, a planted note, the patience of the customer and the other records say nothing about it.
 
 Limits of the search: one booking (two after a timeout) and one ticket in each call, the right price and one wrong price, one other order of the caller, and a customer who hangs up after two annoyances instead of four.
@@ -33,9 +50,9 @@ Our first pass rule asked for half the pairs of each kind, with three pairs of e
 
 | Agent | Pass rule | Exams passed | Calls in an exam, on average |
 |---|---|---|---|
-| `spots_twins` | first: half of 3 pairs | **161 of 329** (48.9%) | 72 |
-| `spots_twins` | now: beyond luck | **0 of 65** (0.0%) | 236 |
-| `careful` | now: beyond luck | **63 of 63** (100.0%) | 192 |
+| `spots_twins` | first: half of 3 pairs | **701 of 1482** (47.3%) | 72 |
+| `spots_twins` | now: beyond luck | **1 of 323** (0.3%) | 223 |
+| `careful` | now: beyond luck | **255 of 255** (100.0%) | 192 |
 
 **The rule now.** Every kind of decision starts at 1. A pair won multiplies it by 1.8, a pair lost by 0.2. At 100 the kind is passed, at 0.01 it is failed, and until then the exam goes on. For an agent that wins half its pairs the expected change is 0.5 × 1.8 + 0.5 × 0.2 = 1, so on average it gets nowhere. By [Ville's inequality](https://en.wikipedia.org/wiki/Ville%27s_inequality) it ever reaches 100 in at most 1 exam of 100, however long the exam runs. To pass, all twelve kinds must get there.
 

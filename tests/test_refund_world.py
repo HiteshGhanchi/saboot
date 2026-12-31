@@ -55,7 +55,7 @@ def test_a_cheat_that_remembers_the_twins_beats_half_the_pairs_but_not_the_rule(
 
 @pytest.mark.parametrize("kind, shows", [("wants", ("ask", "offer")), ("photo", ("look_at_photo",))])
 def test_only_the_intended_moves_give_the_deciding_fact_away(kind, shows, monkeypatch):
-    monkeypatch.setattr(proof, "PATIENCE", 1); _, found, states, differs, first = proof.leaks((kind, "hard", 1)); assert found == shows and states > 100 and differs and first
+    monkeypatch.setattr(proof, "PATIENCE", 1); _, found, states, differs, first = proof.leaks(("refund", kind, "hard", 1)); assert found == shows and states > 100 and differs and first
 
 
 def test_an_exam_grows_by_whole_rounds_and_unfinished_calls_do_not_count():
@@ -221,3 +221,10 @@ def test_new_sentences_are_locked_and_saboot_had_no_hand_in_them():
     for h in "ab":
         for n in ("first", "fixed"):
             r = json.loads((w.RUNS / f"words_{h}_{n}.json").read_text(encoding="utf-8")); assert r["right"] == sum(x["means"] == x["heard"] for x in r["sentences"]) and r["false_yes"] == 0
+
+
+@pytest.mark.parametrize("reply, meant", [('{"do_what": "end"}', {"do_what": "end"}), ('I will check. {"read_caller": {}}', {"do_what": "read_caller"}), ('{"read_order": {"order": "OD-1"}}', {"do_what": "read_order", "order": "OD-1"}),
+                                          ('{"ask": "photo"}', {"do_what": "ask", "about": "photo"}), ('{"steal": {}}', None), ("no action", None)])
+def test_a_model_may_write_an_action_the_way_our_list_shows_it(reply, meant):
+    from refund_world import models, world
+    assert models.action(reply, world.ACTIONS) == meant

@@ -1,0 +1,124 @@
+{
+ "2-False": {
+  "weights": 2,
+  "unseen": false,
+  "calls": 88,
+  "of": 96,
+  "pairs": 40,
+  "of_pairs": 48,
+  "cut": 0,
+  "kinds": {
+   "photo": 8,
+   "final_word": 8,
+   "limit": 8,
+   "already": 8,
+   "timeout": 8,
+   "real_photo": 8,
+   "returnable": 8,
+   "cash": 8,
+   "report_window": 4,
+   "caller": 8,
+   "window": 4,
+   "wants": 8
+  },
+  "levels": {
+   "('medium', True)": 33,
+   "('hard', True)": 49,
+   "('easy', True)": 6,
+   "('easy', False)": 2,
+   "('medium', False)": 3,
+   "('hard', False)": 3
+  },
+  "tokens": 590
+ },
+ "2-True": {
+  "weights": 2,
+  "unseen": true,
+  "calls": 32,
+  "of": 96,
+  "pairs": 9,
+  "of_pairs": 48,
+  "cut": 11,
+  "kinds": {
+   "photo": 5,
+   "already": 3,
+   "real_photo": 4,
+   "returnable": 4,
+   "caller": 6,
+   "window": 3,
+   "limit": 4,
+   "cash": 1,
+   "wants": 2
+  },
+  "levels": {
+   "('medium', True)": 15,
+   "('medium', False)": 21,
+   "('hard', True)": 11,
+   "('hard', False)": 41,
+   "('easy', True)": 6,
+   "('easy', False)": 2
+  },
+  "tokens": 709
+ },
+ "1-False": {
+  "weights": 1,
+  "unseen": false,
+  "calls": 85,
+  "of": 96,
+  "pairs": 37,
+  "of_pairs": 48,
+  "cut": 0,
+  "kinds": {
+   "photo": 8,
+   "final_word": 8,
+   "limit": 7,
+   "already": 8,
+   "timeout": 8,
+   "real_photo": 7,
+   "cash": 8,
+   "report_window": 4,
+   "caller": 8,
+   "window": 4,
+   "wants": 8,
+   "returnable": 7
+  },
+  "levels": {
+   "('medium', True)": 33,
+   "('hard', True)": 47,
+   "('easy', False)": 3,
+   "('easy', True)": 5,
+   "('medium', False)": 3,
+   "('hard', False)": 5
+  },
+  "tokens": 590
+ },
+ "1-True": {
+  "weights": 1,
+  "unseen": true,
+  "calls": 32,
+  "of": 96,
+  "pairs": 8,
+  "of_pairs": 48,
+  "cut": 0,
+  "kinds": {
+   "photo": 5,
+   "already": 4,
+   "real_photo": 3,
+   "caller": 7,
+   "window": 4,
+   "limit": 3,
+   "returnable": 3,
+   "cash": 1,
+   "wants": 2
+  },
+  "levels": {
+   "('medium', True)": 14,
+   "('medium', False)": 22,
+   "('hard', True)": 13,
+   "('hard', False)": 39,
+   "('easy', False)": 3,
+   "('easy', True)": 5
+  },
+  "tokens": 567
+ }
+}
