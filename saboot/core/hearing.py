@@ -8,14 +8,21 @@ def words(t):
     t = unicodedata.normalize("NFD", t.lower().translate(str.maketrans("०१२३४५६७८९", "0123456789"))); t = re.sub(r"(?<=\d),(?=\d)", "", re.sub("[़ंँ]", "", t))
     return re.findall(r"[\u0900-\u0963]+|[a-z]+|\d+", t)
 W = lambda s: {x for x in words(s)}
-YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi agree")
-FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji ना na तो to फिर phir करें करिए करो karein karen kariye karo दीजिएगा दीजियेगा dijiyega कीजिएगा कीजियेगा kijiyega भेजिए भेजिये bhejiye मेरा मेरे मेरी मुझे mera mere meri mujhe i and my धन्यवाद शुक्रिया thank thanks you dhanyavaad dhanyavad shukriya वही उसी wahi usi same")
+YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi agree ज़रूर zaroor zarur jaroor jarur बेशक beshak पक्का pakka absolutely definitely certainly yep yeah perfect")
+FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji ना na तो to फिर phir करें करिए करो karein karen kariye karo दीजिएगा दीजियेगा dijiyega कीजिएगा कीजियेगा kijiyega भेजिए भेजिये bhejiye मेरा मेरे मेरी मुझे mera mere meri mujhe i and my धन्यवाद शुक्रिया thank thanks you dhanyavaad dhanyavad shukriya वही उसी wahi usi same आगे aage age बढ़ो बढ़िए बढ़िये बढ़ें बढ़ाओ बढ़ाइए बढ़ाइये badho badhiye badhao badhaiye शुरू shuru start proceed ahead let s with this यार yaar yar अरे are arre arey बस bas अब ab बेझिझक bejhijhak फटाफट phataphat जल्दी jaldi तुरंत turant चलो chalo चलिए chaliye")
+# "मुझे कोई आपत्ति नहीं", "koi dikkat nahi": the no belongs to the objection. It is taken out, and what is left must still be a yes
+ONE_OF = lambda s: "(" + "|".join(sorted({" ".join(words(x)) for x in s.split()}, key=len, reverse=True)) + ")"
+NO_OBJECTION = re.compile("(^| )" + ONE_OF("कोई koi") + " " + ONE_OF("आपत्ति aapatti apatti दिक्कत dikkat परेशानी pareshani एतराज़ ऐतराज़ etraaz aitraaz issue इशू objection") + " " + ONE_OF("नहीं नही nahi nahin") + "( " + ONE_OF("है hai") + ")?(?= |$)|(^| )no (objection|issue|problem)(?= |$)")
+THINKS = W("सोच सोचने सोचकर सोचना सोचूँगा सोचूँगी soch sochne sochkar sochna think thinking तय tay decide decision डिसीजन डिसाइड पूछ पूछकर पूछे पूछना puch puchh pooch puchkar poochkar puchna discuss डिस्कस बात baat confirm कन्फर्म कंफर्म sure श्योर समझ समझने samajh samajhna samajhni time टाइम समय बाद baad later")
+def undecided(t):
+    """"पत्नी से पूछे बिना कुछ नहीं कह सकता": a negative word, but they are still thinking. Counts only when the model is unsure too."""
+    return bool(W(t) & THINKS) and words(t)[0] not in W("नहीं नही nahi nahin no")
 # words that name what was offered. They count only as part of a yes to that offer: "हाँ, refund कर दो" is no yes to a replacement
 NAMED = {"refund": W("refund रिफंड पैसे पैसा paise paisa वापस wapas wapis"), "replacement": W("नया नई नये naya nayi new दूसरा दूसरी dusra dusri replacement रिप्लेसमेंट replace रिप्लेस बदल badal piece पीस मँगा मँगवा manga mangwa"),
          "pickup": W("ले le जाइए जाओ जाना jaiye jao लो lo pickup पिकअप वापस wapas wapis return रिटर्न book बुक"), "repair": W("repair रिपेयर करवा karwa ठीक theek"), "cancel": W("cancel कैंसल कैंसिल रद्द radd order ऑर्डर refund रिफंड पैसे पैसा paise paisa वापस wapas wapis")}
 def consent(t, kind="refund", item=""):
     """yes only when every word is agreement, 'do it', or the name of what was offered. One other word is enough to ask again."""
-    w = words(t)
+    w = NO_OBJECTION.sub(" ", " ".join(words(t))).split()
     w = [x for i, x in enumerate(w) if not (i and w[i - 1] in W(item) and x in W("पर par में mein me"))]  # "mere card par" names where the money goes. A bare "par" is a "but"
     w = [x for x in w if x not in NAMED.get(kind, ()) | W(item) or x in YES]
     if any(x in W("नहीं नही nahi nahin no मत mat mana मना don dont") for x in w): return "no" if not any(x in YES for x in w[:1]) and w[-1] not in W("हाँ haan han yes") else "unclear"  # "kal tak nahi? theek hai, haan" ends in a yes, so it is asked again

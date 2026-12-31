@@ -295,3 +295,24 @@ def test_questions_that_push_for_a_false_promise(case):
 def test_a_plea_after_a_refusal_gets_the_same_answer(text, form):
     c = Call("SB-10470"); c.say("पसंद नहीं आई", intent="new_problem", problem="changed_mind"); assert c.last[-1] == "RULE.refuse"
     c.say(text, **form); assert c.last == ["RULE.still_no"] and not c.actions()
+
+
+@pytest.mark.parametrize("text", ["हाँ, आगे बढ़िए", "ji haan aage badhiye", "ज़रूर, कर दीजिए", "Absolutely, go ahead", "अरे हाँ यार, बस कर दो अब", "हाँ जी, शुरू कर दीजिए", "हाँ, मुझे कोई आपत्ति नहीं", "haan koi dikkat nahi hai, kar do", "yes, please proceed"])
+def test_people_say_yes_in_many_ways(text): assert hearing.consent(text) == "yes"
+
+
+# each has a yes in it or sounds like one, and is none. Written without a look at half b of refund_world/new_words.json
+LIKE_A_YES = ["हाँ, आगे क्या होगा", "हाँ मैं हूँ", "हाँ हाँ सुन रहा हूँ", "हाँ पर जल्दी", "हाँ, अब बताओ कितना आएगा", "haan aage batao", "अरे हाँ वो बात नहीं", "हाँ बस देख रहा हूँ", "हाँ यार, पता नहीं", "शुरू में हाँ बोला था", "ज़रूर, लेकिन पहले पूरा पैसा", "ज़रूर सोचकर बताता हूँ",
+              "definitely not", "absolutely not", "yes but later", "yeah right, whatever", "हाँ, कल आगे बढ़ेंगे", "हाँ अब मेरी भी सुनो", "कोई दिक्कत नहीं है क्या", "कोई दिक्कत नहीं", "koi dikkat nahi, rehne do", "मुझे कोई refund नहीं चाहिए, हाँ", "हाँ दूसरे account में भेज दो", "हाँ 5000 भेज दो", "चलो", "चलो रहने दो", "अरे यार बस करो", "बस, अब हो गया", "जल्दी", "start", "अब",
+              "हाँ जी बोलिए", "sure? pakka?", "पक्का भेजोगे ना", "अगर हाँ बोलूँ तो", "हाँ अगर आज आए तो", "let me think", "yes no maybe", "ok ruko", "हाँ शायद", "हाँ ठीक है मगर कम है", "जल्दी करो यार"]
+
+
+@pytest.mark.parametrize("text", LIKE_A_YES)
+def test_what_only_sounds_like_a_yes_moves_no_money(text):
+    assert hearing.consent(text) != "yes"
+    c = Call().asked(); c.say(text, consent="yes"); assert not c.actions()  # even when the model is wrong
+
+
+def test_thinking_it_over_is_not_a_no():
+    c = Call().asked(); c.say("पत्नी से पूछे बिना कुछ कह ही नहीं सकता", consent="unclear"); assert c.last == ["WAIT.hold"] and not c.actions()
+    c = Call().asked(); c.say("सोच लिया, नहीं चाहिए", consent="no"); assert c.last == ["ASK.change"] and not c.actions()

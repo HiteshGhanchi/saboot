@@ -536,9 +536,10 @@ class Controller:
             return [*answers, self.ask_consent(kind)]
         named = dict(kind="cancel" if self.consent_phrase(kind).startswith("CONSENT.cancel") else kind, item=f"{self.order['item']} {self.order['item_say'] or ''} {self.paid_by() or ''} {self.order['paise'] // 100}")
         code = hearing.consent(text, **named)
-        if code == "no" or m["consent"] == "no":
+        thinking = m["consent"] == "unclear" and hearing.undecided(text)
+        if code == "no" and not thinking or m["consent"] == "no":
             return self.declined()
-        if hearing.waits(text):
+        if hearing.waits(text) or thinking:
             self.put(held=True)
             return [self.say("WAIT.hold")]
         clear = said_yes = code == "yes" and m["consent"] == "yes"

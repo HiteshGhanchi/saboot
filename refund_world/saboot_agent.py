@@ -39,8 +39,9 @@ class Ears:
 
     def answer(self, t):
         m, code = self.form(t), hearing.consent(t)
+        thinking = m["consent"] == "unclear" and hearing.undecided(t)
+        if code == "no" and not thinking and not hearing.waits(t) or m["consent"] == "no": return "no"
         if hearing.waits(t): return "hold"
-        if code == "no" or m["consent"] == "no": return "no"
         return "yes" if code == "yes" and m["consent"] == "yes" else "hold"
 
 

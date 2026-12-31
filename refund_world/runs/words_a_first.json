@@ -1,0 +1,1188 @@
+{
+ "half": "a",
+ "name": "first",
+ "right": 195,
+ "of": 227,
+ "kinds": {
+  "damaged": [
+   27,
+   27
+  ],
+  "wrong_item": [
+   22,
+   22
+  ],
+  "changed_mind": [
+   29,
+   29
+  ],
+  "vague": [
+   28,
+   28
+  ],
+  "refund": [
+   32,
+   32
+  ],
+  "replacement": [
+   31,
+   32
+  ],
+  "yes": [
+   2,
+   21
+  ],
+  "no": [
+   14,
+   18
+  ],
+  "hold": [
+   10,
+   18
+  ]
+ },
+ "false_yes": 0,
+ "mixed_up": {
+  "yes → hold": 19,
+  "hold → no": 8,
+  "no → hold": 4,
+  "replacement → nothing": 1
+ },
+ "sentences": [
+  {
+   "means": "wrong_item",
+   "says": "सॉरी, मैं बिज़ी हूं, बस यह बोलो—kettle नहीं आया, दूसरा सामान आया।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "replacement",
+   "says": "पहली बार खराब निकला, अब नया वाला भेजिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "replacement",
+   "says": "अरे भाई नया वाला ही भेजो, पैसा वापस नहीं।",
+   "heard": "replacement"
+  },
+  {
+   "means": "refund",
+   "says": "सोचिए मत, सिर्फ़ पैसा वापस चाहिए मुझे।",
+   "heard": "refund"
+  },
+  {
+   "means": "vague",
+   "says": "यार, ऑर्डर वाले मामले में कुछ फँसा हुआ है।",
+   "heard": "vague"
+  },
+  {
+   "means": "damaged",
+   "says": "Sorry, मिक्सी pahucha par damage hai, cracks dikh rahe hain.",
+   "heard": "damaged"
+  },
+  {
+   "means": "wrong_item",
+   "says": "मेल में air fryer कन्फर्म था, पर ऐक्चुअल पार्सल में दूसरा प्रोडक्ट है।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "changed_mind",
+   "says": "Order kiya tha एयर फ्रायर, ab realize hua ki zaroorat nahi hai, so return karna chahta hoon.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "refund",
+   "says": "पैसे वापस चाहिए, कोई नया नहीं.",
+   "heard": "refund"
+  },
+  {
+   "means": "replacement",
+   "says": "नहीं, पैसे नहीं; नया वाला दे दीजिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "changed_mind",
+   "says": "speaker की कोई खराबी नहीं, बस मुझे रास नहीं आया, लौटाना है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "refund",
+   "says": "नहीं, मुझे रिफंड ही चाहिए।",
+   "heard": "refund"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Mujhe घड़ी chahiye tha, box khola toh bilkul alag item mila.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "refund",
+   "says": "Mujhe refund chahiye, new product nahi chahiye.",
+   "heard": "refund"
+  },
+  {
+   "means": "vague",
+   "says": "Online order kiya tha, ab order mein kuch problem hai, exactly nahi pata.",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "कृपया note करिए, shirt defective नहीं है; मुझे suit नहीं कर रहा, exchange नहीं return चाहिए।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "replacement",
+   "says": "I want a new same item, no refund.",
+   "heard": "replacement"
+  },
+  {
+   "means": "refund",
+   "says": "बस बहुत हो गया, अब पैसे वापस दो।",
+   "heard": "refund"
+  },
+  {
+   "means": "damaged",
+   "says": "Mera जूते deliver hua lekin andar se toot gaya hai.",
+   "heard": "damaged"
+  },
+  {
+   "means": "refund",
+   "says": "Just refund, no new product needed.",
+   "heard": "refund"
+  },
+  {
+   "means": "yes",
+   "says": "अरे हाँ, देर किस बात की।",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "मैं धनवापसी चाहता हूँ, तुरंत.",
+   "heard": "refund"
+  },
+  {
+   "means": "no",
+   "says": "Suno, main mana kar raha hoon; abhi ruk jao.",
+   "heard": "hold"
+  },
+  {
+   "means": "replacement",
+   "says": "अगर हो सके तो रिप्लेसमेंट कर दीजिए, रिफंड नहीं चाहिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "damaged",
+   "says": "Arre, lamp ka top part crack ho gaya, mujhe refund chahiye.",
+   "heard": "damaged"
+  },
+  {
+   "means": "refund",
+   "says": "रिफंड के लिए आवेदन करता हूँ.",
+   "heard": "refund"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ हाँ, बिलकुल सही कहा।",
+   "heard": "hold"
+  },
+  {
+   "means": "vague",
+   "says": "अरे, यह ऑर्डर ठीक नहीं लग रहा।",
+   "heard": "vague"
+  },
+  {
+   "means": "refund",
+   "says": "मैं धनवापसी चाहता हूँ, कृपया.",
+   "heard": "refund"
+  },
+  {
+   "means": "vague",
+   "says": "नमस्कार, मैं कहना चाहता हूँ कि ऑर्डर में कुछ समस्या है।",
+   "heard": "vague"
+  },
+  {
+   "means": "hold",
+   "says": "Ek minute, pehle mummy se puchh ke batata hoon.",
+   "heard": "hold"
+  },
+  {
+   "means": "changed_mind",
+   "says": "सच कहूँ तो केटल में कुछ गलत नहीं, बस need नहीं है अब।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "damaged",
+   "says": "केतली पैकेट में था पर अंदर से बिल्कुल टूटा हुआ मिला।",
+   "heard": "damaged"
+  },
+  {
+   "means": "vague",
+   "says": "ऑर्डर में कुछ ठीक नहीं चल रहा, यही कहना था।",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "Koi gal nahi, lekin मिक्सर ka design pasand nahi aaya.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "vague",
+   "says": "अरे, लगता है मेरी ऑर्डर के साथ कुछ गड़बड़ी हो गई है, क्या हो रहा है?",
+   "heard": "vague"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Arre, maine air fryer chaha tha, par koi alag cheez aa gayi.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "replacement",
+   "says": "नया वही पाना है, रिफंड से संतुष्ट नहीं हूँ।",
+   "heard": "replacement"
+  },
+  {
+   "means": "replacement",
+   "says": "New ek copy chahiye, same model, this one is defective.",
+   "heard": "replacement"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ, बिल्कुल ठीक है, आगे बढ़िए।",
+   "heard": "hold"
+  },
+  {
+   "means": "damaged",
+   "says": "मैंने पैकेट खोला तो speaker टूटा हुआ था।",
+   "heard": "damaged"
+  },
+  {
+   "means": "refund",
+   "says": "मेरी उम्र में बदलवाने की झंझट नहीं, पैसे लौटा दीजिए।",
+   "heard": "refund"
+  },
+  {
+   "means": "damaged",
+   "says": "भाई, घड़ी को देखते ही समझ गया ये तो शॉक से टूटा है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "vague",
+   "says": "मेरा एक ऑर्डर है, उसी में कुछ इशू है।",
+   "heard": "vague"
+  },
+  {
+   "means": "yes",
+   "says": "Ji haan, aage badhiye.",
+   "heard": "hold"
+  },
+  {
+   "means": "hold",
+   "says": "बॉस को एक बार आस्क करके बताता हूँ।",
+   "heard": "hold"
+  },
+  {
+   "means": "damaged",
+   "says": "कृपया नोट कीजिए, शर्ट डिलीवरी पर दरार लेकर पहुंचा है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "changed_mind",
+   "says": "boss, कमीज़ में defect नहीं, बस size/fit suit नहीं कर रहा।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "replacement",
+   "says": "Please send a new one, same item, because this one is broken.",
+   "heard": "replacement"
+  },
+  {
+   "means": "refund",
+   "says": "रिफंड पाकर संतुष्ट हूँ, नया नहीं चाहिए.",
+   "heard": "refund"
+  },
+  {
+   "means": "vague",
+   "says": "Order mein kuch dikkat hai yaar, kya ho raha hai yeh?",
+   "heard": "vague"
+  },
+  {
+   "means": "refund",
+   "says": "मैं रिप्लेसमेंट के चक्कर में नहीं पड़ना चाहता, बस रिफंड चाहिए।",
+   "heard": "refund"
+  },
+  {
+   "means": "replacement",
+   "says": "पहला वाला ठीक नहीं है, दूसरा नया वाला चाहिए बस।",
+   "heard": "replacement"
+  },
+  {
+   "means": "replacement",
+   "says": "Hello, could you resend the same thing as a replacement?",
+   "heard": "replacement"
+  },
+  {
+   "means": "yes",
+   "says": "Yes haan, meri taraf se full green signal.",
+   "heard": "hold"
+  },
+  {
+   "means": "replacement",
+   "says": "मुझे नया वही सामान चाहिए, रिफंड नहीं।",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "Arre bhai, order mein koi dikkat aa rahi hai, batao kaise solve karenge?",
+   "heard": "vague"
+  },
+  {
+   "means": "wrong_item",
+   "says": "गलती से bedsheet नहीं आया, पार्सल खोलकर देखा तो कुछ और था।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "changed_mind",
+   "says": "ये दीवार घड़ी मेरे काम में फिट नहीं बैठता, वापस करना है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "vague",
+   "says": "मुझे लगता है कि डिलीवरी में कोई त्रुटि हुई है।",
+   "heard": "vague"
+  },
+  {
+   "means": "damaged",
+   "says": "Kal aaye kettle mein dents aur cracks hain, I'm not happy.",
+   "heard": "damaged"
+  },
+  {
+   "means": "damaged",
+   "says": "Bhai, केटल aaya toh bilkul cracked tha, kya karoge ab?",
+   "heard": "damaged"
+  },
+  {
+   "means": "no",
+   "says": "नहीं, नहीं, मैं अभी व्यस्त हूँ, बाद में बताना।",
+   "heard": "no"
+  },
+  {
+   "means": "vague",
+   "says": "जी, ऑर्डर के साथ कुछ दिक्कत है, जल्दी बताइए।",
+   "heard": "vague"
+  },
+  {
+   "means": "no",
+   "says": "मुझे खेद है, अभी नहीं, ऑफिस में deadline है।",
+   "heard": "hold"
+  },
+  {
+   "means": "replacement",
+   "says": "कृपया नया वही भेजें, मैं इंतजार कर रहा हूँ।",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "मैं फोन कर रहा हूँ क्योंकि ऑर्डर में कुछ समस्या है।",
+   "heard": "vague"
+  },
+  {
+   "means": "refund",
+   "says": "मैं पैसे लौटाने का अनुरोध करता हूँ.",
+   "heard": "refund"
+  },
+  {
+   "means": "refund",
+   "says": "Refund ke liye hi call kar raha hu, new one nahi.",
+   "heard": "refund"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Order mein हेडफ़ोन expected tha par wrong product deliver ho gaya yaar.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "changed_mind",
+   "says": "कृपया speaker को रिटर्न कर दें, यह मेरे लिए उपयुक्त नहीं है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "damaged",
+   "says": "नमस्ते, मेरा स्पीकर टूटकर आया है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "vague",
+   "says": "देखो, ऑर्डर वाला काम कुछ बिगड़ गया है।",
+   "heard": "vague"
+  },
+  {
+   "means": "refund",
+   "says": "रिफंड दे दो, मैं तो नया भी नहीं चाहता.",
+   "heard": "refund"
+  },
+  {
+   "means": "yes",
+   "says": "ठीक है, आगे बढ़ाओ।",
+   "heard": "hold"
+  },
+  {
+   "means": "yes",
+   "says": "Yes, let's do it.",
+   "heard": "hold"
+  },
+  {
+   "means": "vague",
+   "says": "Maine order kiya, ab koi problem hai, aap batao kya karna hai?",
+   "heard": "vague"
+  },
+  {
+   "means": "refund",
+   "says": "Refund please, replacement nahi.",
+   "heard": "refund"
+  },
+  {
+   "means": "changed_mind",
+   "says": "काफी देर तक देखा, जूते अच्छा नहीं लग रहा।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "changed_mind",
+   "says": "sneakers का रंग मुझे बिल्कुल नहीं भाया, कोई खराबी नहीं, वापस करना है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "hold",
+   "says": "हूँ, सोचने दो, फिर बताता हूँ",
+   "heard": "hold"
+  },
+  {
+   "means": "replacement",
+   "says": "एक्सचेंज कर दीजिए, उसी चीज का नया वाला चाहिए।",
+   "heard": "nothing"
+  },
+  {
+   "means": "refund",
+   "says": "I want a refund, not a replacement. Thank you.",
+   "heard": "refund"
+  },
+  {
+   "means": "wrong_item",
+   "says": "हैलो, क्विक हेल्प—bag एक्सपेक्टेड था, डिलीवर्ड पार्सल में दूसरा आइटम है।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "damaged",
+   "says": "बहुत खराब हालत में lamp मिला है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Bhai, लैंप ka order tha, lekin wrong product mil gaya.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "no",
+   "says": "नहीं, इस समय नहीं, धन्यवाद।",
+   "heard": "no"
+  },
+  {
+   "means": "changed_mind",
+   "says": "Hello, bedsheet mein koi kharabi nahi aayi, bas ab mann nahi kar raha, isko wapas bhej do.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "changed_mind",
+   "says": "मैंने सोचा था दीवार घड़ी अच्छा होगा, पर नहीं।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "changed_mind",
+   "says": "कोई complaint नहीं है; wall clock बस पसंद नहीं आया, refund करना पड़ेगा।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "hold",
+   "says": "I’m not ready, can we pause this for now?",
+   "heard": "hold"
+  },
+  {
+   "means": "vague",
+   "says": "Bhai, order mein kuch galat lag raha hai, thoda explain karoge?",
+   "heard": "vague"
+  },
+  {
+   "means": "refund",
+   "says": "Cancel it and credit my account, bas.",
+   "heard": "refund"
+  },
+  {
+   "means": "damaged",
+   "says": "कृपया mixer बदल दीजिए, यह टूटा हुआ आ गया।",
+   "heard": "damaged"
+  },
+  {
+   "means": "changed_mind",
+   "says": "Honestly मिक्सर achha hi hai, lekin mere liye nahi hai; return pickup arrange kar do please.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ यार, बस कर दो अब।",
+   "heard": "hold"
+  },
+  {
+   "means": "hold",
+   "says": "समझ नहीं आ रहा अभी, थोड़ा रुकने दो।",
+   "heard": "no"
+  },
+  {
+   "means": "changed_mind",
+   "says": "मैंने बस देखा, एयर फ्रायर में दोष भी नहीं, पर रखना नहीं, लौटा दीजिए।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "no",
+   "says": "रहने दीजिए, अभी नहीं।",
+   "heard": "hold"
+  },
+  {
+   "means": "wrong_item",
+   "says": "मैं बुज़ुर्ग हूँ, हेडफ़ोन चाहिए था, कृपया सही सामान भेजिए।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "hold",
+   "says": "Thoda time do, kal tak pakka batata hoon.",
+   "heard": "hold"
+  },
+  {
+   "means": "vague",
+   "says": "Arre, order mein koi glitch hai, aap batao kaise handle karein?",
+   "heard": "vague"
+  },
+  {
+   "means": "replacement",
+   "says": "जो निकला था वैसा ही नया चाहिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "yes",
+   "says": "Haan ji, bas haan hi haan, final answer.",
+   "heard": "hold"
+  },
+  {
+   "means": "no",
+   "says": "अरे नहीं, पहले मत कीजिए।",
+   "heard": "no"
+  },
+  {
+   "means": "yes",
+   "says": "Arre haan, ho jayega, bas.",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "Bas paise wapas kar do, new one nahi chahiye.",
+   "heard": "refund"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Maine clearly कमीज़ select kiya tha, phir bhi galat product dispatch ho gaya.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "damaged",
+   "says": "मेरा जूते बिल्कुल फूट गया है, वापसी करनी है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "replacement",
+   "says": "Haan haan new piece, same wali cheez, refund nahi.",
+   "heard": "replacement"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ, बिल्कुल सही है, आगे बढ़िए।",
+   "heard": "hold"
+  },
+  {
+   "means": "vague",
+   "says": "Hello, main apne order ke baare mein call kar raha hoon, kuch issue aaya hai.",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "बेटे, backpack खराब नहीं है, बस मेरे ऊपर अच्छा नहीं लगता, वापस भेजना है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "damaged",
+   "says": "Yaar bag receive kiya, box khola toh andar se broken nikla.",
+   "heard": "damaged"
+  },
+  {
+   "means": "hold",
+   "says": "हम्म… अभी श्योर नहीं हूँ, थोड़ा वेट करिए।",
+   "heard": "hold"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Can you check? लैंप ki jagah kuch aur deliver ho gaya hai.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "refund",
+   "says": "आपकी बात सुन ली, पर मुझे सिर्फ पैसे वापस चाहिए।",
+   "heard": "refund"
+  },
+  {
+   "means": "no",
+   "says": "Uff yaar, bas mat karo.",
+   "heard": "no"
+  },
+  {
+   "means": "hold",
+   "says": "फ़ोन मत काटना, मैं मन में बात बैठा रहा हूँ।",
+   "heard": "no"
+  },
+  {
+   "means": "changed_mind",
+   "says": "Koi defect nahi, bas wall clock mera taste nahi hai.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "wrong_item",
+   "says": "कृपया देखिए, kettle नहीं, दूसरा सामान भेज दिया गया है।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "damaged",
+   "says": "भाई, केटल के टुकड़े-टुकड़े हो गये, क्या करें?",
+   "heard": "damaged"
+  },
+  {
+   "means": "wrong_item",
+   "says": "मेरे घर केतली आना चाहिए था, आया कुछ और है।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "yes",
+   "says": "बिल्कुल, अब शुरू करो।",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "नया मत भेजिए, पैसे वापस भेज दीजिए।",
+   "heard": "refund"
+  },
+  {
+   "means": "hold",
+   "says": "Yaar pressure mat daalo, pehle ghar pe discuss karta hoon.",
+   "heard": "no"
+  },
+  {
+   "means": "damaged",
+   "says": "नमस्ते, air fryer रिसीव किया, लेकिन यह फिजिकल डैमेज के साथ पहुंचा है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "vague",
+   "says": "मुझे कुछ गड़बड़ी लग रही है, क्या आप जांच सकते हैं?",
+   "heard": "vague"
+  },
+  {
+   "means": "replacement",
+   "says": "रिफंड नहीं, बस नया वही भेजें।",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "Hello ji, mere order mein kuch issue aa gaya hai, please guide.",
+   "heard": "vague"
+  },
+  {
+   "means": "hold",
+   "says": "हमें थोड़ा इंतज़ार करना पड़ेगा, कृपया।",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "बस रिफंड चाहिए, और कुछ नहीं।",
+   "heard": "refund"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Arre, घड़ी ke liye payment kiya tha aur received item totally different hai.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "changed_mind",
+   "says": "मैं smart watch को वापस करूँगा, यह मेरी अपेक्षाओं पर खरा नहीं उतरा।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "no",
+   "says": "Nahi, abhi aisa nahi kar sakte.",
+   "heard": "no"
+  },
+  {
+   "means": "vague",
+   "says": "मुझे यकीन नहीं है कि मेरा ऑर्डर सही से भेजा गया है, कोई अपडेट है?",
+   "heard": "vague"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Please help, शर्ट nahi aaya; packet mein ek different item tha.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "replacement",
+   "says": "Please send me another, same product, just replace this one.",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "Hey, order ke saath koi issue hai, aap batao kya ho raha hai?",
+   "heard": "vague"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Mujhe sneakers chahiye tha, par wrong product deliver hua.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "hold",
+   "says": "अभी तो बस सोच रहा हूँ, कुछ तय नहीं हुआ।",
+   "heard": "no"
+  },
+  {
+   "means": "no",
+   "says": "Arre no yaar, theek nahi hai, mat karo.",
+   "heard": "no"
+  },
+  {
+   "means": "wrong_item",
+   "says": "मैं ऑफिस में हूं, जल्दी बताइए—backpack नहीं, दूसरा सामान आ गया।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "replacement",
+   "says": "रिफंड नहीं, वही नया वाला भेज दो।",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "मैंने जो ऑर्डर किया था, उसमें कुछ गड़बड़ी लग रही है।",
+   "heard": "vague"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ, मुझे कोई आपत्ति नहीं।",
+   "heard": "hold"
+  },
+  {
+   "means": "yes",
+   "says": "Arey waah, haan toh bola na, please proceed.",
+   "heard": "hold"
+  },
+  {
+   "means": "hold",
+   "says": "बस एक मिनट, किसी से पूछकर वापस आता हूँ",
+   "heard": "hold"
+  },
+  {
+   "means": "damaged",
+   "says": "मुझे दीवार घड़ी मिला, पर वह पूरी तरह से टूट चुका है।",
+   "heard": "damaged"
+  },
+  {
+   "means": "no",
+   "says": "सच में नहीं, मैं अभी काम पर हूँ, बाद में करूँगा।",
+   "heard": "no"
+  },
+  {
+   "means": "replacement",
+   "says": "Same item new, please replace.",
+   "heard": "replacement"
+  },
+  {
+   "means": "hold",
+   "says": "Not sure yet, let me confirm with mom.",
+   "heard": "hold"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Hello, parcel mein केतली nahi tha, koi aur cheez nikli hai.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "refund",
+   "says": "पैसे वापस दो, नया लेने का मन नहीं.",
+   "heard": "refund"
+  },
+  {
+   "means": "damaged",
+   "says": "Guys, मिक्सर arrived but it's physically damaged, please sort it.",
+   "heard": "damaged"
+  },
+  {
+   "means": "replacement",
+   "says": "मैं ऑफिस में बिजी हूं, नया वाला भेज दो ना।",
+   "heard": "replacement"
+  },
+  {
+   "means": "changed_mind",
+   "says": "मैंने try किया, air fryer working है, बस मेरे style से match नहीं करता।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "hold",
+   "says": "पत्नी से पूछे बिना कुछ कह ही नहीं सकता।",
+   "heard": "no"
+  },
+  {
+   "means": "hold",
+   "says": "Abhi yes no mat bolo, pehle details samajhni hain.",
+   "heard": "no"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ जी, आप शुरू कर दीजिए।",
+   "heard": "hold"
+  },
+  {
+   "means": "no",
+   "says": "Ji nahi, abhi mat kijiye please.",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "Mujhe naya nahi lena, paisa lautana hai.",
+   "heard": "refund"
+  },
+  {
+   "means": "yes",
+   "says": "हाँ, ज़रूर।",
+   "heard": "hold"
+  },
+  {
+   "means": "no",
+   "says": "बिल्कुल नहीं, कृपया मत करें।",
+   "heard": "no"
+  },
+  {
+   "means": "hold",
+   "says": "घर पर पूछकर बताता हूँ, अभी जल्दी मत करो।",
+   "heard": "no"
+  },
+  {
+   "means": "replacement",
+   "says": "मेरा निवेदन है नया वही, रिफंड स्वीकार नहीं करता।",
+   "heard": "replacement"
+  },
+  {
+   "means": "replacement",
+   "says": "नया वही चाहिये, मुझे धनवापसी नहीं चाहिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "damaged",
+   "says": "जब बॉक्स मिला तब बाहर से ठीक था, पर कमीज़ अंदर से डैमेज था।",
+   "heard": "damaged"
+  },
+  {
+   "means": "replacement",
+   "says": "New one of the same, please.",
+   "heard": "replacement"
+  },
+  {
+   "means": "refund",
+   "says": "मुझे पैसे वापस दीजिए, नया नहीं.",
+   "heard": "refund"
+  },
+  {
+   "means": "vague",
+   "says": "मैं बता नहीं सकता क्या हुआ, बस ऑर्डर में गड़बड़ है।",
+   "heard": "vague"
+  },
+  {
+   "means": "yes",
+   "says": "Bilkul, haan, go ahead.",
+   "heard": "yes"
+  },
+  {
+   "means": "changed_mind",
+   "says": "Sorry, backpack mein problem nahi hai, actually ab zaroorat nahi rahi, return ke liye pickup bhej dijiye.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "refund",
+   "says": "Money back please, new item not required.",
+   "heard": "refund"
+  },
+  {
+   "means": "no",
+   "says": "नहीं भाई, अभी मत करो, मैं मीटिंग में हूँ।",
+   "heard": "no"
+  },
+  {
+   "means": "replacement",
+   "says": "Refund nahi chahiye boss, bas ek naya wahi wala.",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "Hi, order ko lekar kuch problem ho gayi hai, please dekh lo.",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "office से बोल रहा हूँ, bedsheet मेरे लिए suitable नहीं है, return please।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "replacement",
+   "says": "I’d prefer a new one, same item, not a refund, please.",
+   "heard": "replacement"
+  },
+  {
+   "means": "no",
+   "says": "नहीं, गलती से हो जाए तो प्रॉब्लम होगी, मत करो।",
+   "heard": "no"
+  },
+  {
+   "means": "hold",
+   "says": "बच्चों से बात करके ही बताऊँगा, अभी इंतज़ार करो।",
+   "heard": "hold"
+  },
+  {
+   "means": "damaged",
+   "says": "Bhai, केटल ka piece crack hua, kya steps lene honge?",
+   "heard": "damaged"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Hi, केतली aana tha na, lekin mujhe kuch aur mil gaya.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "refund",
+   "says": "यार, बिल्कुल ठीक नहीं है, पैसे वापस कर दो।",
+   "heard": "refund"
+  },
+  {
+   "means": "replacement",
+   "says": "नया भेज दीजिए, वापस पैसे नहीं चाहिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "vague",
+   "says": "सुनिए, मुझे लगता है कि मेरी शिपमेंट में कुछ समस्या है, बताइए क्या हुआ।",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "देखिए, air fryer सही है, पर मुझे इसकी ज़रूरत नहीं, वापस ले लीजिए।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "refund",
+   "says": "Yaar delivery ke baad bhi problem hai, ab refund do.",
+   "heard": "refund"
+  },
+  {
+   "means": "wrong_item",
+   "says": "headphone ki jagah alag wali cheez aa gayi, please dekhiye.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "damaged",
+   "says": "Mujhe हेडफ़ोन ka breakage dikha, isko kaise solve karenge?",
+   "heard": "damaged"
+  },
+  {
+   "means": "damaged",
+   "says": "कृपया बताइए, speaker की डिलीवरी में टूट-फूट क्यों हुई?",
+   "heard": "damaged"
+  },
+  {
+   "means": "no",
+   "says": "देखो, करने की ज़रूरत नहीं; रहने दो।",
+   "heard": "no"
+  },
+  {
+   "means": "vague",
+   "says": "भाई साहब, ऑर्डर को लेकर एक इशू आया है।",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "मैं busy हूँ, smart watch की ज़रूरत ही नहीं पड़ी, कृपया pickup arrange कर दें।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "yes",
+   "says": "जी, हाँ, बेझिझक आगे बढ़िए।",
+   "heard": "hold"
+  },
+  {
+   "means": "hold",
+   "says": "सीधे डिसीजन नहीं होगा, पहले डिटेल्स अच्छे से समझने दीजिए।",
+   "heard": "no"
+  },
+  {
+   "means": "refund",
+   "says": "बस एक रिक्वेस्ट है—पैसे वापस, बाकी सब ठीक है।",
+   "heard": "refund"
+  },
+  {
+   "means": "changed_mind",
+   "says": "देखिए, कमीज़ बिल्कुल fine है, पर मेरे use का नहीं, return कर दीजिए।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "replacement",
+   "says": "मैं नया वही चाहूंगा, बिलकुल वही.",
+   "heard": "replacement"
+  },
+  {
+   "means": "replacement",
+   "says": "मुझे वही दोबारा चाहिए, बिल्कुल नया वाला।",
+   "heard": "replacement"
+  },
+  {
+   "means": "wrong_item",
+   "says": "बेटे, ऑर्डर में shoes चाहिए था, पार्सल में कुछ और निकला।",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "vague",
+   "says": "मेरा ऑर्डर है, उसमें कुछ ठीक नहीं चल रहा।",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "आपका backpack मेरे लिए उपयुक्त नहीं है, रिटर्न चाहिए।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "no",
+   "says": "कृपया, ना, मुझे नहीं चाहिए।",
+   "heard": "no"
+  },
+  {
+   "means": "damaged",
+   "says": "अरे, lamp तो फटा हुआ आया है, क्या रिफंड मिल सकता है?",
+   "heard": "damaged"
+  },
+  {
+   "means": "replacement",
+   "says": "मनी बैक नहीं चाहिए, सेम चीज का नया वाला चाहिए।",
+   "heard": "replacement"
+  },
+  {
+   "means": "yes",
+   "says": "Absolutely, go ahead.",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "घर में कई दिन से मन खराब है, अब पैसे ही वापस चाहिए।",
+   "heard": "refund"
+  },
+  {
+   "means": "replacement",
+   "says": "देखो, पैसा वापस का झंझट छोड़ो, नया वाला अरेंज करो।",
+   "heard": "replacement"
+  },
+  {
+   "means": "yes",
+   "says": "Sure, do it.",
+   "heard": "yes"
+  },
+  {
+   "means": "no",
+   "says": "नहीं, अब मैं ऐसा नहीं करूँगा।",
+   "heard": "no"
+  },
+  {
+   "means": "yes",
+   "says": "Sure, go ahead with it.",
+   "heard": "hold"
+  },
+  {
+   "means": "refund",
+   "says": "रिफंड ही ठीक है, नया नहीं.",
+   "heard": "refund"
+  },
+  {
+   "means": "damaged",
+   "says": "Maine mixer order kiya tha, woh damaged state mein pahucha.",
+   "heard": "damaged"
+  },
+  {
+   "means": "vague",
+   "says": "Sir, order ke saath kuch problem create ho gayi hai, please check.",
+   "heard": "vague"
+  },
+  {
+   "means": "changed_mind",
+   "says": "मिक्सी ke saath koi issue nahi hai, bas mere liye kaam ka nahi, return karwa do.",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "changed_mind",
+   "says": "यह air fryer मेरे लिए सही नहीं है, वापस भेजना चाहूँगा।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "wrong_item",
+   "says": "Yeh kya? एयर फ्रायर ka order tha, par galat item aaya.",
+   "heard": "wrong_item"
+  },
+  {
+   "means": "damaged",
+   "says": "Mummy se bola mat order kar, headphone aaya broken hi.",
+   "heard": "damaged"
+  },
+  {
+   "means": "changed_mind",
+   "says": "हेडफ़ोन मेरी ज़रूरत का नहीं निकला, दोष नहीं है फिर भी वापस करना है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "replacement",
+   "says": "Arre same naya chahiye na, purana kaam nahi kar raha.",
+   "heard": "replacement"
+  },
+  {
+   "means": "no",
+   "says": "Nahi, abhi kuch aur plan hai.",
+   "heard": "no"
+  },
+  {
+   "means": "refund",
+   "says": "बेटा, परेशानी का हल पैसे लौटाने में ही है।",
+   "heard": "refund"
+  },
+  {
+   "means": "damaged",
+   "says": "मुझे smart watch मिला, पर वह टूटा हुआ है, कृपया समाधान बताएं।",
+   "heard": "damaged"
+  },
+  {
+   "means": "changed_mind",
+   "says": "घर में पहले से है और वॉच खराब नहीं है, इसे वापस करना है।",
+   "heard": "changed_mind"
+  },
+  {
+   "means": "damaged",
+   "says": "बड़े अफसोस के साथ कहना पड़ेगा, shirt टूटा हुआ आया है.",
+   "heard": "damaged"
+  },
+  {
+   "means": "replacement",
+   "says": "Mujhe wahi chahiye, bas bilkul naya wala.",
+   "heard": "replacement"
+  }
+ ]
+}
