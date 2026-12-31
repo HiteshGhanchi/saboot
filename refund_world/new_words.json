@@ -1,0 +1,2715 @@
+{
+ "asked_for": 648,
+ "written": 621,
+ "new": 619,
+ "unread": 153,
+ "kept": 451,
+ "sentences": [
+  {
+   "says": "सॉरी, मैं बिज़ी हूं, बस यह बोलो—{i} नहीं आया, दूसरा सामान आया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "पहली बार खराब निकला, अब नया वाला भेजिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Same one do na, brand naya, paise wapas mat bhejo.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अरे भाई नया वाला ही भेजो, पैसा वापस नहीं।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "सोचिए मत, सिर्फ़ पैसा वापस चाहिए मुझे।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "साहब, {i} ऑर्डर किया था, डिलीवरी वाले ने दूसरा सामान दे दिया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Mujhe naya same chahiye, refund nahi please.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अगर पॉसिबल हो तो आज ही पैसे क्रेडिट कर दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "यार, ऑर्डर वाले मामले में कुछ फँसा हुआ है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Sorry, {i} pahucha par damage hai, cracks dikh rahe hain.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मेल में {i} कन्फर्म था, पर ऐक्चुअल पार्सल में दूसरा प्रोडक्ट है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Order kiya tha {i}, ab realize hua ki zaroorat nahi hai, so return karna chahta hoon.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मेरा ऑर्डर है, उसमें कुछ दिक्कत आई है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "पैसे वापस चाहिए, कोई नया नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "अरे, {i} टूट-फूट नहीं है, बस मेरे काम का नहीं, वापस ले जाओ।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "बस पैसे वापस कर दीजिए, थैंक यू।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "{i} की जगह दूसरा सामान आ गया है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नहीं, पैसे नहीं; नया वाला दे दीजिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} की कोई खराबी नहीं, बस मुझे रास नहीं आया, लौटाना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, मुझे रिफंड ही चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Mujhe {i} chahiye tha, box khola toh bilkul alag item mila.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे नया नहीं चाहिए, मेरे पैसे लौटा दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Replacement de do bhai, refund ka mood nahi hai.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "{i} में कोई fault नहीं है, बस मुझे like नहीं आया, वापस करना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Mujhe refund chahiye, new product nahi chahiye.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "कोई जिद नहीं है, बस पैसे वापस चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Online order kiya tha, ab order mein kuch problem hai, exactly nahi pata.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया note करिए, {i} defective नहीं है; मुझे suit नहीं कर रहा, exchange नहीं return चाहिए।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "पार्सल खोलते ही खड़खड़ाहट, और {i} टूटा निकला।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "I want a new same item, no refund.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "बस बहुत हो गया, अब पैसे वापस दो।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "सीधे मेरे अकाउंट में रिफंड डाल दीजिए, बाकी सब भूल जाइए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Mera {i} deliver hua lekin andar se toot gaya hai.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Ummm, actually mera order ke saath kuch masla hai, thoda urgent hai.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Just refund, no new product needed.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "अरे हाँ, देर किस बात की।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, मेरी तरफ से पूरा यस है।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Arre bhai, refund chahiye, new item na chahiye.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मैं धनवापसी चाहता हूँ, तुरंत.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "सर, मेरा {i} डैमेज हालत में आया है, तुरंत रिप्लेसमेंट चाहिए।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "पैसा वापस दीजिए, मैं खुश नहीं हूँ.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "उसी का नया वाला चाहिए, बस इतना ही।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Suno, main mana kar raha hoon; abhi ruk jao.",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "अगर हो सके तो रिप्लेसमेंट कर दीजिए, रिफंड नहीं चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Arre, {i} ka top part crack ho gaya, mujhe refund chahiye.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "{i} दोषरहित है, पर मुझे रास नहीं आया, कृपया इसे वापस ले लें।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड के लिए आवेदन करता हूँ.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "हाँ हाँ, बिलकुल सही कहा।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैं रिटर्न नहीं, रिफंड चाहता हूँ.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "अरे, यह ऑर्डर ठीक नहीं लग रहा।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "ऑर्डर में कुछ परेशानी है, समझ नहीं आ रही।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "{i} की हालत देखकर ही गुस्सा आ गया।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैं धनवापसी चाहता हूँ, कृपया.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "नमस्कार, मैं कहना चाहता हूँ कि ऑर्डर में कुछ समस्या है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Ek minute, pehle mummy se puchh ke batata hoon.",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} के बदले कोई और चीज़ घर पहुँची है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अभी प्रेशर मत डालिए, मैं शाम तक सोचकर बताऊँगा।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सच कहूँ तो {i} में कुछ गलत नहीं, बस need नहीं है अब।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} पैकेट में था पर अंदर से बिल्कुल टूटा हुआ मिला।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Nahi bhai, {i} mere liye nahi, wapas chahta hoon.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "सुन बेटा, मेरे ऑर्डर का मामला कुछ सही नहीं है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "ऑर्डर में कुछ ठीक नहीं चल रहा, यही कहना था।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "प्लीज जल्दी से नया वाला डिस्पैच कर दीजिए, रिफंड नहीं।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Koi gal nahi, lekin {i} ka design pasand nahi aaya.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मुझे थोड़ी चिंता हो रही है, क्या आप देख सकते हैं कि ऑर्डर सही है या नहीं?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "बुजुर्ग हूं, पर इतना तो समझता हूं कि {i} टूटा है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अरे, लगता है मेरी ऑर्डर के साथ कुछ गड़बड़ी हो गई है, क्या हो रहा है?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Arre, maine {i} chaha tha, par koi alag cheez aa gayi.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "honestly {i} ठीक है, पर घर पर match नहीं करेगा, वापस ले लीजिए।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नया वही पाना है, रिफंड से संतुष्ट नहीं हूँ।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "पैसे की जगह नया वाला दे दो।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हाँ, बिल्कुल।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "New ek copy chahiye, same model, this one is defective.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, बिल्कुल ठीक है, आगे बढ़िए।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Mujhe amount back hi chahiye, aur kuch nahi.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैंने पैकेट खोला तो {i} टूटा हुआ था।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "ये क्या कर दिया, {i} का फ्रंट साइड पूरी तरह क्रैक्ड है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मेरी उम्र में बदलवाने की झंझट नहीं, पैसे लौटा दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, बस हो जाने दीजिए।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सर, हाल वाले ऑर्डर में कुछ गड़बड़ लग रही है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "भाई, {i} को देखते ही समझ गया ये तो शॉक से टूटा है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मेरा एक ऑर्डर है, उसी में कुछ इशू है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "बाद में देखिए, अभी मत कीजिए।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड से बेहतर, नया वही चाहिए।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Ji haan, aage badhiye.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, मेरी पूरी मंज़ूरी है।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "बॉस को एक बार आस्क करके बताता हूँ।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Arre, {i} ka corner crack ho gaya, kya karenge?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "कृपया मेरी राशि वापस करें, धन्यवाद.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे लगता है कि मेरे ऑर्डर में कोई समस्या है, कृपया जाँच करें।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "एक सेकंड, वाइफ से कन्फर्म करके वापस कॉल करता हूँ।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "कृपया नोट कीजिए, {i} डिलीवरी पर दरार लेकर पहुंचा है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "boss, {i} में defect नहीं, बस size/fit suit नहीं कर रहा।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Please send a new one, same item, because this one is broken.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "यह {i} पहुंचा है, लेकिन पूरी तरह टूटा है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड पाकर संतुष्ट हूँ, नया नहीं चाहिए.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Order mein kuch dikkat hai yaar, kya ho raha hai yeh?",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मनी रिटर्न चाहूँगा, नया नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Replace, not refund – need a new one of the same kind.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "भाई, {i} का ऑर्डर किया था, पैकेट खोलकर देख रहा हूं, कुछ और है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैं रिप्लेसमेंट के चक्कर में नहीं पड़ना चाहता, बस रिफंड चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "पहला वाला ठीक नहीं है, दूसरा नया वाला चाहिए बस।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Hey, mera order mein kuch problem lag raha hai, please help.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सिर्फ नया वही चाहूँगा, रिफंड नहीं।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Hello, could you resend the same thing as a replacement?",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "पैसे रहने दीजिए, दूसरा नया वाला चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "यार {i} तो okay है, लेकिन मेरा mood/requirement change हो गया, वापस भेजना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Yes haan, meri taraf se full green signal.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे नया वही सामान चाहिए, रिफंड नहीं।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Arre bhai, order mein koi dikkat aa rahi hai, batao kaise solve karenge?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "सुन रहा हूँ? ऑर्डर में बस कुछ गडबड़ है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "गलती से {i} नहीं आया, पार्सल खोलकर देखा तो कुछ और था।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "ये {i} मेरे काम में फिट नहीं बैठता, वापस करना है।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मुझे लगता है कि डिलीवरी में कोई त्रुटि हुई है।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Kal aaye {i} mein dents aur cracks hain, I'm not happy.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे वही चीज़ नई चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हैलो, मेरे ऑर्डर में कुछ प्रॉब्लम है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सुप्रभात, {i} के टुकड़े-टुकड़े हो कर आए हैं।",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "I want my money back, not another piece.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Bhai, {i} aaya toh bilkul cracked tha, kya karoge ab?",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} वाला नहीं आया, किसी और चीज़ का पार्सल आ गया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नहीं, नहीं, मैं अभी व्यस्त हूँ, बाद में बताना।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "जी, ऑर्डर के साथ कुछ दिक्कत है, जल्दी बताइए।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, अभी नहीं, मैं अभी बहुत व्यस्त हूँ, बाद में बोलते हैं।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे खेद है, अभी नहीं, ऑफिस में deadline है।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "हैलो, {i} डिलीवर हुआ लेकिन बॉक्स खोलते ही टूट गया।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "{i} bilkul theek hai, lekin mujhe suit nahi karta, wapas lena hoga.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Suno na, order ko lekar kuch toh problem hai, samjhao mujhe.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "कृपया नया वही भेजें, मैं इंतजार कर रहा हूँ।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मैं फोन कर रहा हूँ क्योंकि ऑर्डर में कुछ समस्या है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैं पैसे लौटाने का अनुरोध करता हूँ.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, मैं सहमति देता/देती हूँ।",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "नहीं बेटा, पैसे वापस कर दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Refund ke liye hi call kar raha hu, new one nahi.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Order mein {i} expected tha par wrong product deliver ho gaya yaar.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया {i} को रिटर्न कर दें, यह मेरे लिए उपयुक्त नहीं है।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मेरे ऑर्डर में कोई समस्या आ गई है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नमस्ते, मेरा {i} टूटकर आया है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Refund kar dijiye, new order mein interested nahi hu.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "देखो, ऑर्डर वाला काम कुछ बिगड़ गया है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हैलो, {i} चाहिए था, डिलीवरी में दूसरा प्रोडक्ट आ गया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड दे दो, मैं तो नया भी नहीं चाहता.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "किसी और ने {i} बताया, पर मैं नहीं चाहता।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "ठीक है, आगे बढ़ाओ।",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Order mein kuch unexpected issue lag raha hai, thoda clear karo.",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Ok, do it.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Yes, let's do it.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Just want my money back, no new item please.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Maine order kiya, ab koi problem hai, aap batao kya karna hai?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Nah, main abhi cancel karna chahta hoon.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Refund please, replacement nahi.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "काफी देर तक देखा, {i} अच्छा नहीं लग रहा।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "{i} chalta hai aur sab theek hai, bas style suit nahi kiya, please wapas le lo.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "{i} का रंग मुझे बिल्कुल नहीं भाया, कोई खराबी नहीं, वापस करना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "पैसा नहीं चाहिए, उसी का नया वाला चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "{i} perfectly fine hai, par main change of mind kar chuka hoon, return possible hai na?",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Hi, mera order mein kuch problem hai, please check karna.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हूँ, सोचने दो, फिर बताता हूँ",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "एक्सचेंज कर दीजिए, उसी चीज का नया वाला चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैं कुछ और बातों के बाद ही कहूँगा/कहूँगी, कृपया रुकिए।",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "पैसे वापस चाहिए, नया लेने का मन नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "I want a refund, not a replacement. Thank you.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "रिफंड ही चाहिए, धन्यवाद.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "हैलो, क्विक हेल्प—{i} एक्सपेक्टेड था, डिलीवर्ड पार्सल में दूसरा आइटम है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैंने {i} मंगाया था, लेकिन घर कोई और चीज़ आई।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मेरा {i} आया तो लगा ग्लास फटा हुआ है, बहुत खराब कंडीशन है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "बहुत खराब हालत में {i} मिला है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bhai, {i} ka order tha, lekin wrong product mil gaya.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, इस समय नहीं, धन्यवाद।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "माफ़ कीजिये, मैं अभी नहीं कर सकता, अभी तो प्रेजेंटेशन है।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "बुजुर्ग हूँ, दुकान जाने की ताकत नहीं; नया भेज दीजिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Hello, {i} mein koi kharabi nahi aayi, bas ab mann nahi kar raha, isko wapas bhej do.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "ठीक है, जारी रखो।",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Bina kisi problem ke, {i} mujhe nahi chahiye, wapas bhejo.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मैंने सोचा था {i} अच्छा होगा, पर नहीं।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Na na, {i} mein koi fault nahi, bas mujhe pasand nahi aaya, return process bata do.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "कोई complaint नहीं है; {i} बस पसंद नहीं आया, refund करना पड़ेगा।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "I’m not ready, can we pause this for now?",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Bhai, order mein kuch galat lag raha hai, thoda explain karoge?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Dekho {i} kharab nahi hai, bas mera vibe match nahi hua, isko wapas bhejna hai.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नमस्ते, {i} में दरारें हैं, क्या रिटर्न संभव है?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Cancel it and credit my account, bas.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "रुकिए, पहले घर पर पूछ लेता हूँ।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "कृपया {i} बदल दीजिए, यह टूटा हुआ आ गया।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "देखिए, अब मुझे एक्सचेंज नहीं चाहिए, अमाउंट वापस भेजो।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नमस्ते, मैंने {i} ऑर्डर किया था, पर पार्सल में कुछ और आ गया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Honestly {i} achha hi hai, lekin mere liye nahi hai; return pickup arrange kar do please.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हाँ यार, बस कर दो अब।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Hello, complaint register karwani hai, {i} physically damaged deliver hua.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "समझ नहीं आ रहा अभी, थोड़ा रुकने दो।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} में कोई खराबी नहीं है, बस मुझे पसंद नहीं आया, वापस करना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैंने बस देखा, {i} में दोष भी नहीं, पर रखना नहीं, लौटा दीजिए।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "रहने दीजिए, अभी नहीं।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैं बुज़ुर्ग हूँ, {i} चाहिए था, कृपया सही सामान भेजिए।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bas ek sec, ghar wale se puchhke batata hoon.",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "बेटा, ऑर्डर में कुछ गड़बड़ लग रही है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Thoda time do, kal tak pakka batata hoon.",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, मेरे कहने का मतलब साफ़ है—मत कीजिए।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैं अभी कह नहीं सकता, पहले फैमिली से डिस्कस करना है।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हाँ, मेरी तरफ से हाँ ही है।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Arre, order mein koi glitch hai, aap batao kaise handle karein?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "जो निकला था वैसा ही नया चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Haan ji, bas haan hi haan, final answer.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bhai exchange kar do, bilkul wahi wala naya.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अरे, मेरे ऑर्डर का कुछ मामला है, सुनिए तो।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हाँ, पूरी तरह राज़ी हूँ।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अरे नहीं, पहले मत कीजिए।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Yeh kya hua, {i} mangwaya tha aur haath mein kuch aur aa gaya.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Arre haan, ho jayega, bas.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Mujhe {i} se khushi nahi hui, return karna hai.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Bas paise wapas kar do, new one nahi chahiye.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Maine clearly {i} select kiya tha, phir bhi galat product dispatch ho gaya.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मेरा {i} बिल्कुल फूट गया है, वापसी करनी है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, मैं रेडी हूँ, आगे बढ़ो।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मेरी तरफ़ से साफ़ मना है, मत कीजिए।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Haan haan new piece, same wali cheez, refund nahi.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैंने {i} ऑर्डर किया था, पर पैकेज खुलते ही क्रैक हो गया.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "हाँ, बिल्कुल सही है, आगे बढ़िए।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Hello, main apne order ke baare mein call kar raha hoon, kuch issue aaya hai.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "बेटे, {i} खराब नहीं है, बस मेरे ऊपर अच्छा नहीं लगता, वापस भेजना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Yaar {i} receive kiya, box khola toh andar se broken nikla.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "अरे, {i} आना चाहिए था, इनवॉयस भी दूसरा दिखा रहा है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "भरोसा टूट गया, अब सिर्फ पैसे वापस चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हम्म… अभी श्योर नहीं हूँ, थोड़ा वेट करिए।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "देखिए, {i} का एक कोना क्रैक है, ये तो फिजिकली डैमेज है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Can you check? {i} ki jagah kuch aur deliver ho gaya hai.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "आपकी बात सुन ली, पर मुझे सिर्फ पैसे वापस चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मेरा {i} वाला ऑर्डर रॉन्ग आइटम के साथ डिलीवर हुआ है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मुझे {i} नहीं चाहिए, क्या रिफ़ंड मिलेगा?",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "अभी कन्फर्म नहीं कर पाऊँगा, थोड़ा सोचने दीजिए।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Uff yaar, bas mat karo.",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैंने ऑर्डर किया था, अब उसमें कुछ प्रॉब्लम आ गई है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "फ़ोन मत काटना, मैं मन में बात बैठा रहा हूँ।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Koi defect nahi, bas {i} mera taste nahi hai.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "कृपया देखिए, {i} नहीं, दूसरा सामान भेज दिया गया है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "भाई, {i} के टुकड़े-टुकड़े हो गये, क्या करें?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "कृपया नया वही भेजें, रिफंड से असंतुष्ट हूँ।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "रुकिए बेटा, अभी मन में बात उलझी है।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "कृपया ध्यान दीजिए, {i} अपेक्षित था लेकिन कूरियर में डिफरेंट आइटम आया है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "ओके, प्लीज़ प्रोसीड।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैं ऑफिस में हूँ, {i} खुलवाकर देखा तो वो टूट चुका था।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "No exchange no replacement, sir; paise refund chahiye.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मेरे घर {i} आना चाहिए था, आया कुछ और है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "नो नो, प्लीज़ अभी मत करो।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "बिल्कुल, अब शुरू करो।",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "नया मत भेजिए, पैसे वापस भेज दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Yaar pressure mat daalo, pehle ghar pe discuss karta hoon.",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Sure, proceed!",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "जी, {i} में दिक्कत नहीं है, लेकिन इसे रखने की ज़रूरत नहीं, कृपया वापसी कर दें।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नमस्ते, {i} रिसीव किया, लेकिन यह फिजिकल डैमेज के साथ पहुंचा है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे कुछ गड़बड़ी लग रही है, क्या आप जांच सकते हैं?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "रिफंड नहीं, बस नया वही भेजें।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "किसी से पूछना है, फिर निर्णय लूँगा",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Bhai, order ke saath koi dikkat ho rahi hai, please samjhao.",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मैंने बहुत इंतज़ार किया, पर {i} की जगह बिल्कुल और चीज़ आ गई।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Hello ji, mere order mein kuch issue aa gaya hai, please guide.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हमें थोड़ा इंतज़ार करना पड़ेगा, कृपया।",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Nahin, sirf paisa wapas chahiye, new item nahi.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे लगता है कि मेरा ऑर्डर सही से नहीं आया है।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "बस रिफंड चाहिए, और कुछ नहीं।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Arre, {i} ke liye payment kiya tha aur received item totally different hai.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Yaar, maine {i} order ki thi, par mujhe ek aur product mila.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मैं {i} को वापस करूँगा, यह मेरी अपेक्षाओं पर खरा नहीं उतरा।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Nahi, abhi aisa nahi kar sakte.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मुझे यकीन नहीं है कि मेरा ऑर्डर सही से भेजा गया है, कोई अपडेट है?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "{i} ka parcel aaya, khol ke dekha toh cracked tha.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "जी, मेरे वाले ऑर्डर में कुछ गड़बड़ी हो गई लगती है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Please help, {i} nahi aaya; packet mein ek different item tha.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "थोड़ा सा समय चाहिए, अभी नहीं कहूँगा/कहूँगी।",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "साहब, नया वाला चाहिए; पैसा नहीं।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Please send me another, same product, just replace this one.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "ये क्या? {i} मांगवाया था, घर पर दूसरा प्रोडक्ट मिल गया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Hey, order ke saath koi issue hai, aap batao kya ho raha hai?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "नया वही चाहिए, मैं व्यस्त हूँ।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड से ही मुझे शांति मिलेगी.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Mujhe {i} chahiye tha, par wrong product deliver hua.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Na bhai, bilkul nahi; mat karo.",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Bhai, maine {i} order kiya tha, lekin dusra product aa gaya.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अभी तो बस सोच रहा हूँ, कुछ तय नहीं हुआ।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे अभी तय नहीं है, थोड़ा सोचता हूँ",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Arre no yaar, theek nahi hai, mat karo.",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैं ऑफिस में हूं, जल्दी बताइए—{i} नहीं, दूसरा सामान आ गया।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bhai, order wala scene thoda off hai, kuch gadbad ho gayi.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड नहीं, वही नया वाला भेज दो।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैंने जो ऑर्डर किया था, उसमें कुछ गड़बड़ी लग रही है।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, मुझे कोई आपत्ति नहीं।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Nahi yaar, paise nahi, same wala fresh piece chahiye.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हाँ, जी हाँ।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Arey waah, haan toh bola na, please proceed.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Mere liye {i} ka parcel aaya, lekin product galat hai.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "बस एक मिनट, किसी से पूछकर वापस आता हूँ",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मुझे {i} मिला, पर वह पूरी तरह से टूट चुका है।",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "{i} ठीक-ठाक है, पर मुझे पसंद नहीं, वापस कर दो।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "पहले ज़रूरी बात स्पष्ट करनी है, फिर कहूँगा",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Nah, main abhi kaam mein busy hoon.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "सच में नहीं, मैं अभी काम पर हूँ, बाद में करूँगा।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Same item new, please replace.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "हेलो, {i} का बॉक्स खुलते ही फटा हुआ था.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Please replacement send kar dijiye, I want the same one.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अरे, लगता है कुछ गड़बड़ हो गई है मेरी डिलीवरी में।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Not sure yet, let me confirm with mom.",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Hello, parcel mein {i} nahi tha, koi aur cheez nikli hai.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "पैसे वापस दो, नया लेने का मन नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Guys, {i} arrived but it's physically damaged, please sort it.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया पूरा पैसा मेरे खाते में लौटा दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैं ऑफिस में बिजी हूं, नया वाला भेज दो ना।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मैंने try किया, {i} working है, बस मेरे style से match नहीं करता।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "सुनिए, मैं अभी तय नहीं कर पा रहा/रही हूँ।",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "चलो, तुरंत कर दो।",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "पत्नी से पूछे बिना कुछ कह ही नहीं सकता।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "थोड़ा टाइम चाहिए, बजट साइड भी देखनी है।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Abhi yes no mat bolo, pehle details samajhni hain.",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Nahi, main abhi isko handle nahi kar sakta.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Arre {i} mein koi defect nahi hai, bas pasand nahi aaya, please return karwa do.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "यह क्या भेजा है? {i} की जगह दूसरा सामान है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "हाँ जी, आप शुरू कर दीजिए।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Ji nahi, abhi mat kijiye please.",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "यस, गो अहेड।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सुन लीजिए, बिल्कुल मत कीजिए, चाहे कुछ भी हो।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Mujhe naya nahi lena, paisa lautana hai.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हाँ, ज़रूर।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Jitna pay kiya tha, utna wapas bhejo.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "एक नया वही दें, मैं काम में हूँ।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Can I think? Mujhe abhi kuch clear nahi hai.",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "बिल्कुल नहीं, कृपया मत करें।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "घर पर पूछकर बताता हूँ, अभी जल्दी मत करो।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मेरा निवेदन है नया वही, रिफंड स्वीकार नहीं करता।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "New piece please, वही same item.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "नया वही चाहिये, मुझे धनवापसी नहीं चाहिए।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "देखिए, खोलते ही {i} में दरार दिखी।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Haan, maine pehle hi bol diya tha, proceed.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "पैसा वापस नहीं, नया वही आइटम भेजें।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "जब बॉक्स मिला तब बाहर से ठीक था, पर {i} अंदर से डैमेज था।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया ध्यान दीजिए, {i} टूटकर आया है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "New one of the same, please.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मुझे पैसे वापस दीजिए, नया नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "मैं बता नहीं सकता क्या हुआ, बस ऑर्डर में गड़बड़ है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bilkul, haan, go ahead.",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Sorry, {i} mein problem nahi hai, actually ab zaroorat nahi rahi, return ke liye pickup bhej dijiye.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "बच्चों, मेरे ऑर्डर को लेकर कुछ उलझन है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Uff, {i} sahi hai par meri preference nahi hai, so please return process start kar do.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सॉरी, इसे अभी मत टच करो।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Bhai paise hi return kar do, please.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Naya wahi wala bhej do, paise se kaam nahi chalega.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Money back please, new item not required.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "नहीं भाई, अभी मत करो, मैं मीटिंग में हूँ।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Refund nahi chahiye boss, bas ek naya wahi wala.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Hi, order ko lekar kuch problem ho gayi hai, please dekh lo.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Sorry, lekin nahi; abhi mat karo.",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "office से बोल रहा हूँ, {i} मेरे लिए suitable नहीं है, return please।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया मेरा रिफंड प्रोसेस कर दीजिए, मुझे रिप्लेसमेंट नहीं चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Choti galti, {i} mere liye suitable nahi, return request.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "I’d like a new one, same item, because this one doesn’t work.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "थोड़ा समय दीजिए, सोचकर ही कुछ कहूँगा।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "I’d prefer a new one, same item, not a refund, please.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, गलती से हो जाए तो प्रॉब्लम होगी, मत करो।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "बच्चों से बात करके ही बताऊँगा, अभी इंतज़ार करो।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bhai, {i} ka piece crack hua, kya steps lene honge?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Hi, {i} aana tha na, lekin mujhe kuch aur mil gaya.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "घर में सब इंतज़ार कर रहे हैं, नया भेज दीजिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "यार, बिल्कुल ठीक नहीं है, पैसे वापस कर दो।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Bhai, {i} abhi aayi hai, but ekdam crack ho gayi hai.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "सिर्फ एक छोटी सी समस्या है मेरी डिलीवरी में, क्या आप मदद कर सकते हैं?",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "नया भेज दीजिए, वापस पैसे नहीं चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Sir, aap logon ne {i} bhejne ki jagah kuch aur bhej diya.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सुनिए, मुझे लगता है कि मेरी शिपमेंट में कुछ समस्या है, बताइए क्या हुआ।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "देखिए, {i} सही है, पर मुझे इसकी ज़रूरत नहीं, वापस ले लीजिए।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया वही आइटम का नया टुकड़ा भेज दें।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Yeh {i} mujhe fit nahi lag raha, refund please.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "हाँ जी, प्लीज़ आगे बढ़िए, मुझे इंतज़ार नहीं करना।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Please don't convince me, I just want refund.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Yaar delivery ke baad bhi problem hai, ab refund do.",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} ki jagah alag wali cheez aa gayi, please dekhiye.",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Mujhe {i} ka breakage dikha, isko kaise solve karenge?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "सर, गलती से {i} की जगह कोई दूसरा आइटम पहुंचा है।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "ऑफिस में बैठे-बैठे पता चला ऑर्डर में प्रॉब्लम है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सीधे बात: {i} ब्रोकन आया है, फोटो भेज सकता हूँ।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "कृपया बताइए, {i} की डिलीवरी में टूट-फूट क्यों हुई?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "सर, मुझे एक मिनट दीजिए—डिसीजन अभी पेंडिंग है।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "नहीं, अभी मत कीजिए।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "देखो, करने की ज़रूरत नहीं; रहने दो।",
+   "means": "no",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "भाई साहब, ऑर्डर को लेकर एक इशू आया है।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, अभी नहीं, मैं अभी काम में फंस गया हूँ।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मैं busy हूँ, {i} की ज़रूरत ही नहीं पड़ी, कृपया pickup arrange कर दें।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "no issue {i} में, बस मेरी requirement से fit नहीं बैठता, return process करिए।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "जी, हाँ, बेझिझक आगे बढ़िए।",
+   "means": "yes",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "बड़ा खराब एक्सपीरियंस रहा, अब मेरा पैसा वापस चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Yaar, order wala matter solve karna hai, kuch to gadbad hai.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "सीधे डिसीजन नहीं होगा, पहले डिटेल्स अच्छे से समझने दीजिए।",
+   "means": "hold",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "बस एक रिक्वेस्ट है—पैसे वापस, बाकी सब ठीक है।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "देखिए, {i} बिल्कुल fine है, पर मेरे use का नहीं, return कर दीजिए।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Arre yaar, {i} ka condition kharab hai, crack hai side mein.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "मैं नया वही चाहूंगा, बिलकुल वही.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Please send me a new वही, thanks.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे वही दोबारा चाहिए, बिल्कुल नया वाला।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे {i} ज़रूरत नहीं है, क्या रिटर्न कर सकता हूँ?",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "बेटे, ऑर्डर में {i} चाहिए था, पार्सल में कुछ और निकला।",
+   "means": "wrong_item",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया उसी जैसा नया एक भेज दें।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Yes, do it.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मेरा ऑर्डर है, उसमें कुछ ठीक नहीं चल रहा।",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "आपका {i} मेरे लिए उपयुक्त नहीं है, रिटर्न चाहिए।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "कृपया, ना, मुझे नहीं चाहिए।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "अरे, {i} तो फटा हुआ आया है, क्या रिफंड मिल सकता है?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "I’ll get back to you after I talk to my friend.",
+   "means": "hold",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मनी बैक नहीं चाहिए, सेम चीज का नया वाला चाहिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "इस {i} से मैं संतुष्ट नहीं हूँ, क्या रिटर्न संभव है?",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे वही नया चाहिए, refund नहीं।",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे {i} के लिए भुगतान किया, पर अब यह टूटा हुआ है.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मैं बहुत व्यस्त हूँ, बस जल्दी से मनी बैक कर दीजिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Absolutely, go ahead.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "घर में कई दिन से मन खराब है, अब पैसे ही वापस चाहिए।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "हां, आप आगे बढ़ें, मैं ठीक हूँ।",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "देखो, पैसा वापस का झंझट छोड़ो, नया वाला अरेंज करो।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "नहीं, मैं इस बार नहीं चाहूँगा।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Sure, do it.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Sure, let’s go.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "रिफंड पाकर ही संतुष्ट होऊँगा.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Maine order kiya tha, par ab koi problem lag raha hai, help karo.",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "नहीं, अब मैं ऐसा नहीं करूँगा।",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Sure, go ahead with it.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "रिफंड ही ठीक है, नया नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Maine {i} order kiya tha, woh damaged state mein pahucha.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "कृपया उसी चीज का नया वाला भेज दीजिए।",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "अरे, {i} में बड़ी दरार है।",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Sir, order ke saath kuch problem create ho gayi hai, please check.",
+   "means": "vague",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} ke saath koi issue nahi hai, bas mere liye kaam ka nahi, return karwa do.",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "इस {i} की ज़रूरत नहीं है, क्या इसे रिटर्न कर सकता हूँ?",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "यह {i} मेरे लिए सही नहीं है, वापस भेजना चाहूँगा।",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Bhai, mere liye {i} aaya, par order mein jo chahiye tha, woh nahi.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Nah, abhi order dene ka mood nahi hai.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Bhai, {i} mujhe suit nahi kar raha, exchange chahiye.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Fine, go ahead.",
+   "means": "yes",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Yeh kya? {i} ka order tha, par galat item aaya.",
+   "means": "wrong_item",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Mummy se bola mat order kar, {i} aaya broken hi.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "{i} मेरी ज़रूरत का नहीं निकला, दोष नहीं है फिर भी वापस करना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Arre same naya chahiye na, purana kaam nahi kar raha.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "वापसी के लिए पैसे चाहिए, नया नहीं.",
+   "means": "refund",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Please help, {i} toot ke aaya hai, replacement chahiye.",
+   "means": "damaged",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "b"
+  },
+  {
+   "says": "Nahi, abhi kuch aur plan hai.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "बेटा, परेशानी का हल पैसे लौटाने में ही है।",
+   "means": "refund",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Mujhe {i} pasand nahi aaya, return karna hai.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे {i} मिला, पर वह टूटा हुआ है, कृपया समाधान बताएं।",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Nahin, just a replacement, same item, not a refund.",
+   "means": "replacement",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "मुझे लगता है कि मेरा ऑर्डर सही तरीके से नहीं पहुँचा है।",
+   "means": "vague",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Nahi, abhi time nahi hai.",
+   "means": "no",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "Yaar, {i} ka corner broken hai, please fix karo.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "घर में पहले से है और {i} खराब नहीं है, इसे वापस करना है।",
+   "means": "changed_mind",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "Yeh {i} mera style nahi hai, please refund.",
+   "means": "changed_mind",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  },
+  {
+   "says": "बड़े अफसोस के साथ कहना पड़ेगा, {i} टूटा हुआ आया है.",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "a"
+  },
+  {
+   "says": "Mujhe wahi chahiye, bas bilkul naya wala.",
+   "means": "replacement",
+   "by": "thinkingmachines/inkling-2-small",
+   "half": "a"
+  },
+  {
+   "says": "मुझे {i} टूट-फूट के साथ मिला, क्या करूँ?",
+   "means": "damaged",
+   "by": "openai/gpt-oss-20b",
+   "half": "b"
+  }
+ ]
+}
