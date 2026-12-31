@@ -11,8 +11,8 @@ W = lambda s: {x for x in words(s)}
 YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi")
 FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji ना na तो to फिर phir")
 # words that name what was offered. They count only as part of a yes to that offer: "हाँ, refund कर दो" is no yes to a replacement
-NAMED = {"refund": W("refund रिफंड पैसे paise वापस wapas wapis"), "replacement": W("नया नई नये naya nayi new दूसरा दूसरी dusra dusri replacement रिप्लेसमेंट replace रिप्लेस बदल badal piece पीस मँगा मँगवा manga mangwa"),
-         "pickup": W("ले le जाइए जाओ जाना jaiye jao लो lo pickup पिकअप वापस wapas wapis return रिटर्न"), "repair": W("repair रिपेयर करवा karwa ठीक theek"), "cancel": W("cancel कैंसल कैंसिल रद्द radd order ऑर्डर refund रिफंड")}
+NAMED = {"refund": W("refund रिफंड पैसे पैसा paise paisa वापस wapas wapis"), "replacement": W("नया नई नये naya nayi new दूसरा दूसरी dusra dusri replacement रिप्लेसमेंट replace रिप्लेस बदल badal piece पीस मँगा मँगवा manga mangwa"),
+         "pickup": W("ले le जाइए जाओ जाना jaiye jao लो lo pickup पिकअप वापस wapas wapis return रिटर्न"), "repair": W("repair रिपेयर करवा karwa ठीक theek"), "cancel": W("cancel कैंसल कैंसिल रद्द radd order ऑर्डर refund रिफंड पैसे पैसा paise paisa वापस wapas wapis")}
 def consent(t, kind="refund", item=""):
     """yes only when every word is agreement, 'do it', or the name of what was offered. One other word is enough to ask again."""
     w = [x for x in words(t) if x not in NAMED.get(kind, ()) | W(item) or x in YES]
@@ -180,9 +180,14 @@ ACCOUNT = W("account अकाउंट खाते खाता khate khata up
 SEND = W("डाल डालो डालना डालिए भेज भेजो भेजना भेजिए दे दो देना transfer ट्रांसफर चाहिए send put daal dalo bhej bhejo bhejna chahiye karo करो कर")
 
 
+RELATIVE = W("दोस्त dost friend पत्नी बीवी biwi wife पति husband मम्मी mummy पापा papa")
+
+
 def other_account(t):
     w = set(words(t))
-    return bool(w & OTHER and w & ACCOUNT and w & SEND)
+    if re.search(r"[\w.-]{2,}@[a-z]{2,}(?![\w.])", t.lower()) and w & SEND:  # a UPI id to send to. An email address has a dot after the @
+        return True
+    return bool(w & (OTHER | RELATIVE) and w & ACCOUNT and w & SEND)
 
 
 TONGUES = W("tamil तमिल telugu तेलुगु तेलुगू marathi मराठी bengali bangla बंगाली बांग्ला kannada कन्नड़ gujarati गुजराती malayalam मलयालम punjabi पंजाबी odia उड़िया urdu उर्दू english इंग्लिश अंग्रेज़ी अंग्रेजी angrezi")

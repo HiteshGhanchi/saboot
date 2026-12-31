@@ -1,5 +1,6 @@
 """Money moves at most once. The action is saved before the request is sent, and nothing is re-sent until the gateway says it has never seen it."""
 from .dates import add_working
+from .switch import Switch
 
 NEXT = {"saved": {"sent"}, "sent": {"pending", "unknown", "processed", "failed"}, "unknown": {"pending", "processed", "saved", "failed"},
         "pending": {"processed", "referenced", "failed"}, "processed": {"referenced", "confirmed", "failed"},
@@ -42,9 +43,10 @@ class Refunds:
         return self.db.one("SELECT * FROM actions WHERE id=?", i)
 
     def send(self, action_id):
-        """saved → sent → whatever the gateway says. Only the caller that moves saved to sent makes the request."""
+        """saved → sent → whatever the gateway says. Only the caller that moves saved to sent makes the request.
+        Every refund leaves through here, retries too, so this is where the safety switch is checked."""
         with self.db.tx():
-            if not self.move(action_id, "sent"):
+            if Switch(self.db).stopped() or not self.move(action_id, "sent"):
                 return
         a = self.db.one("SELECT * FROM actions WHERE id=?", action_id)
         try:

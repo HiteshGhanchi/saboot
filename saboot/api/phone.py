@@ -274,7 +274,7 @@ def only_name(text, order):
     return all(named(w, [order], near=True) or w in SMALL for w in hearing.words(text))
 
 
-SMALL = hearing.W("मेरा मेरी मेरे एक वो वह यह है हैं का की के में बारे हेलो हैलो जी हाँ ऑर्डर order hello mera meri ka ki ke baare mein hai wala वाला वाली")
+SMALL = hearing.W("मेरा मेरी मेरे एक वो वह यह है हैं का की के में बारे हेलो हैलो जी हाँ ऑर्डर order बताओ बताइए बताना batao bataiye batana ठीक theek तो to hello mera meri ka ki ke baare mein hai wala वाला वाली")
 
 
 class PhoneCall(A.Session):
@@ -291,6 +291,10 @@ class PhoneCall(A.Session):
         """Only the orders of the account this number belongs to. Another customer's order sounds the same as one that does not exist."""
         return A.demo.db.all("SELECT * FROM orders WHERE customer_id=? ORDER BY placed_at DESC", self.customer) if self.customer else []
 
+    def proof(self):
+        """What says who is calling, and who says it."""
+        return ("signed-in calling app", "exchange") if isinstance(self.ws, Exchange) else ("number on the account", "phone company")
+
     async def open(self, order):
         """Picks up the caller's open case for this order, or starts one."""
         db = A.demo.db
@@ -304,7 +308,7 @@ class PhoneCall(A.Session):
         before = A.demo.live.get(c.id)
         self.c, self.id = c, c.id
         c.put(channel="phone")
-        c.fact("caller", *(("signed-in calling app", "exchange") if isinstance(self.ws, Exchange) else ("number on the account", "phone company")), "reported")
+        c.fact("caller", *self.proof(), "reported")
         A.demo.live[c.id] = self.ws
         if before and before is not self.ws:
             await before.close(4409)
@@ -323,8 +327,8 @@ class PhoneCall(A.Session):
     async def run(self, text=None, pcm=None, heard=None):
         if self.c:
             return await super().run(text, pcm, heard)
-        with A.trace.turn(f"{A.demo.run}-phone", "caller", "[speech]", ["voice", "phone"]) as s:
-            text, by = await A.voice["ears"].hear(pcm)
+        with A.trace.turn(f"{A.demo.run}-phone", "caller", hearing.hide(text or "[speech]"), ["voice" if pcm is not None else "typed", "phone", *self.tags]) as s:
+            text, by = await A.voice["ears"].hear(pcm) if pcm is not None else (text, "typed")
             text = hearing.hide(hearing.tidy(text or ""))
             order = find_order(text, self.orders())
             s.set(input__value=text, saboot__listener=by, saboot__caller_known=bool(self.customer))
@@ -344,7 +348,7 @@ class PhoneCall(A.Session):
         if only_name(text, order) or self.c.case["stage"] in ("consent", "read_back"):
             self.held = b""
             return await self.carry_on()
-        await super().run(pcm=pcm, heard=(text, by))
+        await super().run(**(dict(pcm=pcm, heard=(text, by)) if pcm is not None else dict(text=text)))
 
     async def not_found(self):
         if not self.customer:  # nothing about any order, not even whether it exists

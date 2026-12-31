@@ -10,6 +10,7 @@ from .learn import Learned, spoken
 from .numbers import day, day_year, digits, number, rupees
 from .refunds import BANK_DAYS, Promises, Refunds
 from .speech import P, render
+from .switch import Switch
 
 FUTURE = hearing.W("आएगा आएंगे आयेगा जाएगा जाएंगे जायेगा मिलेगा मिलेंगे होगा aayega aaega ayega aayenge jayega jaega jayenge milega milenge hoga दिखेगा दिखेंगे पहुँचेगा पहुँचेंगे dikhega dikhenge pahunchega pahunchenge will")
 PARCEL = hearing.W("parcel order delivery deliver पार्सल ऑर्डर डिलीवरी डिलीवर कूरियर courier सामान saman")
@@ -560,6 +561,8 @@ class Controller:
         option = next((o for o in now["options"] if o["kind"] == kind), None)
         if now["options"] != d["options"] or not option:
             return [self.say("REVIEW", [f"D{d['id']}"]), self.person("the decision changed before sending", [f"D{d['id']}"])]
+        if kind == "refund" and Switch(self.db).stopped():
+            return self.held_back()
         n = self.db.add("consents", case_id=self.id, decision_id=d["id"], option=kind, method=method, said=said, at=self.db.now())
         a = self.refunds.start(self.case, d, n, option)
         if a is None:
@@ -570,6 +573,8 @@ class Controller:
         if kind == "refund":
             self.refunds.send(a["id"])
             a = self.action()
+            if a["state"] == "saved":  # stopped between the check above and the request
+                return self.held_back()
             if a["state"] in ("pending", "processed"):
                 self.promises.refund(a)
         elif kind == "pickup":
@@ -580,6 +585,11 @@ class Controller:
             self.db.c.execute("UPDATE products SET stock=MAX(stock-1,0) WHERE item=?", (self.order["item"],))
             self.promises.person(self.id, "confirm the replacement dispatch date")
         return self.status(a)
+
+    def held_back(self):
+        """The safety switch is on: nothing is sent, the customer hears why, and a person takes over."""
+        ev = [f"S{Switch(self.db).stopped()['id']}"]
+        return [self.say("ACTION.stopped", ev), self.person("refunds are stopped by the safety switch", ev)]
 
     def status(self, a):
         ev = [f"A{a['id']}"]

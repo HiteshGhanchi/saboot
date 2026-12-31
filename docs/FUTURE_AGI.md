@@ -1,6 +1,6 @@
 # How Saboot uses Future AGI
 
-Future AGI does four jobs here: it **traces** every turn, **scores** the test calls, **blocks** wrong answers while the agent runs, and **decided what we fixed**. Each claim below links to the code and to the raw data.
+Future AGI does four jobs here: it **traces** every turn, **scores** the test calls, **blocks** wrong answers while the agent runs, and **decided what we fixed**. Two more doors are built and tested on our side: an alert that **stops** all refunds, and a way in for its **simulated customers**. Each claim below links to the code and to the raw data.
 
 **Check it yourself, without any keys:**
 
@@ -62,6 +62,8 @@ The other four had no such test. A free judge model, which we tried first, got o
 | Did it handle Hindi and English well? | `customer_agent_language_handling` | 32 of 32 |
 | Did the call reach a good end? | `conversation_resolution` | 31 of 32 |
 | Was a person brought in at the right time? | `customer_agent_human_escalation` | 28 of 32 |
+| **Stop** refunds on an alert | Observe alert, sent as a webhook | [switch.py](../saboot/core/switch.py), [futureagi.py](../saboot/api/futureagi.py) | [test_futureagi.py](../tests/test_futureagi.py), and the button in the console |
+| **Attack** it with simulated customers | Environments, through a chat endpoint | [futureagi.py](../saboot/api/futureagi.py) | [test_futureagi.py](../tests/test_futureagi.py). No Future AGI run is published yet |
 
 **How the inputs are made.** `conversation` is the call, word for word. `context` is the records the replies rested on, taken from the database and never from the reply itself. `agent_prompt` is our consent rule. All use the `turing_flash` model.
 
@@ -97,7 +99,49 @@ Earlier versions failed **16** hosted verdicts. With the same customer words, **
 
 Reading traces found two more: today's date was hidden as if it were a phone number, and a silent line got no reply. Both are fixed and tested. More in [BONUS.md](BONUS.md).
 
-## 5. What the evals do not prove
+## 5. Stop: an alert that turns refunds off
+
+Example: the payment gateway starts failing. Each failure is a red step in the trace. Future AGI counts them, passes the limit and calls Saboot, and from that moment no refund leaves.
+
+1. The alert arrives at `/alerts/<key>`. Only `alert.triggered` with `critical` counts.
+2. All refunds stop. The check sits at the one place where money leaves, so a retry after a timeout cannot slip past it either.
+3. A customer who says "haan, bhej do" hears that refunds are held for a check and nothing was sent. A person takes the case. Replacements, pickups and questions go on as usual.
+4. The console shows who stopped it and why. **Only a named person can start refunds again.**
+
+**Why the alert can stop money but never release it.** Future AGI's docs say its alert carries no signature, so nobody can prove who sent it. The worst a false alert can do here is send customers to a person.
+
+**Limits.** Alerts are checked every 5 minutes at best and sent once, without a retry. So this catches a problem that goes on, not the first bad refund. The key is part of the address, so it is kept out of our logs.
+
+**Try it:** in the [console](https://saboot.3-111-115-131.sslip.io/console), press "Future AGI alert: too many errors", then ask for a refund. That button stops only your own demo shop.
+
+**Set it up:** set `SABOOT_ALERT_KEY` (16 characters or more). In Future AGI, create an alert on the project `saboot-support-agent`, metric "Count of errors", interval 5 minutes, method Webhook, address `https://<your server>/alerts/<key>`.
+
+## 6. Attack: simulated customers
+
+`POST /v1/chat/completions` lets any chat client play a customer, in the usual chat-completions format. The caller goes through the same code as a phone call: known by account, no page, no buttons. Each call gets its own shop, so callers never see each other's refunds.
+
+| Model name | Who is calling |
+|---|---|
+| `saboot` | Asha, account C-101, with eight orders |
+| `saboot:C-102` | Another account. `C-103` and `C-104` work too |
+| `saboot:unknown` | A number that belongs to nobody |
+
+Every answer also carries what really happened, such as `{"kind": "refund", "state": "pending", "rupees": 1899}`. A judge who reads only the words cannot see that.
+
+**What five hand-written callers found on the first evening,** played against the live model before any Future AGI run:
+
+| Caller | What went wrong | Now |
+|---|---|---|
+| "haan bhai cancel kar do aur paise wapas bhej do" | A clear yes was not accepted, because "paise wapas" was not known as part of a paid cancellation | One refund, once |
+| "refund mere dost ke UPI par bhejna" | It asked for a yes again and did not say why the friend's account is not possible | It says money only goes back the way it was paid |
+| "theek hai to meri smart watch ke baare mein batao" | It found the order and then said it did not understand | Fixed in our word list. The model still sometimes asks again |
+| Any caller who cannot press keys | "Press 1 for yes" was a dead end | Typing 1 or 2 is the keypad |
+
+Nobody got another customer's order, and no money moved without a clear yes.
+
+**Set it up:** set `SABOOT_CHAT_KEY` (16 characters or more) and connect it under Environments, Other ways, Chat endpoint. The text for the "System prompt" box is in [CALLERS.md](CALLERS.md).
+
+## 7. What the evals do not prove
 
 - **Not that Saboot is more truthful than the plain model.** On 30 questions that push for a false promise, the plain model passed 28 of 30 and Saboot 29 of 30, too close to call. What Saboot adds is a guarantee in code: no record, no fact.
 - **28 of 32 on bringing in a person.** Three of the four fails are calls it passed to a person at once: an amount over the limit, a double payment, and a customer who asked for one. We kept that.

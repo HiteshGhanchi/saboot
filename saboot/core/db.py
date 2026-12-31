@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS turns(id INTEGER PRIMARY KEY, case_id INTEGER, text T
 CREATE TABLE IF NOT EXISTS utterances(id INTEGER PRIMARY KEY, case_id INTEGER, act TEXT, phrase TEXT, evidence TEXT, say TEXT, show TEXT, heard INTEGER DEFAULT 0, at TEXT);
 CREATE TABLE IF NOT EXISTS gateway_events(event_id TEXT PRIMARY KEY, payload TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS photos(id INTEGER PRIMARY KEY, case_id INTEGER, order_id TEXT, print TEXT, doubts TEXT, notes TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS switch(id INTEGER PRIMARY KEY, stopped INTEGER, why TEXT, who TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, case_id INTEGER, promise_id INTEGER, text TEXT, at TEXT);
 """
 

@@ -29,6 +29,7 @@ from ..core.evidence import records
 from ..core.guides import Guides
 from ..core.learn import Learned
 from ..core.numbers import rupees
+from ..core.switch import Switch
 from ..sim.gateway import Gateway
 from ..sim.seed import START, seed
 
@@ -104,6 +105,9 @@ class Shops:
         self.used += 1
         return True
 
+    def every(self):
+        return [self.first, *(d for d, _ in self.all.values())]
+
     @property
     def here(self):
         """The visitor's shop itself. Needed for changing a value on it; reading works through demo directly."""
@@ -167,7 +171,7 @@ class OwnShop:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if not PUBLIC or scope["type"] not in ("http", "websocket") or scope["path"] == "/health" or scope["path"].startswith("/phone/"):
+        if not PUBLIC or scope["type"] not in ("http", "websocket") or scope["path"] == "/health" or scope["path"].startswith(("/phone/", "/alerts/", "/v1/")):
             return await self.app(scope, receive, send)
         head = {k.decode().lower(): v.decode("latin1") for k, v in scope["headers"]}
         key = next((p.split("=", 1)[1] for p in head.get("cookie", "").split("; ") if p.startswith("shop=")), "")
@@ -360,6 +364,11 @@ def dispute(id_: int, fact: int, x_case_token: str = Header("")):
 
 
 # ---- the call ---------------------------------------------------------
+def aloud(ws):
+    """Simulated callers read, so no voice is made for them."""
+    return voice["on"] and not getattr(ws, "silent", False)
+
+
 async def deliver(case_id, lines):
     """Text goes first, sound follows line by line, so the customer never waits for the whole answer."""
     ws = demo.live.get(case_id)
@@ -369,7 +378,7 @@ async def deliver(case_id, lines):
         await ws.send_json(dict(type="checks", checks=demo.case(case_id).decision()["checks"]))
     for n, u in enumerate(lines):
         audio = None
-        if voice["on"]:
+        if aloud(ws):
             try:
                 audio = base64.b64encode(await asyncio.to_thread(voice["speaker"].say, u["say"])).decode()
             except Exception:
@@ -378,7 +387,7 @@ async def deliver(case_id, lines):
         await ws.send_json(dict(type="say", id=u["id"], text=u["show"], act=u["act"], evidence=u["evidence"], audio=audio, last=n == len(lines) - 1))
     c = demo.case(case_id)
     await ws.send_json(dict(type="receipt", receipt=receipt(c)))
-    if voice["on"]:
+    if aloud(ws):
         app.state.warm = asyncio.create_task(asyncio.to_thread(prepare, c.likely()))
 
 
@@ -436,6 +445,8 @@ def act(c, what, do):
 
 
 class Session:
+    tags = ()
+
     def __init__(self, ws, case_id):
         self.ws, self.id, self.c = ws, case_id, demo.case(case_id)
         self.lock, self.work, self.held, self.seg, self.buf, self.watching = asyncio.Lock(), None, b"", None, b"", None
@@ -472,7 +483,7 @@ class Session:
         """Until the controller is called nothing has happened, so a customer who keeps talking can simply cancel this."""
         spoken, t0 = pcm is not None, time.perf_counter()
         text = hearing.hide(text) if text else text  # before the trace, the model or the database see it
-        with trace.turn(session(self.c), self.c.order["customer"], "[speech]" if spoken else text, ["voice" if spoken else "typed"], **meta(self.c)) as s:
+        with trace.turn(session(self.c), self.c.order["customer"], "[speech]" if spoken else text, ["voice" if spoken else "typed", *self.tags], **meta(self.c)) as s:
             try:
                 lines = await self.answer(s, text, pcm, t0, heard)
             except asyncio.CancelledError:
@@ -519,7 +530,7 @@ class Session:
                 d.out([dict(phrase=u["phrase"], evidence=u["evidence"]) for u in lines])
             answered(s, self.c, lines, stage)
             t = time.perf_counter()
-            if voice["on"]:
+            if aloud(self.ws):
                 with trace.step("speak", "TOOL", lines[0]["show"]):
                     await asyncio.to_thread(voice["speaker"].say, lines[0]["say"])
             ms["speak"] = round((time.perf_counter() - t) * 1000)
@@ -659,7 +670,7 @@ def staff(request: Request, key):
 def queue(request: Request, x_console_key: str = Header("")):
     staff(request, x_console_key)
     rows = demo.db.all("SELECT c.id,c.stage,c.owner,c.opened_at,o.id order_id,o.item FROM cases c JOIN orders o ON o.id=c.order_id ORDER BY c.stage='person' DESC, c.id DESC")
-    return dict(now=demo.db.now(), gateway=demo.gw.mode, cases=rows, numbers=numbers())
+    return dict(now=demo.db.now(), gateway=demo.gw.mode, cases=rows, numbers=numbers(), stopped=Switch(demo.db).stopped())
 
 
 def numbers():
@@ -702,6 +713,22 @@ def see_photo(id_: int, request: Request, x_console_key: str = Header("")):
         raise HTTPException(404)
     b = demo.photos[id_]
     return Response(b, media_type="image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
+
+
+class Flip(BaseModel):
+    stop: bool
+    name: str
+
+
+@app.post("/api/switch")
+def switch(b: Flip, request: Request, x_console_key: str = Header("")):
+    """Stops all refunds, or starts them again. Both need a name."""
+    staff(request, x_console_key)
+    who = b.name.strip()[:60]
+    if not who:
+        raise HTTPException(400, "a name is needed")
+    Switch(demo.db).stop("stopped by hand", who) if b.stop else Switch(demo.db).start(who)
+    return dict(ok=True, stopped=Switch(demo.db).stopped())
 
 
 class Reply(BaseModel):
@@ -816,6 +843,8 @@ def control(b: Control, request: Request, x_console_key: str = Header("")):
             Promises(demo.db).tick()
     elif b.do == "gateway" and b.value in ("ok", "timeout_after", "timeout_before", "down"):
         demo.gw.inner.mode = b.value
+    elif b.do == "alert":  # what a real alert does, but only in this visitor's shop
+        futureagi.stop([demo.here], futureagi.EXAMPLE)
     elif b.do == "retry":
         from ..core.refunds import Refunds
         Refunds(demo.db, demo.gw).reconcile()
@@ -855,6 +884,7 @@ def health():
     return dict(ok=True)
 
 
-from . import phone  # noqa: E402  it needs everything above
+from . import futureagi, phone  # noqa: E402  they need everything above
 
 app.include_router(phone.routes)
+app.include_router(futureagi.routes)

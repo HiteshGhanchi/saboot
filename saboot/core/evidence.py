@@ -33,6 +33,9 @@ def record(db, order, id_):
     if kind == "G" and n.isdigit():
         s = db.one("SELECT s.*,g.symptom FROM guide_steps s JOIN guides g ON g.id=s.guide_id WHERE s.id=?", int(n))
         return f"approved step for “{s['symptom']}” from {s['source']}: {s['text']}"
+    if kind == "S" and n.isdigit():
+        s = db.one("SELECT * FROM switch WHERE id=?", int(n))
+        return f"all refunds stopped by {s['who']}: {s['why']}"
     if id_ == "product":
         came = db.one("SELECT event_at FROM shipment_events WHERE order_id=? AND event='delivered'", order["id"])
         until = came and warranty_until(order, came["event_at"])
