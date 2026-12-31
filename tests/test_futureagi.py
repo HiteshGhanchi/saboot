@@ -180,6 +180,21 @@ def test_keys_in_an_address_never_reach_the_log():
 
 
 # ---- what the first simulated callers found ---------------------------
+@pytest.mark.parametrize("text,kind,want", [
+    ("Haan, cancel kar dijiye. Refund mere card par bhej dijiyega. Thank you.", "cancel", "yes"), ("Haan, karein. Please cancel and refund my ₹1,899.", "cancel", "yes"),
+    ("हाँ, कर दीजिए। पिकअप बुक कर दीजिए।", "pickup", "yes"), ("Yes, I agree", "cancel", "yes"), ("Haan, kar dijiye. Refund wahi card par bhej dijiye.", "cancel", "yes"),
+    ("Haan, refund mere UPI par bhej dijiye", "cancel", "unclear"), ("haan par card", "cancel", "unclear"), ("haan par abhi nahi", "cancel", "unclear"), ("haan karein, lekin paise kal tak chahiye", "cancel", "unclear"),
+    ("haan cancel karke 2000 bhej dijiye", "cancel", "unclear"), ("mujhe paise dijiye", "cancel", "unclear"), ("thank you", "cancel", "unclear"), ("Kal tak nahi? Theek hai. Cancellation ke liye haan.", "cancel", "unclear"), ("nahi ji", "cancel", "no"), ("haan karein?", "cancel", "unclear")])
+def test_polite_customers_are_understood_and_conditions_are_not_a_yes(text, kind, want):
+    assert hearing.consent(text, kind, "headphones हेडफ़ोन card 1899") == want
+
+
+def test_yes_but_for_the_third_time_offers_two_keys():
+    c = Call().asked(); ask = dict(consent="unclear", asks_to_confirm="refund_arrival_date")
+    c.say("हाँ लेकिन कल तक चाहिए", **ask); c.say("हाँ लेकिन कल तक चाहिए", **ask); assert c.last[-1] == "CONSENT.refund"
+    c.say("हाँ लेकिन कल तक चाहिए", **ask); assert c.last[-1] == "ASK.buttons" and not c.actions()
+
+
 def test_a_natural_yes_to_a_paid_cancellation():
     assert hearing.consent("haan bhai cancel kar do aur paise wapas bhej do", "cancel", "headphones") == "yes"
     assert hearing.consent("haan paise kal tak bhej do", "cancel") == "unclear" and hearing.consent("paise wapas nahi chahiye", "cancel") == "no"
@@ -188,3 +203,9 @@ def test_a_natural_yes_to_a_paid_cancellation():
 @pytest.mark.parametrize("text,want", [("refund mere dost ke UPI par bhejna", True), ("raju@okaxis par bhej do", True), ("पैसे मेरी पत्नी के अकाउंट में डाल दो", True), ("mere card par hi bhej do", False), ("invoice raju@gmail.com par bhej do", False), ("दोस्त को गिफ्ट देना था", False)])
 def test_money_for_somebody_else(text, want):
     assert hearing.other_account(text) is want
+
+
+@pytest.mark.parametrize("text,want", [("Nahi, cancel nahi karna hai. Mujhe headphones chahiye", True), ("please order cancel mat kijiye", True), ("मुझे कैंसल नहीं करना", True), ("main cancel nahi karna chahti", True), ("I do not want to cancel", True),
+    ("mere headphones cancel karne hain", False), ("cancel nahi hua abhi tak", False), ("cancel kyun nahi kar rahe", False), ("nahi chahiye, cancel kar do", False), ("pasand nahi aaya, cancel karna hai", False), ("नहीं चाहिए, कैंसल कर दो", False)])
+def test_not_wanting_to_cancel_is_no_request_to_cancel(text, want):
+    assert hearing.keeps(text) is want

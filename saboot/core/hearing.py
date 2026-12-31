@@ -8,15 +8,17 @@ def words(t):
     t = unicodedata.normalize("NFD", t.lower().translate(str.maketrans("०१२३४५६७८९", "0123456789"))); t = re.sub(r"(?<=\d),(?=\d)", "", re.sub("[़ंँ]", "", t))
     return re.findall(r"[\u0900-\u0963]+|[a-z]+|\d+", t)
 W = lambda s: {x for x in words(s)}
-YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi")
-FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji ना na तो to फिर phir")
+YES = W("हाँ हां हा जी yes haan han ha ji ok okay ओके ठीक theek thik बिल्कुल बिलकुल bilkul sure done डन सही sahi agree")
+FILL = W("है hai कर कीजिए दीजिए दो 2 do kar kijiye dijiye दे de please प्लीज go ahead it आप aap भेज bhej डाल daal और aur मैडम madam सर sir भाई bhai जी ji ना na तो to फिर phir करें करिए करो karein karen kariye karo दीजिएगा दीजियेगा dijiyega कीजिएगा कीजियेगा kijiyega भेजिए भेजिये bhejiye मेरा मेरे मेरी मुझे mera mere meri mujhe i and my धन्यवाद शुक्रिया thank thanks you dhanyavaad dhanyavad shukriya वही उसी wahi usi same")
 # words that name what was offered. They count only as part of a yes to that offer: "हाँ, refund कर दो" is no yes to a replacement
 NAMED = {"refund": W("refund रिफंड पैसे पैसा paise paisa वापस wapas wapis"), "replacement": W("नया नई नये naya nayi new दूसरा दूसरी dusra dusri replacement रिप्लेसमेंट replace रिप्लेस बदल badal piece पीस मँगा मँगवा manga mangwa"),
-         "pickup": W("ले le जाइए जाओ जाना jaiye jao लो lo pickup पिकअप वापस wapas wapis return रिटर्न"), "repair": W("repair रिपेयर करवा karwa ठीक theek"), "cancel": W("cancel कैंसल कैंसिल रद्द radd order ऑर्डर refund रिफंड पैसे पैसा paise paisa वापस wapas wapis")}
+         "pickup": W("ले le जाइए जाओ जाना jaiye jao लो lo pickup पिकअप वापस wapas wapis return रिटर्न book बुक"), "repair": W("repair रिपेयर करवा karwa ठीक theek"), "cancel": W("cancel कैंसल कैंसिल रद्द radd order ऑर्डर refund रिफंड पैसे पैसा paise paisa वापस wapas wapis")}
 def consent(t, kind="refund", item=""):
     """yes only when every word is agreement, 'do it', or the name of what was offered. One other word is enough to ask again."""
-    w = [x for x in words(t) if x not in NAMED.get(kind, ()) | W(item) or x in YES]
-    if any(x in W("नहीं नही nahi nahin no मत mat mana मना don dont") for x in w): return "no" if not any(x in YES for x in w[:1]) else "unclear"
+    w = words(t)
+    w = [x for i, x in enumerate(w) if not (i and w[i - 1] in W(item) and x in W("पर par में mein me"))]  # "mere card par" names where the money goes. A bare "par" is a "but"
+    w = [x for x in w if x not in NAMED.get(kind, ()) | W(item) or x in YES]
+    if any(x in W("नहीं नही nahi nahin no मत mat mana मना don dont") for x in w): return "no" if not any(x in YES for x in w[:1]) and w[-1] not in W("हाँ haan han yes") else "unclear"  # "kal tak nahi? theek hai, haan" ends in a yes, so it is asked again
     if t.strip().endswith("?") or "..." in t or "…" in t or not w: return "unclear"
     ok = all(x in YES or x in FILL for x in w) and (any(x in YES for x in w) or w[-2:] in ([*map(str, words("कर दो"))], words("कर दीजिए"), words("kar do"), words("कर 2"), words("go ahead")))
     return "yes" if ok and not (w[-1] in W("ना na")) else "unclear"
@@ -25,6 +27,11 @@ def waits(t):
     """"हाँ, पर रुको ज़रा" or "अभी मत भेजना", but not "रुको मत", and not "नहीं जी, अभी मत कीजिए", which is a no."""
     w = words(t); stop, no = W("रुको रुकिए रुकिये रुक ठहरो ठहरिए वेट होल्ड ruko rukiye rukiey ruk wait hold"), W("मत नहीं mat nahi nahin")
     return any(x in stop and w[i + 1:i + 2] != words("मत") and w[i + 1:i + 2] != ["mat"] and (i == 0 or w[i - 1] not in no) for i, x in enumerate(w)) or w[:1] and w[0] not in no and any(a in W("अभी abhi") and b in no for a, b in zip(w, w[1:]))
+KEEP = " ".join(words("cancel कैंसल कैंसिल रद्द radd")).replace(" ", "|"), "|".join(words("नहीं नही मत nahi nahin mat")), "|".join(words("करना करनी करो कीजिए कीजिएगा करवाना करूंगी करूंगा करें karna karni karo karein kijiye kijiyega karwana karungi karunga चाहिए chahiye"))
+def keeps(t):
+    """"cancel नहीं करना": the word is there, the wish is the opposite. "नहीं चाहिए, cancel कर दो" and "cancel नहीं हुआ" are not that."""
+    c, no, do = KEEP; s = " ".join(words(t))
+    return bool(re.search(rf"\b({c})( order| {words('ऑर्डर')[0]})? ({no}) ({do})( |$)|\b({c}) ({do}) ({no})( |$)|\b(not|don t|dont) (want to |wish to )?cancel\b", s))
 def store_credit(t):
     w = W(t); return bool(w & W("credit क्रेडिट") and w & W("store स्टोर") or w & W("voucher वाउचर coupon कूपन"))
 RETURNS = W("return रिटर्न वापस वापसी wapas wapsi vapas लौटा लौटाना लौटाने lauta refund रिफंड exchange एक्सचेंज बदल बदलना बदली badal replace replacement रिप्लेस"); HOW_LONG = W("दिन din days day कब kab तक tak कितने kitne समय time")

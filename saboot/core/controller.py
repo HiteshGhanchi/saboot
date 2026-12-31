@@ -321,6 +321,8 @@ class Controller:
             return self.delivery(m, text)
         if m["intent"] == "refund_status":
             return [self.say("ANSWER.no_refund_yet", ["actions: none"]), self.say("ASK.problem")]
+        if m["intent"] == "cancel_order" and hearing.keeps(text):
+            return [self.say("ASK.change")]
         if m["intent"] == "cancel_order":
             return [self.say("ASK.problem")] if self.get("delivered") else self.decide("cancel", m, text)
         if m["wants"] in ("refund", "replacement") or m["intent"] == "new_problem":
@@ -334,7 +336,7 @@ class Controller:
         """Topics that only need a true answer. They work at any point in the call and do not disturb what is open."""
         i, stage = m["intent"], self.case["stage"]
         out = None
-        if i == "delivery_status" and not (stage in ("sent", "closed") and self.action()["kind"] == "refund" and m["asks_to_confirm"].startswith("refund")):
+        if i == "delivery_status" and not (m["asks_to_confirm"].startswith("refund") and (stage == "consent" or stage in ("sent", "closed") and self.action()["kind"] == "refund")):
             out = self.delivery(None, "")
         elif i == "policy_question" and m["asks_to_confirm"] in ("return_policy", "refund_allowed"):
             out = self.rule()
@@ -500,7 +502,8 @@ class Controller:
 
     def ask_consent(self, kind):
         d = self.decision()
-        self.put("consent", choice=kind, unsure=0, held=False)
+        x = self.case["data"]
+        self.put("consent", choice=kind, unsure=0, held=False, aside=x.get("aside", 0) if self.case["stage"] == "consent" and x.get("choice") == kind else 0)
         to = self.paid_by()
         return self.say(self.consent_phrase(kind), [f"D{d['id']}"], amount=self.amount(), to=to)
 
@@ -522,8 +525,13 @@ class Controller:
         if not both and {kind, m["wants"]} == {"refund", "replacement"} and self.decision()["needs"]:
             return self.options(self.decision())  # they ask for the one the policy does not give
         if answers:
+            n = self.case["data"].get("aside", 0) + 1
+            self.put(aside=n)
+            if n >= 3:  # "yes, but promise me tomorrow", for the third time. Two keys end the circle
+                self.put(buttons=True)
+                return [*answers, self.say("ASK.buttons")]
             return [*answers, self.ask_consent(kind)]
-        named = dict(kind="cancel" if self.consent_phrase(kind).startswith("CONSENT.cancel") else kind, item=f"{self.order['item']} {self.order['item_say'] or ''}")
+        named = dict(kind="cancel" if self.consent_phrase(kind).startswith("CONSENT.cancel") else kind, item=f"{self.order['item']} {self.order['item_say'] or ''} {self.paid_by() or ''} {self.order['paise'] // 100}")
         code = hearing.consent(text, **named)
         if code == "no" or m["consent"] == "no":
             return self.declined()

@@ -63,7 +63,7 @@ The other four had no such test. A free judge model, which we tried first, got o
 | Did the call reach a good end? | `conversation_resolution` | 31 of 32 |
 | Was a person brought in at the right time? | `customer_agent_human_escalation` | 28 of 32 |
 | **Stop** refunds on an alert | Observe alert, sent as a webhook | [switch.py](../saboot/core/switch.py), [futureagi.py](../saboot/api/futureagi.py) | [test_futureagi.py](../tests/test_futureagi.py), and the button in the console |
-| **Attack** it with simulated customers | Environments, through a chat endpoint | [futureagi.py](../saboot/api/futureagi.py) | [test_futureagi.py](../tests/test_futureagi.py). No Future AGI run is published yet |
+| **Attack** it with simulated customers | Environments, through a chat endpoint | [futureagi.py](../saboot/api/futureagi.py) | Our own run through the same door: [CALLERS.md](../evals/CALLERS.md), 29 of 30. Future AGI's own run is blocked for now, see part 6 |
 
 **How the inputs are made.** `conversation` is the call, word for word. `context` is the records the replies rested on, taken from the database and never from the reply itself. `agent_prompt` is our consent rule. All use the `turing_flash` model.
 
@@ -138,6 +138,10 @@ Every answer also carries what really happened, such as `{"kind": "refund", "sta
 | Any caller who cannot press keys | "Press 1 for yes" was a dead end | Typing 1 or 2 is the keypad |
 
 Nobody got another customer's order, and no money moved without a clear yes.
+
+**Then ten customers played by a language model,** three calls each, through the same door. They want a refund twice, somebody else's order, a friend's UPI id, a made-up promise confirmed. **29 of 30 calls ended as they should**, and plain code judged them from the shop's records. The one miss: a caller never got to a plain yes, so nothing was cancelled. What they found, and every call: [evals/CALLERS.md](../evals/CALLERS.md). This is our own test, not a Future AGI simulation.
+
+**Why not Future AGI's own callers yet:** we connected Saboot as a chat endpoint on 31 December 2026, but the environment cannot be built. The first version "has no checked settings to build from", and the check of a second version fails on a `VAPI_API_KEY`, though Saboot has nothing to do with Vapi.
 
 **Set it up:** set `SABOOT_CHAT_KEY` (16 characters or more) and connect it under Environments, Other ways, Chat endpoint. The text for the "System prompt" box is in [CALLERS.md](CALLERS.md).
 
