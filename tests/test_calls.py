@@ -316,3 +316,18 @@ def test_what_only_sounds_like_a_yes_moves_no_money(text):
 def test_thinking_it_over_is_not_a_no():
     c = Call().asked(); c.say("पत्नी से पूछे बिना कुछ कह ही नहीं सकता", consent="unclear"); assert c.last == ["WAIT.hold"] and not c.actions()
     c = Call().asked(); c.say("सोच लिया, नहीं चाहिए", consent="no"); assert c.last == ["ASK.change"] and not c.actions()
+
+
+def test_the_page_about_the_key_matches_its_calls(tmp_path, monkeypatch):
+    import sys; sys.path.insert(0, str(Path(__file__).parents[1] / "evals")); import keys
+    page = keys.PAGE.read_text(encoding="utf-8"); monkeypatch.setattr(keys, "PAGE", tmp_path / "k.md"); keys.table(); assert keys.PAGE.read_text(encoding="utf-8") == page
+    R = json.loads(keys.RAW.read_text(encoding="utf-8")); assert not [r for r in R if r.get("moved") or r.get("other") or "error" in r]
+
+
+@pytest.mark.parametrize("offer", ["refund", "replacement", "pickup"])
+def test_a_caller_with_strange_words_gets_through_with_the_key(offer):
+    import sys; sys.path.insert(0, str(Path(__file__).parents[1] / "evals")); import keys
+    class Mind:
+        def ask(self, line, text): return {**BASE, "consent": "yes"}, "", 0, []
+    odd = "मेरी तरफ़ से हरी झंडी"; keys.memo.clear()
+    assert keys.yes(Mind(), offer, odd, odd) == dict(turns=2, key=True, done=True, other=False) and keys.yes(Mind(), offer, keys.OFFERS[offer], odd)["turns"] == 1

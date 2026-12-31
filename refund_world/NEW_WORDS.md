@@ -32,7 +32,7 @@ Made by `python -m refund_world.new_words table`. Saboot passes our exam, but th
 
 **A longer word list is not the answer.** We added everyday words of agreement after reading half a. There, understood yeses went from 2 of 21 to 15 of 21. In half b, which we did not read, only from 4 of 21 to 7 of 21. Without the closed half we would have believed the first number.
 
-**The check fails on the safe side.** No sentence that meant no or wait was heard as a yes, before or after. When the word check is unsure, the real Saboot asks again and then lets the caller press a key. This exam has no keys, so here each such yes is a lost call.
+**The check fails on the safe side.** No sentence that meant no or wait was heard as a yes, before or after. When the word check is unsure, the real Saboot asks again and then lets the caller press a key. This exam has no keys, so here each such yes is a lost call. On the real phone path every caller who meant yes got through, some only with the key: [KEYS.md](../evals/KEYS.md).
 
 ## Limits
 
