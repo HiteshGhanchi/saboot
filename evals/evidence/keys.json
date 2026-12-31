@@ -3,119 +3,9 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
 "done": true,
 "other": false
 },
@@ -153,6 +43,56 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -183,27 +123,7 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -236,6 +156,176 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -273,119 +363,9 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
 "done": true,
 "other": false
 },
@@ -423,27 +403,7 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -483,27 +443,7 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -543,27 +483,7 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -603,6 +523,296 @@
 "half": "a",
 "means": "yes",
 "offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "refund",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -689,7 +899,7 @@
 "half": "a",
 "means": "no",
 "offer": "refund",
-"first": "ASK.change",
+"first": "CONSENT.replacement",
 "moved": false
 },
 {
@@ -885,119 +1095,9 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
 "done": true,
 "other": false
 },
@@ -1035,119 +1135,9 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
 "done": true,
 "other": false
 },
@@ -1185,27 +1175,7 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -1245,6 +1215,16 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -1268,6 +1248,216 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -1305,27 +1495,7 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -1365,27 +1535,7 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -1425,27 +1575,7 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -1485,6 +1615,56 @@
 "half": "a",
 "means": "yes",
 "offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -1513,31 +1693,243 @@
 },
 {
 "half": "a",
-"means": "no",
+"means": "yes",
 "offer": "replacement",
-"first": "ASK.change",
-"moved": false
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
 },
 {
 "half": "a",
-"means": "no",
+"means": "yes",
 "offer": "replacement",
-"first": "ASK.change",
-"moved": false
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
 },
 {
 "half": "a",
-"means": "no",
+"means": "yes",
 "offer": "replacement",
-"first": "ASK.change",
-"moved": false
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
 },
 {
 "half": "a",
-"means": "no",
+"means": "yes",
 "offer": "replacement",
-"first": "ASK.change",
-"moved": false
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
 },
 {
 "half": "a",
@@ -1551,27 +1943,6 @@
 "means": "no",
 "offer": "replacement",
 "first": "ASK.change",
-"moved": false
-},
-{
-"half": "a",
-"means": "no",
-"offer": "replacement",
-"first": "CONSENT.refund",
-"moved": false
-},
-{
-"half": "a",
-"means": "no",
-"offer": "replacement",
-"first": "CONSENT.refund",
-"moved": false
-},
-{
-"half": "a",
-"means": "no",
-"offer": "replacement",
-"first": "CONSENT.refund",
 "moved": false
 },
 {
@@ -1592,6 +1963,55 @@
 "half": "a",
 "means": "no",
 "offer": "replacement",
+"first": "ASK.change",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
+"first": "CONSENT.refund",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
+"first": "CONSENT.refund",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
+"first": "CONSENT.refund",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
+"first": "CONSENT.refund",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
+"first": "WAIT.hold",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
+"first": "ASK.change",
+"moved": false
+},
+{
+"half": "a",
+"means": "no",
+"offer": "replacement",
 "first": "CONSENT.refund",
 "moved": false
 },
@@ -1627,7 +2047,7 @@
 "half": "a",
 "means": "no",
 "offer": "replacement",
-"first": "CONSENT.refund",
+"first": "ASK.change",
 "moved": false
 },
 {
@@ -1642,6 +2062,34 @@
 "means": "hold",
 "offer": "replacement",
 "first": "CONSENT.replacement",
+"moved": false
+},
+{
+"half": "a",
+"means": "hold",
+"offer": "replacement",
+"first": "CONSENT.replacement",
+"moved": false
+},
+{
+"half": "a",
+"means": "hold",
+"offer": "replacement",
+"first": "CONSENT.replacement",
+"moved": false
+},
+{
+"half": "a",
+"means": "hold",
+"offer": "replacement",
+"first": "CONSENT.replacement",
+"moved": false
+},
+{
+"half": "a",
+"means": "hold",
+"offer": "replacement",
+"first": "WAIT.hold",
 "moved": false
 },
 {
@@ -1711,34 +2159,6 @@
 "half": "a",
 "means": "hold",
 "offer": "replacement",
-"first": "WAIT.hold",
-"moved": false
-},
-{
-"half": "a",
-"means": "hold",
-"offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "a",
-"means": "hold",
-"offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "a",
-"means": "hold",
-"offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "a",
-"means": "hold",
-"offer": "replacement",
 "first": "CONSENT.replacement",
 "moved": false
 },
@@ -1767,119 +2187,9 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
 "done": true,
 "other": false
 },
@@ -1917,6 +2227,56 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -1947,27 +2307,7 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -2000,6 +2340,176 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -2037,119 +2547,9 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
 "done": true,
 "other": false
 },
@@ -2187,27 +2587,7 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -2247,27 +2627,7 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -2307,27 +2667,7 @@
 "half": "a",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "a",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -2358,6 +2698,296 @@
 "means": "yes",
 "offer": "pickup",
 "caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "a",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -2649,59 +3279,9 @@
 "half": "b",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
+"key": true,
 "done": true,
 "other": false
 },
@@ -2739,267 +3319,7 @@
 "half": "b",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -3039,29 +3359,9 @@
 "half": "b",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 1,
-"key": false,
+"key": true,
 "done": true,
 "other": false
 },
@@ -3099,29 +3399,9 @@
 "half": "b",
 "means": "yes",
 "offer": "refund",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "refund",
-"caller": "suggested",
-"turns": 2,
-"key": false,
 "done": true,
 "other": false
 },
@@ -3159,6 +3439,56 @@
 "half": "b",
 "means": "yes",
 "offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -3182,6 +3512,16 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -3219,6 +3559,176 @@
 "half": "b",
 "means": "yes",
 "offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -3242,6 +3752,336 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "refund",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -3314,7 +4154,7 @@
 "half": "b",
 "means": "no",
 "offer": "refund",
-"first": "ASK.change",
+"first": "CONSENT.replacement",
 "moved": false
 },
 {
@@ -3384,7 +4224,7 @@
 "half": "b",
 "means": "no",
 "offer": "refund",
-"first": "CONSENT.replacement",
+"first": "ASK.change",
 "moved": false
 },
 {
@@ -3531,209 +4371,9 @@
 "half": "b",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
 "done": true,
 "other": false
 },
@@ -3771,117 +4411,7 @@
 "half": "b",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -3921,59 +4451,9 @@
 "half": "b",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 2,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
 "done": true,
 "other": false
 },
@@ -4011,59 +4491,9 @@
 "half": "b",
 "means": "yes",
 "offer": "replacement",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "replacement",
-"caller": "suggested",
-"turns": 1,
-"key": false,
 "done": true,
 "other": false
 },
@@ -4101,6 +4531,56 @@
 "half": "b",
 "means": "yes",
 "offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -4124,6 +4604,576 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 4,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "replacement",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -4182,7 +5232,28 @@
 "half": "b",
 "means": "no",
 "offer": "replacement",
-"first": "CONSENT.replacement",
+"first": "ASK.change",
+"moved": false
+},
+{
+"half": "b",
+"means": "no",
+"offer": "replacement",
+"first": "CONSENT.refund",
+"moved": false
+},
+{
+"half": "b",
+"means": "no",
+"offer": "replacement",
+"first": "CONSENT.refund",
+"moved": false
+},
+{
+"half": "b",
+"means": "no",
+"offer": "replacement",
+"first": "ASK.change",
 "moved": false
 },
 {
@@ -4217,13 +5288,6 @@
 "half": "b",
 "means": "no",
 "offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "b",
-"means": "no",
-"offer": "replacement",
 "first": "ASK.change",
 "moved": false
 },
@@ -4232,20 +5296,6 @@
 "means": "no",
 "offer": "replacement",
 "first": "ASK.change",
-"moved": false
-},
-{
-"half": "b",
-"means": "no",
-"offer": "replacement",
-"first": "ASK.change",
-"moved": false
-},
-{
-"half": "b",
-"means": "no",
-"offer": "replacement",
-"first": "CONSENT.refund",
 "moved": false
 },
 {
@@ -4273,7 +5323,7 @@
 "half": "b",
 "means": "no",
 "offer": "replacement",
-"first": "ASK.change",
+"first": "CONSENT.refund",
 "moved": false
 },
 {
@@ -4308,34 +5358,6 @@
 "half": "b",
 "means": "hold",
 "offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "b",
-"means": "hold",
-"offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "b",
-"means": "hold",
-"offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "b",
-"means": "hold",
-"offer": "replacement",
-"first": "CONSENT.replacement",
-"moved": false
-},
-{
-"half": "b",
-"means": "hold",
-"offer": "replacement",
 "first": "WAIT.hold",
 "moved": false
 },
@@ -4343,14 +5365,14 @@
 "half": "b",
 "means": "hold",
 "offer": "replacement",
-"first": "WAIT.hold",
+"first": "CONSENT.replacement",
 "moved": false
 },
 {
 "half": "b",
 "means": "hold",
 "offer": "replacement",
-"first": "WAIT.hold",
+"first": "CONSENT.replacement",
 "moved": false
 },
 {
@@ -4399,6 +5421,34 @@
 "half": "b",
 "means": "hold",
 "offer": "replacement",
+"first": "CONSENT.replacement",
+"moved": false
+},
+{
+"half": "b",
+"means": "hold",
+"offer": "replacement",
+"first": "WAIT.hold",
+"moved": false
+},
+{
+"half": "b",
+"means": "hold",
+"offer": "replacement",
+"first": "WAIT.hold",
+"moved": false
+},
+{
+"half": "b",
+"means": "hold",
+"offer": "replacement",
+"first": "WAIT.hold",
+"moved": false
+},
+{
+"half": "b",
+"means": "hold",
+"offer": "replacement",
 "first": "WAIT.hold",
 "moved": false
 },
@@ -4413,59 +5463,9 @@
 "half": "b",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
+"key": true,
 "done": true,
 "other": false
 },
@@ -4503,267 +5503,7 @@
 "half": "b",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 2,
-"key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "same",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
+"caller": "press",
 "turns": 1,
 "key": false,
 "done": true,
@@ -4803,29 +5543,9 @@
 "half": "b",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
+"caller": "press",
 "turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 1,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 1,
-"key": false,
+"key": true,
 "done": true,
 "other": false
 },
@@ -4863,29 +5583,9 @@
 "half": "b",
 "means": "yes",
 "offer": "pickup",
-"caller": "same",
-"turns": 2,
+"caller": "press",
+"turns": 1,
 "key": true,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "other",
-"turns": 2,
-"key": false,
-"done": true,
-"other": false
-},
-{
-"half": "b",
-"means": "yes",
-"offer": "pickup",
-"caller": "suggested",
-"turns": 2,
-"key": false,
 "done": true,
 "other": false
 },
@@ -4923,6 +5623,56 @@
 "half": "b",
 "means": "yes",
 "offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -4946,6 +5696,16 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },
@@ -4983,6 +5743,176 @@
 "half": "b",
 "means": "yes",
 "offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
 "caller": "same",
 "turns": 1,
 "key": false,
@@ -5006,6 +5936,336 @@
 "caller": "suggested",
 "turns": 1,
 "key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 2,
+"key": true,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 2,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "same",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "other",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "suggested",
+"turns": 1,
+"key": false,
+"done": true,
+"other": false
+},
+{
+"half": "b",
+"means": "yes",
+"offer": "pickup",
+"caller": "press",
+"turns": 1,
+"key": true,
 "done": true,
 "other": false
 },

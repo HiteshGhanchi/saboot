@@ -21,7 +21,7 @@ From the moment the order is known, a phone call runs through the same code as a
 
 - **Whose orders:** only those of the account the number belongs to. A number on no account gets no order information, and safety warnings still work ([CHECKS.md](CHECKS.md)).
 - **Finding the order:** by the item's name, or the last three digits of the order number, spoken or on the keypad. After three failed tries Saboot says it cannot find the order and ends the call.
-- **Yes and no buttons** become keys 1 and 2. They work only after the question was heard to its end and the keys were explained.
+- **Yes and no buttons** become keys 1 and 2. The first time an answer is not a clear yes or no, Saboot asks again and explains the keys. They work only after that, and only once the question was heard to its end.
 - **Photo:** the caller can add it on the order page while on the line. The page shows that they are on the phone. Without a photo the item is checked at pickup.
 - **Address and invoice** stay on the order page. Saboot says so.
 - **Interrupting:** what was cut off never counts as heard.

@@ -556,7 +556,7 @@ class Controller:
             self.put(unsure=n, buttons=True)
             return [self.say("ASK.buttons")]
         again = self.ask_consent(kind)
-        self.put(unsure=n)
+        self.put(unsure=n, **({"buttons": True} if self.phone and not said_yes else {}))  # on a phone the repeat explains the keys
         return [again] if said_yes else [self.say("ASK.unclear"), again]
 
     def declined(self):

@@ -109,6 +109,19 @@ def test_no_photo_leads_to_a_pickup_and_keys_can_answer(w):
         assert [a["kind"] for a in actions()] == ["pickup"]
 
 
+def test_the_first_repeat_already_offers_the_key(w):
+    with ring(w) as ws:
+        c = Caller(ws, True); c.until("free"); c.say("मेरा केटल टूटा है"); c.until("ASK.photo"); c.say("मेरे पास फ़ोटो नहीं है"); c.until("CONSENT.pickup"); time.sleep(.1)
+        c.say("हाँ शायद"); assert "ASK.unclear" in c.until("CONSENT.pickup"); assert not actions(); time.sleep(.1)
+        c.key("1"); c.until("ACTION.pickup"); assert [a["kind"] for a in actions()] == ["pickup"]
+
+
+def test_key_two_after_the_repeat_is_a_no(w):
+    with ring(w) as ws:
+        c = Caller(ws, True); c.until("free"); c.say("मेरा केटल टूटा है"); c.until("ASK.photo"); c.say("मेरे पास फ़ोटो नहीं है"); c.until("CONSENT.pickup"); time.sleep(.1)
+        c.say("हाँ शायद"); c.until("CONSENT.pickup"); time.sleep(.1); c.key("2"); c.until("ASK.change"); assert not actions()
+
+
 def test_a_yes_over_a_question_that_was_not_heard_does_nothing(w):
     with ring(w) as ws:
         c = Caller(ws, True); consent(w, c); c.key("1"); c.until("CONSENT.pickup"); assert not actions()

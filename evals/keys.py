@@ -24,7 +24,7 @@ from saboot.sim.seed import seed
 RAW, PAGE = ROOT / "evals/evidence/keys.json", ROOT / "evals/KEYS.md"
 FORM = dict(danger=False, intent="answer_to_agent", problem="none", wants="none", does_not_want="none", consent="not_asked", asks_to_confirm="nothing")
 OFFERS = {"refund": "हाँ भेज दो", "replacement": "हाँ कर दो", "pickup": "हाँ कर दो"}  # the words that the question itself suggests
-CALLERS = {"same": "says the same words again", "other": "says yes in other new words", "suggested": "says the words Saboot suggests"}
+CALLERS = {"press": "presses 1", "same": "says the same words again", "other": "says yes in other new words", "suggested": "says the words Saboot suggests"}
 memo, lock = {}, Lock()
 
 
@@ -57,9 +57,11 @@ class Phone:
 
 def yes(mind, offer, first, then):
     """A caller who means yes → {"turns": how often they spoke, "key": pressed one, "done"}"""
-    p = Phone(mind, offer); p.say(first); turns = 1
-    while not p.moved() and turns < 5 and p.last != ["ASK.buttons"] and p.c.case["stage"] == "consent": p.say(then); turns += 1
-    key = p.last == ["ASK.buttons"]
+    p = Phone(mind, offer); p.say(first); turns, key = 1, False
+    while not p.moved() and turns < 5 and p.c.case["stage"] == "consent":
+        key = p.last == ["ASK.buttons"] or then is None and p.last[0] == "ASK.unclear"  # the repeat already offers the key
+        if key: break
+        p.say(then or first); turns += 1
     if key: p.play(p.c.key("1"))
     return dict(turns=turns, key=key, done=p.moved() == [offer], other=p.moved() not in ([], [offer]))
 
@@ -77,7 +79,7 @@ def run():
         of = {m: [x["says"] for x in half(h) if x["means"] == m] for m in ("yes", "no", "hold")}
         for offer, words in OFFERS.items():
             for i, s in enumerate(of["yes"]):
-                for who, then in (("same", s), ("other", of["yes"][(i + 1 + len(offer)) % len(of["yes"])]), ("suggested", words)): jobs.append((dict(half=h, means="yes", offer=offer, caller=who), yes, (offer, s, then)))
+                for who, then in (("press", None), ("same", s), ("other", of["yes"][(i + 1 + len(offer)) % len(of["yes"])]), ("suggested", words)): jobs.append((dict(half=h, means="yes", offer=offer, caller=who), yes, (offer, s, then)))
             jobs += [(dict(half=h, means=m, offer=offer), not_yes, (offer, s)) for m in ("no", "hold") for s in of[m]]
     def one(j):
         try: return j[0] | j[1](mind, *j[2])
@@ -91,7 +93,7 @@ def count(R, **want): return [r for r in R if "error" not in r and all(r.get(k) 
 
 def table():
     R = json.loads(RAW.read_text(encoding="utf-8")); pc = lambda x, n: f"{x} of {n} ({x / n:.0%})"
-    out = ["# How often a caller needs the key", "", "Made by `python evals/keys.py table`. A caller who means yes answers Saboot's question in words it had never met. If it is not sure, it asks again. If it is still not sure, the caller can press 1.", "",
+    out = ["# How often a caller needs the key", "", "Made by `python evals/keys.py table`. A caller who means yes answers Saboot's question in words it had never met. If it is not sure, it asks again and says that the caller can also press 1. If the next answer is not clear either, only the key counts.", "",
            "Half a was used to improve Saboot, half b was never read ([how the sentences were made](../refund_world/NEW_WORDS.md)). So **half b is the fair one**. Each sentence answers three questions: a refund, a replacement and a pickup.", "",
            "| Half | When asked again, the caller | Understood at once | Understood when asked again | Needed the key | Got what they agreed to | Got something else |", "|---|---|---|---|---|---|---|"]
     for h in "ba":
@@ -102,7 +104,7 @@ def table():
     out += [f"| {h} | {m} | {len(count(R, half=h, means=m))} | **{sum(x['moved'] for x in count(R, half=h, means=m))}** |" for h in "ba" for m in ("no", "hold")]
     bad = sum("error" in r for r in R)
     out += ["", "## What this does and does not say", "", "- It is the share **among callers who say yes in new words**. Someone who says \"हाँ भेज दो\", as the question suggests, is understood at once. We do not know how many real callers do. Only real calls can tell.",
-            "- The three rows are three guesses about people. A real caller will be somewhere between them.", "- Half b has 21 sentences, each asked three times. That is a small number, so read the shares as rough.", "- The caller here always presses 1 when asked. Some real people will hang up instead.", "- Text only. Noise and mistakes of speech recognition would make it worse."] + [f"- {bad} calls got no answer from the language model and are left out."] * bool(bad)
+            "- The rows are guesses about people. A real caller will be somewhere between them.", "- Half b has 21 sentences, each asked three times. That is a small number, so read the shares as rough.", "- The caller here always presses 1 when asked. Some real people will hang up instead.", "- Text only. Noise and mistakes of speech recognition would make it worse."] + [f"- {bad} calls got no answer from the language model and are left out."] * bool(bad)
     PAGE.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n"); print("\n".join(out[6:]))
 
 

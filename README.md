@@ -19,6 +19,7 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 | One call through every step | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | **Our training environment** for support agents. We beat our own exam with a cheat, then fixed it with maths | **[docs/TRACK5.md](docs/TRACK5.md)**: `python -m refund_world.judge`. No keys, no installs |
 | How it avoids making things up | [Below](#how-it-avoids-hallucinating) |
+| **What it does when a yes is not clear** | [Below](#feature-it-never-guesses-a-yes) |
 | What is simulated | [Below](#what-is-simulated) |
 
 Everything here was built after 15 December 2026. For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
@@ -184,6 +185,19 @@ An eval also caught a real mistake, and we fixed it: [docs/BONUS.md](docs/BONUS.
 ## How it avoids hallucinating
 
 The model only fills in a form, so it cannot invent a sentence. Code chooses the reply from approved lines, and a line that states something cannot be spoken without the record behind it. Money moves only after the customer has heard the exact amount and clearly said yes. When it does not know, or a model fails, it passes the case to a person.
+
+## Feature: it never guesses a yes
+
+Before money or goods move, two separate checks must both hear a clear yes: the language model and plain code. If either is unsure, Saboot does not guess. It says so, asks again, and on a phone offers a button that cannot be misheard:
+
+| Who | What is said or done |
+|---|---|
+| Saboot | "मैं ₹1,499 आपके उसी UPI पर भेजूँगी… भेज दूँ?" |
+| Caller | "मेरी तरफ़ से हरी झंडी" (means yes, but the code does not know these words) |
+| Saboot | "मुझे साफ़ हाँ नहीं मिली, इसलिए दोबारा पूछ रही हूँ। चाहें तो सवाल के बाद हाँ के लिए फ़ोन पर एक दबाइए, और नहीं के लिए दो।" Then the question again |
+| Caller | presses **1**, and the consent is saved as `keypad, pressed 1` |
+
+The button counts only after the question has been played to its end. We tried this with yeses, noes and "let me think" in words Saboot had never met, on the real call code. Every caller who meant yes got what they agreed to. In 216 calls from people who meant no or wait, nothing was sent: [evals/KEYS.md](evals/KEYS.md).
 
 ## Tests
 
