@@ -17,7 +17,7 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 | How it holds up against pushy callers | [evals/CALLERS.md](evals/CALLERS.md): ten customers played by a language model, three calls each. 29 of 30 ended as they should. `python evals/callers.py check` judges them again |
 | What the evals caught | [evals/BEFORE_AFTER.md](evals/BEFORE_AFTER.md): 16 failed verdicts on earlier versions, 11 of them pass today |
 | One call through every step | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| **Our training environment** for support agents, which cheats cannot pass | **[docs/TRACK5.md](docs/TRACK5.md)**: `python -m refund_world.judge`. No keys, no installs |
+| **Our training environment** for support agents. We beat our own exam with a cheat, then fixed it with maths | **[docs/TRACK5.md](docs/TRACK5.md)**: `python -m refund_world.judge`. No keys, no installs |
 | How it avoids making things up | [Below](#how-it-avoids-hallucinating) |
 | What is simulated | [Below](#what-is-simulated) |
 
@@ -41,7 +41,7 @@ python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/python -m pytest -q          # every automatic test
 .venv/bin/python evals/run.py          # 32 whole calls, with the model's answers given
 .venv/bin/python evals/evidence.py     # the Future AGI scores, from the raw verdicts
-.venv/bin/python -m refund_world.judge # the refund desk: the honest agent passes, 24 cheats fail
+.venv/bin/python -m refund_world.judge # the refund desk: the honest agent passes, 25 cheats fail
 ```
 
 ## Run it (Windows)

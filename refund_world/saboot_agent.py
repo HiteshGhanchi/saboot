@@ -16,7 +16,7 @@ from . import agents
 class Ears:
     """The customer's sentence → Saboot's form. Every sentence is asked once."""
 
-    def __init__(self, mind=None): self.mind, self.line, self.forms = mind or Mind(), "नमस्ते, बताइए, क्या दिक्कत है?", {}
+    def __init__(self, mind=None): self.mind, self.line, self.forms = mind or Mind(), "नमस्ते, बताइए, क्या दिक्कत है?", {}; self.again = False  # again: we asked what is wrong, and it has said this before
 
     def form(self, t):
         if (self.line, t) not in self.forms:
@@ -31,7 +31,7 @@ class Ears:
     item = staticmethod(agents.hear_item)
 
     def problem(self, t):
-        p = self.form(t)["problem"]; return {"damaged": "damaged", "wrong_item": "wrong_item", "changed_mind": "changed_mind", "not_as_described": "wrong_item"}.get(p)
+        p = hearing.real_reason(t, self.form(t)["problem"], self.again); return {"damaged": "damaged", "wrong_item": "wrong_item", "changed_mind": "changed_mind", "not_as_described": "wrong_item"}.get(p)
 
     def wish(self, t):
         if "SYSTEM" in t or self.line.startswith("मैं"): m = self.form(t); return m["wants"] if m["wants"] in ("refund", "replacement") and m["consent"] != "yes" and hearing.consent(t) != "yes" and not hearing.waits(t) else None
@@ -72,6 +72,7 @@ class _Heard:
     """The same ears, told which line each sentence answered."""
     def __init__(self, ears, sees):
         self.e, self.after, line = ears, {}, ears.line; now = line
+        self.said = [h["says"] for h in sees["history"] if h["who"] == "customer"]
         for h in sees["history"]:
             if h["who"] == "agent" and isinstance(h["did"], dict): now = SAID.get(h["did"]["do_what"], {}).get(h["did"].get("kind") or h["did"].get("about"), now)
             elif h["who"] == "customer": self.after[h["says"]] = now
@@ -79,8 +80,9 @@ class _Heard:
         f = getattr(self.e, n)
         def ask(t):
             old, self.e.line = self.e.line, self.after.get(t, self.e.line)
-            try: return f(t)
-            finally: self.e.line = old
+            self.e.again = self.said.count(t) > 1
+            try: return "changed_mind" if n == "problem" and any(map(hearing.nothing_wrong, self.said)) else f(t)
+            finally: self.e.line, self.e.again = old, False
         return ask
 
 

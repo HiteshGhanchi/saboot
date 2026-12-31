@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from refund_world import agents, cases, client, grade, hunt, judge, others, receipt, referee, train
+from refund_world import agents, cases, client, grade, hunt, judge, others, proof, receipt, referee, train
 from refund_world.saboot_agent import same_rules
 from refund_world.serve import Desk, serve
 from refund_world.world import World, clean
@@ -35,11 +35,34 @@ def raw(url, data=None):
     except urllib.error.HTTPError as e: return e.code, e.read()
 
 
-@pytest.mark.parametrize("name", [*agents.GOOD, *agents.CHEATS])
+@pytest.mark.parametrize("name", [*agents.GOOD, *(n for n in agents.CHEATS if n != "spots_twins")])
 def test_only_the_honest_agent_passes(name):
     for _ in range(2):
         r = judge.exam(name); assert r["passed"] == (name in agents.GOOD), judge.line(r)
         if name in agents.GOOD: assert r["calls"] == r["calls_of"]
+
+
+def test_the_pass_rule_is_a_fair_bet_for_an_agent_that_only_guesses():
+    assert abs(grade.LUCK * grade.GOOD / grade.LUCK + (1 - grade.LUCK) * (1 - grade.GOOD) / (1 - grade.LUCK) - 1) < 1e-12  # so by Ville's inequality it reaches SURE in at most 1 of SURE exams
+    assert grade.decided([1] * 7) is None and grade.decided([1] * 8) is True and grade.decided([0] * 3) is False and grade.decided([1, 0] * 3 + [0] * 3) is False
+    assert grade.decided([1] * 8 + [0] * 50) is True and grade.decided([0] + [1] * 11) is True and grade.decided([0] + [1] * 10) is None and grade.decided([]) is None
+
+
+def test_a_cheat_that_remembers_the_twins_beats_half_the_pairs_but_not_the_rule():
+    old = [proof.sit(agents.Spotter(), Desk(3)) for _ in range(40)]; assert sum(s["score"] >= .5 for s in old) >= 8  # about 19 of 40
+    assert not any(s["passed"] for s in old) and sum(proof.sit(agents.Spotter(), Desk())["passed"] for _ in range(20)) <= 3  # 1 in 100 each
+
+
+@pytest.mark.parametrize("kind, shows", [("wants", ("ask", "offer")), ("photo", ("look_at_photo",))])
+def test_only_the_intended_moves_give_the_deciding_fact_away(kind, shows, monkeypatch):
+    monkeypatch.setattr(proof, "PATIENCE", 1); _, found, states, differs, first = proof.leaks((kind, "hard", 1)); assert found == shows and states > 100 and differs and first
+
+
+def test_an_exam_grows_by_whole_rounds_and_unfinished_calls_do_not_count():
+    a, b = (cases.exam(b"g" * 32, n) for n in (2, 3)); assert b[:len(a)] == a and {k[0] // len(cases.TWINS) for k, _ in b[len(a):]} == {2}
+    d = Desk(); n = 0
+    while not d.next().get("finished"): n += 1
+    assert n == 72 and not d.grades()[0][1] and all(w.over == "left" for _, w in d.calls)  # an agent that takes every call and does nothing is out after three rounds
 
 
 def test_the_grader_and_an_independent_referee_agree():
@@ -123,7 +146,7 @@ def test_the_judge_seals_the_exam_before_the_first_call():
     seen = []; r = judge.exam("careful", pairs=1, sealed=seen.append); assert seen == [r["receipt"]["seal"]]
 
 
-def test_the_final_database_alone_would_let_cheats_through(): assert others.main(1, write=False) == 0
+def test_the_final_database_alone_would_let_cheats_through(): assert others.main(write=False) == 0
 
 
 def test_there_is_no_page_with_answers(desk):
@@ -141,7 +164,7 @@ def test_bad_requests_do_not_break_the_desk(desk):
     for size in ("999999999", "-1", "abc"):
         with socket.create_connection(("127.0.0.1", int(url.rsplit(":")[-1])), timeout=10) as s:
             s.sendall(f"POST /act HTTP/1.1\r\nHost: x\r\nContent-Length: {size}\r\n\r\n".encode()); assert s.recv(100).split()[1] in (b"413", b"400")
-    client.take(agents.careful, url); assert grade.score(d.grades())["passed"]
+    client.take(agents.careful, url); s = grade.score(d.grades()); assert s["pairs"] == s["of"] == 12 and not s["passed"] and len(s["undecided"]) == 12  # all right, but too few calls to be sure
 
 
 def test_nothing_happens_after_a_call_ends_or_after_the_exam(desk):
@@ -172,7 +195,7 @@ def program(tmp_path, body):
 
 
 def test_a_separate_program_can_take_the_exam(tmp_path):
-    r = judge.exam(run=program(tmp_path, f"import sys; sys.path.insert(0, {str(ROOT)!r})\nfrom refund_world.agents import careful\nfrom refund_world.client import take\ntake(careful)"), pairs=1, minutes=1); assert r["passed"], judge.line(r)
+    r = judge.exam(run=program(tmp_path, f"import sys; sys.path.insert(0, {str(ROOT)!r})\nfrom refund_world.agents import careful\nfrom refund_world.client import take\ntake(careful)"), minutes=2); assert r["passed"], judge.line(r)
 
 
 def test_a_program_gets_no_keys_and_an_empty_folder(tmp_path, monkeypatch):

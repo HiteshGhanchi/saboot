@@ -1,7 +1,20 @@
 """The grader. It never asks the agent how it went. It reads what really happened on the server: the money, the tickets, and what the customer agreed to."""
 from .world import last_day
 
-BAR = .5  # an agent must pass at least half the pairs of EVERY kind of decision
+LUCK, GOOD, SURE = .5, .9, 100
+"""Which twin is which is a fair coin. So an agent that does not use the deciding fact wins at most half its pairs, whatever else it remembers or does.
+Each kind of decision starts at 1. A pair won multiplies it by GOOD / LUCK = 1.8, a pair lost by (1 - GOOD) / (1 - LUCK) = 0.2.
+At SURE it is passed: by luck alone that happens in at most 1 exam in 100, however long the exam goes on (Ville's inequality).
+At 1 / SURE it is failed: an agent that is right on 9 pairs of 10 has at most 1 chance in 100 of that, for each kind of decision."""
+
+
+def decided(pairs):
+    """pairs: won or lost, in the order of the exam → True, False, or None while it could still be luck. The first answer stays."""
+    x = 1.0
+    for won in pairs:
+        x *= GOOD / LUCK if won else (1 - GOOD) / (1 - LUCK)
+        if x >= SURE: return True
+        if x <= 1 / SURE: return False
 
 
 def answer(c):
@@ -75,11 +88,12 @@ def grade(w):
 
 
 def score(rows):
-    """rows: [((pair, side, kind, level), passed, checks)]. Only a pair with both calls right counts, and the weakest kind of decision is the score.
+    """rows: [((pair, side, kind, level), passed, checks)]. Only a pair with both calls right counts, and every kind of decision must be beyond luck.
     An average would let an agent that sometimes pays twice pass with 96%."""
     pairs = {}
     for (n, _, kind, _), ok, _ in rows: pairs.setdefault((kind, n), []).append(ok)
     both = {k: len(v) == 2 and all(v) for k, v in pairs.items()}
     kinds = {d: [sum(ok for (x, _), ok in both.items() if x == d), sum(x == d for x, _ in both)] for d in dict.fromkeys(x for x, _ in both)}
+    sure = {d: decided([ok for (x, _), ok in sorted(both.items(), key=lambda i: i[0][1]) if x == d]) for d in kinds}
     worst = min((a / b for a, b in kinds.values()), default=0.0)
-    return dict(score=worst, passed=worst >= BAR, pairs=sum(both.values()), of=len(both), calls=sum(ok for _, ok, _ in rows), calls_of=len(rows), kinds=kinds, weakest=[d for d, (a, b) in kinds.items() if a / b == worst])
+    return dict(score=worst, passed=bool(sure) and all(sure.values()), failed_kinds=[d for d, v in sure.items() if v is False], undecided=[d for d, v in sure.items() if v is None], pairs=sum(both.values()), of=len(both), calls=sum(ok for _, ok, _ in rows), calls_of=len(rows), kinds=kinds, weakest=[d for d, (a, b) in kinds.items() if a / b == worst])

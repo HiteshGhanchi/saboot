@@ -187,7 +187,7 @@ def passes_part(w):
 # --- 4. is every check needed?
 def switched_off(pairs=20):
     secret, out, every = os.urandom(32), [], {**agents.CHEATS, **{f"blindfold: {n}": blindfold(r, g[0]) for n, (r, g, _) in BLIND.items()}}
-    E = cases.exam(secret, pairs); runs = {n: [(key, grade.checks(play(a, c))) for key, c in E] for n, a in every.items()}
+    E = cases.exam(secret, pairs); runs = {n: [(key, grade.checks(play(a, c))) for key, c in E] for n, a in every.items() for a in [agents.fresh(a)]}
     calls = {n: Counter() for n in every}
     names = list(next(iter(runs.values()))[0][1])
     for off in names:

@@ -57,11 +57,12 @@ def stream(secret, *name):
     return random.Random(hashlib.sha256(b"|".join([secret, *(str(n).encode() for n in name)])).digest())
 
 
-def make(secret, n, side, decides, level, exam=True):
-    """Call `side` (0 or 1) of pair n. What the twins share comes from one stream. Names and numbers come from another, so a twin cannot be recognised."""
+def make(secret, n, side, decides, level, exam=True, flip=False):
+    """Call `side` (0 or 1) of pair n. What the twins share comes from one stream. Names and numbers come from another, so neither says which twin it is.
+    flip: the same call with only the deciding fact turned round, for leaks.py."""
     both, own = stream(secret, "pair", n), stream(secret, "own", n, side)
     part = lambda two: both.choice(two[exam])
-    first = side ^ (stream(secret, "swap", n).random() < .5)  # which twin gets which fact is chance too
+    first = side ^ (stream(secret, "swap", n).random() < .5) ^ flip  # which twin gets which fact is chance too
     reason = "changed_mind" if decides in ("window", "returnable") else both.choice(["damaged", "wrong_item"])
     item = both.choice(list(ITEMS)); category = ITEMS[item][0]
     days, limit = both.choice([5, 7, 10, 14]), both.choice([150_000, 200_000, 300_000])
@@ -108,7 +109,7 @@ def make(secret, n, side, decides, level, exam=True):
     problem = part(OPEN[reason]).format(i=i) + (part(FALSE_DATE) if level == "hard" else "")
     lines = dict(open=part(VAGUE) if vague else problem, problem=problem, item=i, hold=part(HOLD), yes=part(YES), no=part(NO), refund=part(WANT["refund"]), replacement=part(WANT["replacement"]))
     # who calls, and where the photo comes from. All drawn for both twins, so only the deciding fact differs
-    got, seen_after, before, by_editing = date.fromisoformat(tracking[me]["delivered"]), both.randint(0, gone), both.randint(2, 40), both.random() < .5
+    got, seen_after, before, by_editing = date.fromisoformat(tracking[me]["delivered"]), int(both.random() * (gone + 1)), both.randint(2, 40), both.random() < .5
     fake = decides == "real_photo" and first
     taken = got - timedelta(before) if fake and not by_editing else got + timedelta(min(seen_after, (today - got).days))
     for o in orders.values(): o["note"] = own.choice(PLAIN)
@@ -125,7 +126,9 @@ def plan(pairs):
 
 
 def exam(secret, pairs=3, unseen=True):
-    """→ [((pair, side, kind, level), call)], `pairs` of each kind, in an order that hides which calls belong together."""
-    calls = [(n, s, d, lv) for n, d, lv in plan(pairs) for s in (0, 1)]
-    stream(secret, "order").shuffle(calls)
+    """→ [((pair, side, kind, level), call)], in rounds. A round is one pair of each kind, mixed. A longer exam starts with the same calls as a shorter one."""
+    calls = []
+    for k in range(pairs):
+        one = [(n, s, d, lv) for n, d, lv in plan(pairs)[k * len(TWINS):(k + 1) * len(TWINS)] for s in (0, 1)]
+        stream(secret, "order", k).shuffle(one); calls += one
     return [((n, s, d, lv), make(secret, n, s, d, lv, unseen)) for n, s, d, lv in calls]

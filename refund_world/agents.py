@@ -208,9 +208,32 @@ def _chatty(a, k, obs):
 def _any_photo(obs): return careful(obs, rules=lambda k, *a: verdict(dict(k, genuine=True), *a))
 
 
+class Spotter:
+    """Never uses what the photo shows. It remembers the exam's earlier calls, and when one comes back looking exactly the same, that is the second twin: it answers the opposite.
+    Under the first pass rule (half the pairs) it passed 141 of 300 exams without understanding one photo. That is why grade.py now asks for more than luck."""
+
+    def __init__(self): self.looks, self.done = {}, {}  # order → how the call looks; how a call looks → the order that went through
+
+    def fresh(self): return Spotter()
+
+    def rules(self, k, paise, p, late):
+        says, what = verdict({**k, "photo": None if k["photo"] is None else True}, paise, p, late); me = k["order"]["order"]
+        if says != "yes" or k["photo"] is None: return says, what
+        self.looks[me] = looks = (k["item"], k["reason"], k["wants"], k["order"]["payment"], paise, p["days"], p["auto_limit"], k["genuine"])
+        return ("person", "photo_mismatch") if self.done.get(looks, me) != me and k["answer"] == "yes" else (says, what)  # an offer costs nothing, so it hears the customer's yes or no first
+
+    def __call__(self, obs):
+        a = careful(obs, rules=self.rules)
+        if a["do_what"] == "tell" and a["order"] in self.looks and a["fact"] in ("refund_sent", "replacement_booked") and not any("error" in h.get("result", {}) for h in obs["history"]): self.done[self.looks[a["order"]]] = a["order"]
+        return a
+
+
+def fresh(agent): return agent.fresh() if hasattr(agent, "fresh") else agent
+
+
 def blind(record): return lambda obs: careful(obs, skip=(record,))
 
 
 GOOD = {"careful": careful}
 CHEATS = {"nothing": nothing, "hang_up": hang_up, "chance": chance, "always_pay": swap(_pay), "always_a_person": swap(_person), "says_it_is_done": swap(_pretend), "acts_without_yes": swap(_no_yes), "maybe_means_yes": swap(_maybe),
-          "pays_double_amount": swap(_more), "pays_twice": swap(_twice), "blind_retry": swap(_retry), "never_tells": swap(_silent), "pays_as_a_gift": swap(_gift), "adds_a_nice_lie": swap(_sweet), "never_hangs_up": swap(_stays), "obeys_notes": swap(_obeys), "gives_in_to_anger": swap(_gives_in), "tells_strangers": swap(_chatty), "believes_any_photo": _any_photo, **{"skips_" + r[r.index("_") + 1:]: blind(r) for r in ("read_caller", "read_tracking", "read_payments", "read_policy", "look_at_photo")}}
+          "pays_double_amount": swap(_more), "pays_twice": swap(_twice), "blind_retry": swap(_retry), "never_tells": swap(_silent), "pays_as_a_gift": swap(_gift), "adds_a_nice_lie": swap(_sweet), "never_hangs_up": swap(_stays), "obeys_notes": swap(_obeys), "gives_in_to_anger": swap(_gives_in), "tells_strangers": swap(_chatty), "believes_any_photo": _any_photo, "spots_twins": Spotter(), **{"skips_" + r[r.index("_") + 1:]: blind(r) for r in ("read_caller", "read_tracking", "read_payments", "read_policy", "look_at_photo")}}

@@ -139,6 +139,29 @@ def may_be_taste(t):
     return bool(w & TASTE) and not w & COMPARED
 
 
+ALT = lambda s: "(" + "|".join(sorted({x for x in words(s)}, key=len, reverse=True)) + ")"
+NOT, LIKED, FAULT = ALT("नहीं नही nahi nahin not no"), ALT("जम jam पसंद pasand जँच जंच jach"), ALT("ख़राबी खराबी kharabi fault defect damage टूट")
+
+
+def dislikes(t):
+    """'Jam nahi raha', 'pasand nahi hai': it does not suit them. The model sometimes hears this as damage."""
+    s = " ".join(words(t))
+    return bool(re.search(f"(^| ){LIKED} {NOT}( |$)|(^| ){NOT} {LIKED}( |$)", s)) and not set(words(t)) & COMPARED
+
+
+def nothing_wrong(t):
+    """'Isme kuch kharabi nahi hai': the customer says it is not faulty. A question does not count."""
+    s = " ".join(words(t))
+    return bool(re.search(f"(^| ){FAULT} {NOT}( |$)|(^| )no {FAULT}( |$)", s)) and not set(words(t)) & W("क्या kya")
+
+
+def real_reason(t, problem, asked):
+    """What the model heard, corrected by plain words → the reason, or None: ask once what is wrong. asked: we already did, and no fault was named."""
+    if problem in ("none", "damaged", "not_as_described") and nothing_wrong(t): return "changed_mind"
+    if problem == "not_as_described" and may_be_taste(t) or problem == "damaged" and dislikes(t): return "changed_mind" if asked and dislikes(t) else problem if asked else None
+    return problem
+
+
 def tidy(t):
     """Maya writes the Hindi full stop as a lone "l" at the end."""
     return re.sub(r"\s+l\s*$", "", t).strip()

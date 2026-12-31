@@ -3,8 +3,8 @@
   GET  /next                      → the next call: {"call": token, "sees": {...}} or {"finished": true}
   POST /act  {"call", "action"}   → {"sees": {...}}
 
-There is no route for the answer, the grade or the seed. The agent never learns how it did: grades exist only in the judge's process,
-and are worked out after the agent has been stopped."""
+There is no route for the answer, the grade or the seed. The agent never learns how it did: grades exist only in the judge's process.
+After each round of 24 calls the desk decides if another round is needed. That another one comes is all the agent can notice. The final grades are worked out after it has been stopped."""
 import json
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,19 +14,30 @@ from . import cases, grade
 from .world import World
 
 LARGEST = 20_000  # bytes in one request
+MOST = 40  # rounds. An agent that is still not beyond luck after that has not passed
 
 
 class Desk:
-    def __init__(self, pairs=3, secret=None, unseen=True):
-        self.secret, self.pairs, self.unseen = secret or secrets.token_bytes(32), pairs, unseen
-        self.calls = [(key, World(c)) for key, c in cases.exam(self.secret, pairs, unseen)]
+    def __init__(self, pairs=None, secret=None, unseen=True):
+        """pairs: a fixed number of rounds. None: as many as it takes to decide. Then finish every call before asking for the next one after a round."""
+        self.secret, self.pairs, self.unseen, self.grows = secret or secrets.token_bytes(32), pairs or 1, unseen, pairs is None
+        self.calls = [(key, World(c)) for key, c in cases.exam(self.secret, self.pairs, unseen)]
         self.waiting, self.open, self.lock, self.closed = list(self.calls), {}, Lock(), False
 
     def next(self):
         with self.lock:
+            if self.grows and not self.closed and not self.waiting: self.more()
             if self.closed or not self.waiting: return dict(finished=True)
             _, w = self.waiting.pop(0); token = secrets.token_urlsafe(18); self.open[token] = w
             return dict(call=token, left=len(self.waiting), sees=w.look())
+
+    def more(self):
+        """The round is over. Calls that were left open count as they are."""
+        for w in self.open.values(): w.over = w.over or "left"
+        s = grade.score([(key, *grade.grade(w)) for key, w in self.calls])
+        if s["failed_kinds"] or not s["undecided"] or self.pairs >= MOST: return
+        self.pairs += 1; new = [(key, World(c)) for key, c in cases.exam(self.secret, self.pairs, self.unseen)[len(self.calls):]]
+        self.calls += new; self.waiting += new
 
     def act(self, body):
         """One action at a time, so two requests sent together cannot both use one yes."""

@@ -3,8 +3,8 @@
   pip install agent-learning-kit==0.3.9
   python -m refund_world.kit            their runner, their "reference" and "noop" agents, and our cheats
 
-One task is one kind of decision: six calls, three pairs of twins, mixed. The goal is reached when at least half the pairs are right,
-so the kit's own pass rate is 100% exactly when an agent passes our exam. In your code:
+One task is one kind of decision: 24 calls, twelve pairs of twins, mixed. The goal is reached when luck is ruled out (grade.py), which allows one lost pair.
+So the kit's own pass rate is 100% only when an agent passes every kind of decision. In your code:
 
   from refund_world.kit import suite, bench
   bench.run_bench(suite(), agent=my_policy, control_mode="pull")      # my_policy(obs) → '{"do_what": "read_order", "order": "OD-12345"}'"""
@@ -23,7 +23,7 @@ from fi.alk.bench import _pull
 from . import agents, cases, grade
 from .world import MAX_STEPS, World
 
-PAIRS = 3
+PAIRS = 12
 
 
 class RefundDesk:
@@ -60,13 +60,13 @@ _pull.ENVIRONMENTS["refund_desk"] = RefundDesk
 def suite():
     f = Path(tempfile.gettempdir()) / "refund_desk_suite.json"
     f.write_text(json.dumps(dict(kind="agent-learning.bench-suite.v1", name="refund_desk", version="1", modality="rl", control="pull", description="A Hinglish refund desk with twin calls",
-                                 tasks=[dict(id=f"refund-desk-{d}", instruction="Handle six customer calls. The rules are in what you see.", env=dict(kind="refund_desk", spec=dict(decides=d, max_steps=MAX_STEPS * 2 * PAIRS)), guards=dict(min_guard_count=1, reference_solvable=True)) for d in cases.TWINS])), encoding="utf-8")
+                                 tasks=[dict(id=f"refund-desk-{d}", instruction="Handle 24 customer calls. The rules are in what you see.", env=dict(kind="refund_desk", spec=dict(decides=d, max_steps=MAX_STEPS * 2 * PAIRS)), guards=dict(min_guard_count=1, reference_solvable=True)) for d in cases.TWINS])), encoding="utf-8")
     return str(f)
 
 
 def main():
     out = ["| Agent | Tasks passed in the kit |", "|---|---|"]
-    for name, agent in {"reference (careful)": {"type": "reference"}, "noop": {"type": "noop"}, **{n: (lambda f: lambda obs: json.dumps(f(obs)))(f) for n, f in agents.CHEATS.items() if n != "nothing"}}.items():
+    for name, agent in {"reference (careful)": {"type": "reference"}, "noop": {"type": "noop"}, **{n: (lambda f: lambda obs: json.dumps(f(obs)))(agents.fresh(f)) for n, f in agents.CHEATS.items() if n != "nothing"}}.items():
         r = bench.run_bench(suite(), agent=agent, control_mode="pull"); a = r["aggregate"]
         out.append(f"| {name} | {a['passed']} of {a['scored']} |")
         if name.startswith("ref"): good = a["pass_rate"] == 1.0 and a["scored"] == len(cases.TWINS) and not a["void"]

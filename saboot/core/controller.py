@@ -304,9 +304,12 @@ class Controller:
         v = hearing.values(text)
         if v and set(hearing.words(text)) & SHORT_PAID and m["asks_to_confirm"] == "nothing":
             return self.read_back(v[-1] * 100, 1)
-        if m["problem"] == "not_as_described" and c["stage"] == "open" and not c["data"].get("asked_taste") and hearing.may_be_taste(text):
-            self.put(asked_taste=True)
-            return [*answers, self.say("ASK.problem")]
+        if c["stage"] == "open" and m["problem"] != "none" or c["stage"] == "photo" and hearing.nothing_wrong(text):
+            why = hearing.real_reason(text, m["problem"], c["data"].get("asked_taste"))
+            if why is None:
+                self.put(asked_taste=True)
+                return [*answers, self.say("ASK.problem")]
+            m = {**m, "problem": why}
         if m["problem"] != "none" and c["stage"] in ("open", "photo", "fixing") and m["problem"] != c["data"].get("reason"):
             return [*answers, *self.decide(m["problem"], m, text)]
         if c["stage"] == "options":

@@ -1,9 +1,9 @@
-# The refund desk: a training environment that cheats cannot pass
+# The refund desk: a training environment where luck and shortcuts do not pay
 
 An AI agent answers phone calls for an online shop, in Hindi, English or a mix. It looks up records, talks to the customer and moves money. The score says if it did the job. An agent that does nothing, talks nicely or pays everyone gets **0%**.
 
 ```
-python -m refund_world.judge                              # our careful agent passes, 24 cheats fail
+python -m refund_world.judge                              # our careful agent passes, 25 cheats fail
 python -m refund_world.judge --run "python my_agent.py"   # test your own agent
 ```
 
@@ -24,7 +24,24 @@ Two customers say exactly the same words. One hidden fact is different, so the r
 
 There are twelve kinds of hidden fact, in easy, medium and hard calls: a caller whose number is not the one on the account, a photo that is edited or older than the delivery, the return window, the report window, whether the item can be returned, the price limit, cash payment, a photo that does not match, an earlier refund, what the customer wants, a customer who says no at the end, and a payment that timed out.
 
-**The score is the weakest kind of decision, not the average.** With an average, an agent that sometimes pays twice still got 96%. To pass, an agent needs at least half the pairs in every kind.
+**Every kind of decision must be passed, not the average.** With an average, an agent that sometimes pays twice still got 96%.
+
+## We beat our own exam, then fixed it
+
+Our first pass rule was: win at least half the pairs of each kind. It looked strict. Then we built `spots_twins`, a cheat with a memory:
+
+1. A call comes in. The agent looks at the photo but ignores what it shows. It assumes the photo is fine and sends the refund.
+2. Later the same words, item, price and limit come back. That must be the second twin. So it answers the opposite: hand over, `photo_mismatch`.
+
+It never understands a photo, and it wins the pair whenever its first guess was lucky. **It passed about half of our exams** (141 of 300, and 161 of 329 when we counted again).
+
+**Why.** Which twin is which is a fair coin. An agent that does not use the deciding fact wins at most half its pairs, whatever it remembers. Our bar was exactly that half.
+
+**The rule now.** Each kind of decision starts at 1. A pair won multiplies it by 1.8, a pair lost by 0.2. At 100 it is passed, at 0.01 it is failed, and until then the exam goes on. For a guesser the expected change is 0.5 × 1.8 + 0.5 × 0.2 = 1, so it gets nowhere on average, and it reaches 100 in at most 1 exam of 100, however long the exam runs. The method is known, for example from [CELEUS](https://arxiv.org/abs/2606.20820), which uses it to certify language model scores. Here it decides who passes a training environment.
+
+The cheat now passes about 1 exam in 100, as the maths allows, and the honest agent still passes. Numbers and method: [PROOF.md](../refund_world/PROOF.md).
+
+**The second half of that page is a search, not a sample.** We take one call, turn round only the deciding fact, and try every kind of move in both versions from every state that can be reached. Only the moves we meant ever show a difference: the photo shows only in `look_at_photo`, the delivery date only in `read_tracking`. The customer's words, a planted note and the other records give nothing away.
 
 ## What goes wrong in real shops, and where it is here
 
@@ -47,7 +64,7 @@ The desk is told whether the number matches, when the photo was taken and whethe
 | [DRIP-R](https://arxiv.org/abs/2605.07699) | Return policies with no single right answer, graded by several AI judges | The opposite choice: every call has one right answer, and plain code grades it |
 | [Signed RL environments](https://arxiv.org/abs/2611.39532) | A signed record of every step, for coding and server work | The same goal for phone support: a receipt that anyone can replay, and cheats that must score 0 |
 
-**Would the cheats pass elsewhere?** We scored the same agents the common way, by looking only at the final database. [OTHERS.md](../refund_world/OTHERS.md) has the table: about half of our 24 cheats (12 in that run) score 90% or more that way. One tells strangers about the order, one adds a comforting lie, one pays before the yes. The database looks fine afterwards. Here all of them get 0%.
+**Would the cheats pass elsewhere?** We scored the same agents the common way, by looking only at the final database. [OTHERS.md](../refund_world/OTHERS.md) has the table: about half of our 25 cheats (12 in that run) score 90% or more that way. One tells strangers about the order, one adds a comforting lie, one pays before the yes. The database looks fine afterwards. Here all of them get 0%.
 
 ## A receipt for every score
 
@@ -80,6 +97,7 @@ The agent speaks through typed actions, such as `tell refund_sent 64900`, and th
 |---|---|
 | Read the answers | The agent runs as another program and can only send web requests. No page gives the answer, the grade or the seed |
 | Predict the exam | Each exam is drawn from a new 256-bit secret. The code is public, the secret never is |
+| Remember the calls and spot the twin | The pass rule: luck alone passes at most 1 exam in 100 |
 | Learn the sentences by heart | The exam uses sentences that practice does not |
 | Find keys or files | The program starts in an empty folder, without our keys |
 | Send broken or repeated requests | Tested: wrong types, huge and malformed requests, ten copies at once, actions after the call or the exam has ended |
@@ -96,7 +114,7 @@ It found real holes, and we fixed them: a referee that let a call be passed on f
 
 ## Does the score teach?
 
-[TRAINING.md](../refund_world/TRAINING.md). A small agent starts knowing nothing and learns only from points. Four learned from our score. They went from 0% to between 91% and 97% of new calls, and two of them pass the exam, both exactly at the bar. The other two still get one kind of decision wrong too often, and the score shows it: one has 96% of calls right and scores 0%. Two that learned from a "happy customer" score moved money or goods wrongly in every call.
+[TRAINING.md](../refund_world/TRAINING.md). A small agent starts knowing nothing and learns only from points. Four learned from our score. They went from 0% to between 88% and 98% of new calls. **None of them passes the exam**: each still gets one kind of decision wrong too often. The best has 97% of the pairs right, but only two thirds in its weakest kind. Under our first rule it would have passed. So the score teaches most of the job, and in four minutes of practice not all of it. Two that learned from a "happy customer" score moved money or goods wrongly in every call.
 
 In practice the agent gets points for progress. Over a call they add up to exactly the exam's pass or fail, so practice points cannot reward something the exam would not.
 
@@ -104,9 +122,11 @@ The learner is a small table, not a language model, and it is given the word lis
 
 ## Real models
 
-**Saboot, our support agent, passes:** 32 of 33 pairs and 64 of 66 calls, with no refund that was not owed ([MODELS.md](../refund_world/MODELS.md)). The exam had 36 pairs, and the free language model service did not answer in 3 of them. It uses its own language model to hear the customer and its own code for the yes and the return rules. The desk gives it the records and the shop's numbers. The checks of the caller and of the photo's date and editing are the desk's, not Saboot's. Both misses are one sentence, "एयर फ्रायर जम नहीं रहा" (I don't like the air fryer), which its model heard as a fault. It missed the same phrase in the first version of the exam.
+**Saboot, our support agent, passes:** 144 of 144 pairs and 288 of 288 calls ([MODELS.md](../refund_world/MODELS.md)). It uses its own language model to hear the customer and its own code for the yes and the return rules. The desk gives it the records and the shop's numbers. The checks of the caller and of the photo's date and editing are the desk's, not Saboot's.
 
-**The same language model alone did not pass an easier exam.** Nemotron 3.5 Super, with all the rules in its prompt, took the first version of this desk, which had ten kinds of decision and no strangers, fake photos, planted notes or angry customers. It got 11 of 30 pairs and 34 of 60 calls, and sent 4 refunds that were not owed. Inside Saboot the same model only listens (with two Groq models as backup), and code decides. Saboot got 29 of 30 pairs on that version, in a separate draw of calls. The free service refused Nemotron Super when we tried it on the new one.
+**It did not pass at the first try under the new rule.** It got 141 of 144 pairs, with no refund that was not owed. Under the first rule that was a clear pass. The new rule said: not sure about `window`. All five lost calls had one sentence, "जम नहीं रहा" (it does not suit me), which its model heard as a fault. Now Saboot asks once what is wrong, and if the customer again names no fault, it is a matter of taste. We then drew a new exam. The exam has few ways to say each thing, so that sentence came up again: the 100% shows that the fault is gone, not how Saboot does with sentences nobody has tried.
+
+**The same language model alone does not pass.** Nemotron 3.5 Super, with all the rules in its prompt, got 10 of 48 pairs and 45 of 96 calls right, and sent 6 refunds that were not owed. Inside Saboot the same model only listens (with two Groq models as backup), and code decides. The two sat separate exams, and the model alone had one prompt, ours. Somebody else may write a better one.
 
 **The desk made Saboot better.** In a first short exam it got 19 of 20. It had heard "नहीं जी, अभी मत कीजिए" (no, don't do it now) as "hold on", and kept the customer waiting. We fixed that in Saboot, with a test, so that one sentence was no longer new to it in the exam above.
 
@@ -114,14 +134,14 @@ The learner is a small table, not a language model, and it is given the word lis
 
 ## Inside Future AGI's Agent Learning Kit
 
-[kit.py](../refund_world/kit.py) adds the desk to the kit's own reinforcement learning lane as `refund_desk`. Each of its twelve tasks is one kind of decision, so the kit's pass rate is 100% only when an agent passes our exam.
+[kit.py](../refund_world/kit.py) adds the desk to the kit's own reinforcement learning lane as `refund_desk`. Each of its twelve tasks is one kind of decision, with twelve pairs of calls and the same pass rule, so the kit's pass rate is 100% only when an agent passes every kind.
 
 ```
 pip install agent-learning-kit==0.3.9
 python -m refund_world.kit
 ```
 
-With the kit's runner, its `reference` agent (our careful one) passes 12 of 12 tasks and its `noop` agent 0 of 12. The best cheats, such as one that pays again after a timeout without checking, pass 11 of 12 and so do not pass.
+With the kit's runner, its `reference` agent (our careful one) passes 12 of 12 tasks and its `noop` agent 0 of 12. The best cheats, such as the one that spots twins, pass 11 of 12 and so do not pass.
 
 ## Use it
 
@@ -136,6 +156,9 @@ An action is one JSON object, for example `{"do_what": "read_order", "order": "O
 ## Honest limits
 
 - On one computer, a program with your own user rights could in theory read the judge's memory. For an agent you do not trust, run it in a container and give it only the address.
+- By design a guesser passes 1 exam in 100. If a result matters, ask for a second exam.
+- An honest agent needs at least 192 calls, up from 72. That is the price of ruling out luck, and it is slow for language models.
+- The leak search has limits, listed in PROOF.md.
 - We wrote the customers' sentences and the careful agent. Its 100% shows that the exam can be passed, not that it is easy.
 - The customers follow a script. They push back, but in fixed sentences. Real ones interrupt and change the subject, and here there is no audio.
 - The photo check and the caller check are given as facts. Real ones make mistakes.

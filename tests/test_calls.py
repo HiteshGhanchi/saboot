@@ -237,6 +237,17 @@ def test_taste_is_not_a_defect():
     c.say("lamp अच्छा नहीं लग रहा, लौटाना है", **m); assert c.last == ["ASK.problem"]
     c.say("बस पसंद नहीं आया", intent="answer_to_agent", problem="changed_mind"); assert c.last == ["CHECKING", "RULE.refuse"]
     c = Call("SB-10460"); c.say("फ़ोटो में बड़ा दिख रहा था, ये छोटा है", **m); assert "RULE.too_late" in c.last and "HANDOVER" in c.last
+    for heard in ("not_as_described", "damaged"):  # it says the same again: asked twice and no fault named, so it is taste
+        c = Call("SB-10460"); c.say("lamp जम नहीं रहा, return करवा दो", intent="new_problem", problem=heard); assert c.last == ["ASK.problem"]
+        c.say("lamp जम नहीं रहा, return करवा दो", intent="new_problem", problem=heard); assert c.last == ["CHECKING", "RULE.refuse"], heard
+
+
+def test_a_customer_who_says_nothing_is_wrong_is_not_asked_for_a_photo_again():
+    c = Call(); c.say("केटल वापस करनी है", intent="new_problem", problem="damaged"); assert c.last[-1] == "ASK.photo"
+    c.say("फ़ोटो किस लिए? सामान में कुछ ख़राबी नहीं है।"); assert "ASK.photo" not in c.last and c.c.case["data"]["reason"] == "changed_mind"
+    from saboot.core import hearing as h
+    assert h.nothing_wrong("isme koi kharabi nahi hai") and not h.nothing_wrong("इसमें ख़राबी है") and not h.nothing_wrong("क्या इसमें ख़राबी नहीं है") and not h.nothing_wrong("कोई problem नहीं")
+    assert h.dislikes("घड़ी जम नहीं रहा") and h.dislikes("mujhe pasand nahi hai") and not h.dislikes("भाई केटल टूटा है, गर्म नहीं होता") and not h.dislikes("photo में पसंद आया, असली वैसा नहीं")
 
 
 def test_otp_and_card_numbers_are_refused_and_never_kept():
