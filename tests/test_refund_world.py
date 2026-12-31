@@ -210,3 +210,14 @@ def test_a_program_that_never_stops_is_stopped_and_fails(tmp_path):
 
 def test_the_agent_that_only_reads_the_customer_gets_no_pair():
     for name, d, calls, of, pairs, n in hunt.blind(2): assert pairs == 0, (name, d)
+
+
+def test_new_sentences_are_locked_and_saboot_had_no_hand_in_them():
+    from refund_world import new_words as w
+    from saboot.agent.mind import MODELS, NVIDIA
+    a, b = ({x["says"] for x in w.half(h)} for h in "ab"); assert len(a) == 227 and len(b) == 224 and not a & b
+    assert not {*w.HOST, *(x["by"] for x in w.half("a"))} & {NVIDIA, *MODELS.values()}
+    ours = {w.key(s) for pair in (*cases.OPEN.values(), cases.YES, cases.NO, cases.HOLD) for part in pair for s in part}; assert not ours & {w.key(s) for s in a | b}
+    for h in "ab":
+        for n in ("first", "fixed"):
+            r = json.loads((w.RUNS / f"words_{h}_{n}.json").read_text(encoding="utf-8")); assert r["right"] == sum(x["means"] == x["heard"] for x in r["sentences"]) and r["false_yes"] == 0
