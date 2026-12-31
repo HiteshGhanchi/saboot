@@ -112,7 +112,7 @@ def test_silence_is_noticed_and_the_call_ends(w, monkeypatch):
     with w.websocket_connect(f"/ws/{i}?token={t}") as ws:
         until(ws); ws.send_bytes(b"\0" * 1024)
         said = [next(m["text"] for m in until(ws) if m["type"] == "say") for _ in range(3)]
-        assert "सुन रहे हैं" in said[0] and "बंद कर रही हूँ" in said[2]
+        assert "सुन रहे हैं" in said[0] and "बंद कर रहा हूँ" in said[2]
         with pytest.raises(WebSocketDisconnect) as e: ws.receive_json()
         assert e.value.code == 4000
     assert A.demo.case(i).case["stage"] == "open"

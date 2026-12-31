@@ -1,4 +1,6 @@
-"""Hearing and speaking. Maya (open, on our GPU) listens, Deepgram is the second listener and the fallback, Indic Tiny TTS speaks."""
+"""Hearing and speaking. Maya (open, on our GPU) listens, Deepgram is the second listener and the fallback.
+
+Shubham from AssemblyAI speaks. Without a key, or when it does not answer in time, the open Indic Tiny TTS speaks instead."""
 import asyncio
 import base64
 import io
@@ -8,6 +10,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import wave
 from collections import OrderedDict
 from concurrent.futures import Future
@@ -38,6 +41,10 @@ class Speaker:
         from indic_tiny_tts.export.onnx_infer import TinyTTSOnnx
         self.t = TinyTTSOnnx.from_pretrained(str(MODELS / "tiny-tts"), threads=THREADS)
         self.made, self.lock = OrderedDict(), threading.Lock()
+        key = secret("ASSEMBLYAI_API_KEY") if os.environ.get("SABOOT_SPEAKER", "shubham") == "shubham" else None
+        self.http = httpx.Client(timeout=4.0, headers={"Authorization": key}) if key else None
+        self.rest = 0.0  # after a failure the open voice speaks for a minute, so callers do not wait again and again
+        self._tiny("एक सेकंड।")
         self.say("एक सेकंड।")
 
     def say(self, text):
@@ -60,7 +67,20 @@ class Speaker:
         return f.result()
 
     def _say(self, text):
-        a = np.asarray(self.t.synthesize(text, voice="female"), np.float32)
+        if self.http and time.monotonic() > self.rest:
+            try:
+                r = self.http.post("https://tts.us.assemblyai.com/v1/speech", json=dict(text=text, voice_id="aai-shubham", language="hindi", container="wav", sample_rate=24000, stream=False))
+                r.raise_for_status()
+                with wave.open(io.BytesIO(r.content)) as w:
+                    if w.getnframes():
+                        return r.content
+            except (httpx.HTTPError, wave.Error, EOFError):
+                pass
+            self.rest = time.monotonic() + 60
+        return self._tiny(text)
+
+    def _tiny(self, text):
+        a = np.asarray(self.t.synthesize(text, voice="male"), np.float32)
         return wav((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes(), self.t.sample_rate)
 
 

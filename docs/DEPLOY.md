@@ -11,11 +11,12 @@ The hackathon does not ask for a hosted link. It asks for a public repo, setup s
 | Listening | Maya, open model on our card | Deepgram nova-3 |
 | Meaning kept on 116 test clips | 108 | **113** |
 | Checking a one-word "haan" | Deepgram, a different company's model | Deepgram's mixed-language mode, less independent |
-| Speaking, turn-taking | open models on the processor | the same |
+| Speaking | AssemblyAI's Shubham voice. The open Indic Tiny TTS on the processor takes over when it does not answer within 4 seconds | the same |
+| Turn-taking | open model on the processor | the same |
 | Data | one demo shop | a private demo shop per visitor, in memory |
-| Good for | the video, and "the voice runs on open models" | a link anyone can open |
+| Good for | the video, and listening on an open model | a link anyone can open |
 
-Same code. `SABOOT_LISTENER=deepgram` is the switch.
+Same code. `SABOOT_LISTENER=deepgram` is the switch. `SABOOT_SPEAKER=tiny` keeps the voice on your own processor too: with the hosted voice, Saboot's own sentences, with the item, dates and amounts, go to AssemblyAI.
 
 ## Before you share a link
 

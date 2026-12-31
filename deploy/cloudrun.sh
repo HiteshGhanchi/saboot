@@ -14,7 +14,7 @@ ACCOUNT="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')-
 gcloud projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$ACCOUNT" --role roles/run.builder --condition None --quiet >/dev/null
 
 SECRETS=""
-for NAME in DEEPGRAM_API_KEY GROQ_API_KEY NVIDIA_API_KEY FI_API_KEY FI_SECRET_KEY; do
+for NAME in DEEPGRAM_API_KEY ASSEMBLYAI_API_KEY GROQ_API_KEY NVIDIA_API_KEY FI_API_KEY FI_SECRET_KEY; do
   if ! gcloud secrets describe "$NAME" >/dev/null 2>&1; then
     read -rsp "$NAME (nothing shows while you paste; Enter alone skips it): " VALUE; echo
     VALUE=$(printf %s "$VALUE" | tr -d '[:space:]')

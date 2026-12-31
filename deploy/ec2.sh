@@ -5,7 +5,7 @@
 #   bash deploy/ec2.sh delete     removes everything this script made, so it stops costing money
 set -euo pipefail
 export AWS_DEFAULT_REGION=${REGION:-ap-south-1} AWS_PAGER=""
-KEYS="DEEPGRAM_API_KEY GROQ_API_KEY NVIDIA_API_KEY FI_API_KEY FI_SECRET_KEY"
+KEYS="DEEPGRAM_API_KEY ASSEMBLYAI_API_KEY GROQ_API_KEY NVIDIA_API_KEY FI_API_KEY FI_SECRET_KEY"
 N=saboot
 TAG="Key=app,Value=$N"
 export MSYS_NO_PATHCONV=1  # Git Bash on Windows would rewrite names that start with /
