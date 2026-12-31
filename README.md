@@ -4,9 +4,9 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 
 **The language model never writes a sentence the customer hears.** It fills in a small form about what the customer said. Plain code decides what happens, and every claim must point to a record.
 
-**Future AGI Hacks, track 4: customer support.** The problem: support agents, human and AI, promise refunds and dates that nobody can prove later. Saboot (Hindi for "proof") only states what a record backs, and gives the customer that record.
+**Built for Future AGI Hacks.** The problem: support agents, human and AI, promise refunds and dates that nobody can prove later. Saboot (Hindi for "proof") only states what a record backs, and gives the customer that record.
 
-**Stack:** Python, FastAPI and SQLite. Open models for listening (Maya), turn-taking (Smart Turn) and voice (Indic Tiny TTS). Nemotron 3.5 Super 120B on NVIDIA's free test service to understand the customer, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram as second listener. Future AGI for traces, evals, and the check on everything Saboot is taught.
+**Stack:** Python, FastAPI and SQLite. Open models for listening (Maya) and turn-taking (Smart Turn). Shubham from AssemblyAI is the voice, and the open Indic Tiny TTS takes over when it does not answer. Nemotron 3.5 Super 120B on NVIDIA's free test service to understand the customer, with gpt-oss-120b and Qwen3.8 27B on Groq as backup. Deepgram as second listener. Future AGI for traces, evals, and the check on everything Saboot is taught.
 
 ## For judges
 
@@ -17,16 +17,16 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 | How it holds up against pushy callers | [evals/CALLERS.md](evals/CALLERS.md): ten customers played by a language model, three calls each. 29 of 30 ended as they should. `python evals/callers.py check` judges them again |
 | What the evals caught | [evals/BEFORE_AFTER.md](evals/BEFORE_AFTER.md): 16 failed verdicts on earlier versions, 11 of them pass today |
 | One call through every step | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| **Our training environment** for support agents. We beat our own exam with a cheat, then fixed it with maths | **[docs/TRACK5.md](docs/TRACK5.md)**: `python -m refund_world.judge`. No keys, no installs |
+| **Our training environment** for support agents. Two jobs: refunds and warranty repairs. We beat our own exam with a cheat, then fixed it with maths | **[docs/TRACK5.md](docs/TRACK5.md)**, or [watch it and try it in your browser](https://hiteshghanchi.github.io/saboot/exam/). `python -m refund_world.judge`: no keys, no installs |
 | How it avoids making things up | [Below](#how-it-avoids-hallucinating) |
 | **What it does when a yes is not clear** | [Below](#feature-it-never-guesses-a-yes) |
 | What is simulated | [Below](#what-is-simulated) |
 
 Everything here was built after 15 December 2026. For the hackathon: [docs/SUBMISSION.md](docs/SUBMISSION.md). What is left to do: [docs/TODO.md](docs/TODO.md).
 
-[![Moments from the demo video. Click to watch it with sound.](docs/images/video.webp)](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)
+[![Moments from the demo video. Click to watch it with sound.](docs/images/story.webp)](https://youtu.be/HVOVfQXN9lg)
 
-**[▶ Watch the video with sound, 3 min](https://hiteshghanchi.github.io/saboot/video/saboot-story.mp4)** or [one call uncut, 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4).
+**[▶ Watch the video with sound, under 3 min](https://youtu.be/HVOVfQXN9lg)** or [one call uncut, 57 s](https://hiteshghanchi.github.io/saboot/video/saboot-call-uncut.mp4).
 
 **Talk to it:** https://saboot.3-111-115-131.sslip.io/shop. Pick an order, press **Call support**, allow the microphone and speak in Hinglish. Each visitor gets their own demo shop. It runs on one small AWS server for the hackathon.
 
@@ -55,7 +55,7 @@ You need Python 3.12 or newer, a [Groq](https://console.groq.com/keys) key and, 
    python -m venv .venv
    .venv\Scripts\pip install -e .[dev]
    ```
-2. Set your keys for this window. Use `$env:DEEPGRAM_API_KEY` the same way.
+2. Set your keys for this window. Use `$env:DEEPGRAM_API_KEY` and `$env:ASSEMBLYAI_API_KEY` the same way. Without the last one, the open voice speaks. `$env:SABOOT_SPEAKER = "tiny"` always uses the open voice.
 
    ```powershell
    $env:GROQ_API_KEY = Read-Host "Groq key"
@@ -93,7 +93,7 @@ One real call followed through every step, with its database rows: **[docs/ARCHI
 
 ## How it checks an order
 
-Ask to return the jeans and Saboot says "एक मिनट, मैं आपका ऑर्डर और हमारी पॉलिसी चेक करके बताती हूँ". Then it compares, in code and on screen:
+Ask to return the jeans and Saboot says "एक मिनट, मैं आपका ऑर्डर और हमारी पॉलिसी चेक करके बताता हूँ". Then it compares, in code and on screen:
 
 | Check | Jeans, Rohan | Sneakers, Meera |
 |---|---|---|
@@ -192,9 +192,9 @@ Before money or goods move, two separate checks must both hear a clear yes: the 
 
 | Who | What is said or done |
 |---|---|
-| Saboot | "मैं ₹1,499 आपके उसी UPI पर भेजूँगी… भेज दूँ?" |
+| Saboot | "मैं ₹1,499 आपके उसी UPI पर भेजूँगा… भेज दूँ?" |
 | Caller | "मेरी तरफ़ से हरी झंडी" (means yes, but the code does not know these words) |
-| Saboot | "मुझे साफ़ हाँ नहीं मिली, इसलिए दोबारा पूछ रही हूँ। चाहें तो सवाल के बाद हाँ के लिए फ़ोन पर एक दबाइए, और नहीं के लिए दो।" Then the question again |
+| Saboot | "मुझे साफ़ हाँ नहीं मिली, इसलिए दोबारा पूछ रहा हूँ। चाहें तो सवाल के बाद हाँ के लिए फ़ोन पर एक दबाइए, और नहीं के लिए दो।" Then the question again |
 | Caller | presses **1**, and the consent is saved as `keypad, pressed 1` |
 
 The button counts only after the question has been played to its end. We tried this with yeses, noes and "let me think" in words Saboot had never met, on the real call code. Every caller who meant yes got what they agreed to. In 216 calls from people who meant no or wait, nothing was sent: [evals/KEYS.md](evals/KEYS.md).
@@ -209,4 +209,4 @@ The shop, orders, courier and payment gateway. No real money moves. There is no 
 
 ## Credits
 
-Maya Transcribe (Apache 2.0), Indic Tiny TTS (weights CC-BY-4.0, code MIT), Smart Turn, llama.cpp, Nemotron 3.5 Super 120B, gpt-oss-120b and Qwen3.8 27B.
+Maya Transcribe (Apache 2.0), Indic Tiny TTS (weights CC-BY-4.0, code MIT), Smart Turn, llama.cpp, AssemblyAI's Shubham voice, Nemotron 3.5 Super 120B, gpt-oss-120b and Qwen3.8 27B.

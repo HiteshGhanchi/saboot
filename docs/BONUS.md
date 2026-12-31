@@ -14,7 +14,7 @@ Future AGI is not only used for testing here. It also decides what Saboot may be
 
 ## 1. A trace of one full run, step by step
 
-The jeans call from the video. `check_policy` holds the order, both dates, the last day and the result:
+The jeans call from the uncut video. `check_policy` holds the order, both dates, the last day and the result:
 
 ![The policy check inside the trace](images/trace-policy.jpg)
 

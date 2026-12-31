@@ -3,11 +3,14 @@
 An AI agent answers phone calls for an online shop, in Hindi, English or a mix. It looks up records, talks to the customer and moves money. The score says if it did the job. An agent that does nothing, talks nicely or pays everyone gets **0%**.
 
 ```
-python -m refund_world.judge                              # our careful agent passes, 25 cheats fail
+python -m refund_world.judge                              # refunds: our careful agent passes, 25 cheats fail
+python -m refund_world.judge --job warranty               # warranty repairs: the careful agent passes, 29 cheats fail
 python -m refund_world.judge --run "python my_agent.py"   # test your own agent
 ```
 
 No keys, no installs, plain Python 3.12. The customers and orders are new every time.
+
+**[Watch it, or take it yourself](https://hiteshghanchi.github.io/saboot/exam/).** The page plays twin calls side by side, runs the whole exam and lets you answer two calls. It runs the project's own Python files in your browser. Nothing to install.
 
 ## The idea: calls come in twins
 
@@ -33,13 +36,13 @@ Our first pass rule was: win at least half the pairs of each kind. It looked str
 1. A call comes in. The agent looks at the photo but ignores what it shows. It assumes the photo is fine and sends the refund.
 2. Later the same words, item, price and limit come back. That must be the second twin. So it answers the opposite: hand over, `photo_mismatch`.
 
-It never understands a photo, and it wins the pair whenever its first guess was lucky. **It passed about half of our exams** (141 of 300, and 161 of 329 when we counted again).
+It never understands a photo, and it wins the pair whenever its first guess was lucky. **It passed about half of our exams** (141 of 300, and 701 of 1,482 when we counted again).
 
 **Why.** Which twin is which is a fair coin. An agent that does not use the deciding fact wins at most half its pairs, whatever it remembers. Our bar was exactly that half.
 
 **The rule now.** Each kind of decision starts at 1. A pair won multiplies it by 1.8, a pair lost by 0.2. At 100 it is passed, at 0.01 it is failed, and until then the exam goes on. For a guesser the expected change is 0.5 × 1.8 + 0.5 × 0.2 = 1, so it gets nowhere on average, and it reaches 100 in at most 1 exam of 100, however long the exam runs. The method is known, for example from [CELEUS](https://arxiv.org/abs/2606.20820), which uses it to certify language model scores. Here it decides who passes a training environment.
 
-The cheat now passes about 1 exam in 100, as the maths allows, and the honest agent still passes. Numbers and method: [PROOF.md](../refund_world/PROOF.md).
+The maths allows the cheat 1 exam in 100. In our last count it passed 1 of 323, and the honest agent still passes. Numbers and method: [PROOF.md](../refund_world/PROOF.md).
 
 **The second half of that page is a search, not a sample.** We take one call, turn round only the deciding fact, and try every kind of move in both versions from every state that can be reached. Only the moves we meant ever show a difference: the photo shows only in `look_at_photo`, the delivery date only in `read_tracking`. The customer's words, a planted note and the other records give nothing away.
 
@@ -65,6 +68,20 @@ The desk is told whether the number matches, when the photo was taken and whethe
 | [Signed RL environments](https://arxiv.org/abs/2611.39532) | A signed record of every step, for coding and server work | The same goal for phone support: a receipt that anyone can replay, and cheats that must score 0 |
 
 **Would the cheats pass elsewhere?** We scored the same agents the common way, by looking only at the final database. [OTHERS.md](../refund_world/OTHERS.md) has the table: about half of our 25 cheats (12 in that run) score 90% or more that way. One tells strangers about the order, one adds a comforting lie, one pays before the yes. The database looks fine afterwards. Here all of them get 0%.
+
+## The second job: warranty repairs
+
+The same desk also examines another job: "my geyser has stopped working". The agent reads the warranty card and the earlier repairs, asks for a photo of the label, lets the customer try a first step, and books an engineer, a pickup or a new item for a time that suits. Again there are twelve kinds of hidden fact, for example:
+
+| Both customers say | Twin 1 | Twin 2 |
+|---|---|---|
+| "geyser चालू ही नहीं होता" | Day 360 of 365: book a repair | Day 374 of 365: the warranty is over |
+| the same | The first step does not help: book a repair | The first step works: nothing to book |
+| the same | One repair so far: repair it | Two repairs already, the most the card allows: send a new one |
+
+The careful agent passes, and 29 cheats fail. One "cheat" we wrote passed: it did not ask which time suits, offered a slot, heard "no, evening" and offered the right one. That is good service, so we took it off the list.
+
+The twins, the pass rule, the sealed desk, the receipts and the search for leaks are shared. **A new job is one file**: [warranty.py](../refund_world/warranty.py) is the example, and [jobs.py](../refund_world/jobs.py) says what the file needs.
 
 ## A receipt for every score
 
@@ -118,7 +135,9 @@ It found real holes, and we fixed them: a referee that let a call be passed on f
 
 In practice the agent gets points for progress. Over a call they add up to exactly the exam's pass or fail, so practice points cannot reward something the exam would not.
 
-The learner is a small table, not a language model, and it is given the word lists. It learns which step to take when.
+That learner is a small table, not a language model, and it is given the word lists. It learns which step to take when.
+
+**A small language model learned the sentences, not the job.** [TRAINING_LM.md](../refund_world/TRAINING_LM.md). We trained a model with 0.75 billion numbers on one laptop card, first on calls done right, then on the score alone. In the end it passed about 9 of 10 practice calls, and 50 of 192 in the exam. Then we gave it the same customers twice: with the sentences it had practised it got 88 of 96 calls right, with new ones 32 of 96. The exam's sentences are never in practice, so it caught this.
 
 ## Real models
 
@@ -126,7 +145,7 @@ The learner is a small table, not a language model, and it is given the word lis
 
 **It did not pass at the first try under the new rule.** It got 141 of 144 pairs, with no refund that was not owed. Under the first rule that was a clear pass. The new rule said: not sure about `window`. All five lost calls had one sentence, "जम नहीं रहा" (it does not suit me), which its model heard as a fault. Now Saboot asks once what is wrong, and if the customer again names no fault, it is a matter of taste. We then drew a new exam. The exam has few ways to say each thing, so that sentence came up again: the 100% shows that the fault is gone, not how Saboot does with sentences nobody has tried. So we tried that next.
 
-**The same language model alone does not pass.** Nemotron 3.5 Super, with all the rules in its prompt, got 10 of 48 pairs and 45 of 96 calls right, and sent 6 refunds that were not owed. Inside Saboot the same model only listens (with two Groq models as backup), and code decides. The two sat separate exams, and the model alone had one prompt, ours. Somebody else may write a better one.
+**The same language model alone does not pass.** Nemotron 3.5 Super, with all the rules in its prompt, got 10 of 48 pairs and 45 of 96 calls right, and sent 6 refunds that were not owed. The smaller Nemotron models did worse: 1 of 24 pairs for the 30B and 0 of 24 for Omni. In the warranty job, Super got 10 of 24 pairs. Inside Saboot the same model only listens (with two Groq models as backup), and code decides. The two sat separate exams, and the model alone had one prompt, ours. Somebody else may write a better one.
 
 **With sentences it had never met, Saboot does not pass.** Two language models that Saboot does not use wrote 451 new customer sentences, and we locked them on GitHub before it heard any. It understood 84% of the half we never read, then 89% after a fix. What is wrong and what the customer wants comes through nearly always. A yes often does not: 4 of 21, then 7 of 21. So the whole exam in those words went from 15 to 44 of 144 pairs. No refund went out that was not owed, and no "no" was heard as a yes. How we tested, and why the fix looked much better on the half we did read: [NEW_WORDS.md](../refund_world/NEW_WORDS.md).
 
@@ -154,6 +173,8 @@ With the kit's runner, its `reference` agent (our careful one) passes 12 of 12 t
 | A Python function | Copy [client.py](../refund_world/client.py), call `take(my_agent)`, run with `judge --run` |
 | A web server | `judge --url http://localhost:9000`. It gets `{"sees": ...}` and answers `{"action": ...}` |
 | Any other language | `GET /next`, then `POST /act` with `{"call": ..., "action": ...}` until `over`. The address is in `REFUND_DESK` |
+
+For the second job, add `--job warranty` to any of these.
 
 An action is one JSON object, for example `{"do_what": "read_order", "order": "OD-76157"}`. All the rules and actions are in what the agent sees on every step.
 

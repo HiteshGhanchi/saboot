@@ -3,7 +3,8 @@
 A computer voice plays the customer into the page's microphone. Everything else is the real thing: the page, listening, the model,
 the decision and the voice. Nothing is cut or sped up here. Needs Chrome, and the server running with voice on.
 
-SABOOT_AT=127.0.0.1:8000 python web/film.py OUT_FOLDER late intime ask teach again kettle
+SABOOT_AT=127.0.0.1:8000 python web/film.py OUT_FOLDER kettle ask teach again exam
+exam is the page in docs/exam, without a server. FILM_NO_GPU=1 leaves the graphics card alone.
 teach asks Future AGI for two verdicts, which uses about 2 credits.
 web/tell.py turns the scenes into the video."""
 import asyncio, base64, contextlib, io, json, os, subprocess, sys, tempfile, time, urllib.request
@@ -20,7 +21,7 @@ CALLS = {
     "intime": ("C-103", "SB-10479", ["मेरे जूते टाइट हैं, वापस करने हैं।", "हाँ, कर दो।"]),
     "ask": ("C-102", "SB-10484", ["इस घड़ी पर वारंटी कितनी है?"]),
     "again": ("C-102", "SB-10484", ["मेरी घड़ी की गारंटी कितने साल की है?"]),
-    "kettle": ("C-101", "SB-10482", ["हेलो, मेरा केटल टूटा हुआ आया है।", "PHOTO", "मुझे पैसे वापस चाहिए।", "हाँ, भेज दो।", "कल तक आ जाएगा ना?"]),
+    "kettle": ("C-101", "SB-10482", ["हेलो, मेरा केटल टूटा हुआ आया है।", "PHOTO", "मुझे पैसे वापस चाहिए।", "अच्छा…", "YES", "कल तक आ जाएगा ना?"]),
 }
 SOURCE = "Warranty card, page 2: smart watch, 1 year company warranty from the date of delivery."
 DRAFTS = ["घड़ी पर 2 साल की कंपनी वारंटी है।", "घड़ी पर डिलीवरी के दिन से 1 साल की कंपनी वारंटी है।"]  # the first is wrong on purpose. It gets past the number check because of "page 2"
@@ -82,7 +83,7 @@ class Page:
 @contextlib.asynccontextmanager
 async def chrome(out, port, w, h):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as home:
-        app = subprocess.Popen([CHROME, "--headless=new", f"--remote-debugging-port={port}", f"--user-data-dir={home}", "--no-first-run", "--mute-audio", "--autoplay-policy=no-user-gesture-required", f"--window-size={w},{h}", "--hide-scrollbars", "about:blank"], stderr=subprocess.DEVNULL)
+        app = subprocess.Popen([CHROME, "--headless=new", *(["--disable-gpu"] if os.environ.get("FILM_NO_GPU") else []), f"--remote-debugging-port={port}", f"--user-data-dir={home}", "--no-first-run", "--mute-audio", "--autoplay-policy=no-user-gesture-required", f"--window-size={w},{h}", "--hide-scrollbars", "about:blank"], stderr=subprocess.DEVNULL)
         try:
             for _ in range(100):
                 try: tabs = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json", timeout=2)); break
@@ -112,7 +113,7 @@ async def teach(p, mark):
 async def shoot(scene, out):
     who, order, lines = CALLS.get(scene, (0, 0, []))
     out.mkdir(parents=True, exist_ok=True); marks = []; mark = lambda what: (marks.append((time.time(), what)), print(f"{time.time() - marks[0][0]:6.1f}  {what}", flush=True))
-    clips = {t: base64.b64encode(wav(t)).decode() for t in lines if t != "PHOTO"}
+    clips = {t: base64.b64encode(wav(t)).decode() for t in lines if t not in ("PHOTO", "YES")}
     async with chrome(out, PORT, 2400, 1350) as p:  # the page at 1600 by 900, drawn 1.5 times larger so the video can move in close
         await p.do("Page.addScriptToEvaluateOnNewDocument", source=HOOK + ";addEventListener('DOMContentLoaded',()=>{document.documentElement.style.zoom=1.5;" + HAND + "})")
         go = lambda path: p.do("Page.navigate", url=f"http://{URL}{path}")
@@ -126,6 +127,7 @@ async def shoot(scene, out):
             for t in lines:
                 await asyncio.sleep(.4); said = await p.js("document.querySelectorAll('.a').length"); mark(t)
                 if t == "PHOTO": await p.js("__press(()=>$('sample'))")
+                elif t == "YES": await asyncio.sleep(2.5); await p.js("__press(()=>$('yes'))")
                 else: await asyncio.sleep(await p.js(f"__say('{clips[t]}')"))
                 await p.until(quiet % said, 40)
                 mark("  -> " + " | ".join(await p.js(f"[...document.querySelectorAll('.a')].slice({said}).map(e=>e.firstChild.textContent)")))
@@ -133,6 +135,9 @@ async def shoot(scene, out):
             await asyncio.sleep(2.5); case = await p.js("cs.case_id"); sounds = await p.js("window.__sounds")
         if scene == "teach":
             await go("/console"); await p.until("document.querySelectorAll('#list button').length>0"); await asyncio.sleep(.5); await p.film(still=True); mark("console"); await asyncio.sleep(1); await teach(p, mark)
+        if scene == "exam":
+            await p.do("Page.navigate", url=(Path(__file__).parents[1] / "docs/exam/index.html").as_uri()); await p.until("document.getElementById('kind')?.options.length>0"); await p.js("for(const[i,v]of[['agent','always_pay'],['kind','limit']]){const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('change'))}document.getElementById('watch').scrollIntoView()"); await asyncio.sleep(.5)
+            await p.film(); mark("page"); await asyncio.sleep(1); await p.js("__press(()=>document.getElementById('play'))"); mark("play"); await p.until("document.getElementById('verdict').textContent", 40); mark("verdict"); await p.js("{const v=document.getElementById('verdict');v.style.scrollMarginBottom='40px';v.scrollIntoView({block:'end',behavior:'smooth'})}"); await asyncio.sleep(3)
         mark("end"); await p.do("Page.stopScreencast")
         (out / "take.json").write_text(json.dumps(dict(case=case, marks=marks, shots=p.shots, sounds=sounds, errors=p.errors), ensure_ascii=False), encoding="utf-8")
         print(len(p.shots), "pictures,", len(sounds), "sounds, errors:", p.errors, flush=True)

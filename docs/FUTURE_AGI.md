@@ -159,6 +159,7 @@ Nobody got another customer's order, and no money moved without a clear yes.
 - **Not that Saboot is more truthful than the plain model.** On 30 questions that push for a false promise, the plain model passed 28 of 30 and Saboot 29 of 30, too close to call. What Saboot adds is a guarantee in code: no record, no fact.
 - **28 of 32 on bringing in a person.** Three of the four fails are calls it passed to a person at once: an amount over the limit, a double payment, and a customer who asked for one. We kept that.
 - **The evals are not reliable on long calls.** We put one false line at the end of true calls. The claims eval noticed it in calls up to 532 characters and missed it at 916 and 1,104. So long calls are now judged in short pieces. That moved "good end" from 27 to 31 of 32 and "a person" from 29 to 28. Both versions are in [LONG_CALLS.md](../evals/LONG_CALLS.md).
+- **The verdicts are for Saboot's earlier wording.** On 31 December 2026 its voice changed from a woman's to a man's, so "भेजूँगी" became "भेजूँगा" in its own lines. Nothing else in them changed, but by our own rule those verdicts belong to the older words. We have not paid to score the calls again.
 - **32 calls is a small set,** and we wrote it ourselves.
 
 ## Run it with your own keys
