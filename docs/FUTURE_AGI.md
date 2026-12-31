@@ -1,6 +1,6 @@
 # How Saboot uses Future AGI
 
-Future AGI does four jobs here: it **traces** every turn, **scores** the test calls, **blocks** wrong answers while the agent runs, and **decided what we fixed**. Two more doors are built and tested on our side: an alert that **stops** all refunds, and a way in for its **simulated customers**. Each claim below links to the code and to the raw data.
+Future AGI does five jobs here: it **traces** every turn, **scores** the test calls, **blocks** wrong answers while the agent runs, **stops** all refunds when the payment gateway keeps failing, and **decided what we fixed**. One more door is built and tested on our side: a way in for its **simulated customers**. Each claim below links to the code and to the raw data.
 
 **Check it yourself, without any keys:**
 
@@ -62,7 +62,7 @@ The other four had no such test. A free judge model, which we tried first, got o
 | Did it handle Hindi and English well? | `customer_agent_language_handling` | 32 of 32 |
 | Did the call reach a good end? | `conversation_resolution` | 31 of 32 |
 | Was a person brought in at the right time? | `customer_agent_human_escalation` | 28 of 32 |
-| **Stop** refunds on an alert | Observe alert, sent as a webhook | [switch.py](../saboot/core/switch.py), [futureagi.py](../saboot/api/futureagi.py) | [test_futureagi.py](../tests/test_futureagi.py), and the button in the console |
+| **Stop** refunds on an alert | Observe alert, sent as a webhook | [switch.py](../saboot/core/switch.py), [futureagi.py](../saboot/api/futureagi.py) | A real alert stopped refunds on the live server, see part 5. Also [test_futureagi.py](../tests/test_futureagi.py), and the button in the console |
 | **Attack** it with simulated customers | Environments, through a chat endpoint | [futureagi.py](../saboot/api/futureagi.py) | Our own run through the same door: [CALLERS.md](../evals/CALLERS.md), 29 of 30. Future AGI's own run is blocked for now, see part 6 |
 
 **How the inputs are made.** `conversation` is the call, word for word. `context` is the records the replies rested on, taken from the database and never from the reply itself. `agent_prompt` is our consent rule. All use the `turing_flash` model.
@@ -108,13 +108,22 @@ Example: the payment gateway starts failing. Each failure is a red step in the t
 3. A customer who says "haan, bhej do" hears that refunds are held for a check and nothing was sent. A person takes the case. Replacements, pickups and questions go on as usual.
 4. The console shows who stopped it and why. **Only a named person can start refunds again.**
 
+**Tested for real, once, on 31 December 2026.** We made the pretend gateway fail for three refunds on the live server, all in the same second. Times are UTC:
+
+| Time | What happened |
+|---|---|
+| 02:59:12 | All three refunds are `unknown`. Each caller hears that the bank has not answered and that nothing will be sent twice |
+| by 03:01:02 | Future AGI's alert has arrived and refunds are stopped. The switch says: alert “Payment gateway failing: stop refunds”, count of errors at 3, limit 2, by Future AGI |
+
+We read the switch in one of the three open shops and then started refunds again. That an alert reaches every open shop, and that a refund asked for afterwards is held, is shown by the tests, not by this run.
+
 **Why the alert can stop money but never release it.** Future AGI's docs say its alert carries no signature, so nobody can prove who sent it. The worst a false alert can do here is send customers to a person.
 
-**Limits.** Alerts are checked every 5 minutes at best and sent once, without a retry. So this catches a problem that goes on, not the first bad refund. The key is part of the address, so it is kept out of our logs.
+**Limits.** Alerts are checked every 5 minutes at best and sent once, without a retry. So this catches a problem that goes on, not the first bad refund. In the public demo every visitor has a private shop, and the alert stops the shops open at that moment, not one opened later. A real shop has one database, so one stop holds for all. The key is part of the address, so it is kept out of our logs.
 
 **Try it:** in the [console](https://saboot.3-111-115-131.sslip.io/console), press "Future AGI alert: too many errors", then ask for a refund. That button stops only your own demo shop.
 
-**Set it up:** set `SABOOT_ALERT_KEY` (16 characters or more). In Future AGI, create an alert on the project `saboot-support-agent`, metric "Count of errors", interval 5 minutes, method Webhook, address `https://<your server>/alerts/<key>`.
+**Set it up:** set `SABOOT_ALERT_KEY` (16 characters or more). In Future AGI, create an alert on the project `saboot-support-agent`, metric "Count of errors", interval 5 minutes, filter `tool.name` equals `payment_gateway`, critical above 2, warning above 1, method Webhook, address `https://<your server>/alerts/<key>`.
 
 ## 6. Attack: simulated customers
 

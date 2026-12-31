@@ -12,7 +12,7 @@ A Hinglish customer support voice agent that only says what it can prove. It fix
 
 | To check | Look at |
 |---|---|
-| **How Future AGI is used**, in detail | **[docs/FUTURE_AGI.md](docs/FUTURE_AGI.md)**: traces, evals, a live block on wrong answers, an alert that stops refunds, and what the evals made us fix |
+| **How Future AGI is used**, in detail | **[docs/FUTURE_AGI.md](docs/FUTURE_AGI.md)**: traces, evals, a live block on wrong answers, an alert that stopped refunds on the live server, and what the evals made us fix |
 | That the scores are real | `python evals/evidence.py` recomputes them from the [436 raw verdicts](evals/evidence/verdicts.jsonl). No keys needed |
 | How it holds up against pushy callers | [evals/CALLERS.md](evals/CALLERS.md): ten customers played by a language model, three calls each. 29 of 30 ended as they should. `python evals/callers.py check` judges them again |
 | What the evals caught | [evals/BEFORE_AFTER.md](evals/BEFORE_AFTER.md): 16 failed verdicts on earlier versions, 11 of them pass today |
